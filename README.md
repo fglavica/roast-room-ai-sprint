@@ -1,8 +1,8 @@
-# Roast Room · Algebra Sprint AI
+# Dokaži · Algebra Sprint AI
 
-**AI peče tvoju ideju, ali ne možeš dalje dok ne doneseš dokaze iz stvarnog svijeta.**
+**AI nije dokaz. Kupac je.** AI peče tvoju ideju, ali ne možeš dalje dok ne doneseš dokaze iz stvarnog svijeta.
 
-Re-work of the open-source Roast Room for hackathon challenge 10, *Is My Business Idea Any Good?* Young founders in Croatia bring an idea; the app extracts the assumptions it stands on, ranks them by risk, roasts the riskiest one with Mom-Test questions, generates the strongest cheap test in their language with a pass criterion written *before* the test, and then **locks** until they upload what real people said or did. A traffic light shows what is still untested. AI never counts as proof of demand.
+Dokaži is a re-work of the open-source Roast Room for hackathon challenge 10, *Is My Business Idea Any Good?* Young founders in Croatia bring an idea; the app extracts the assumptions it stands on, ranks them by risk, roasts the riskiest one with Mom-Test questions, generates the strongest cheap test in their language with a pass criterion written *before* the test, and then **locks** until they upload what real people said or did. A traffic light shows what is still untested. AI never counts as proof of demand.
 
 ```
 1. Ideja → 2. Pretpostavke (po riziku) → 3. Roast → 4. Test (na tvom jeziku) → 5. 🔒 Dokazi → 6. Semafor
@@ -28,7 +28,7 @@ npm run smoke:roast  # checks the loop end to end in demo mode
 
 **The board**: after the idea, the Chair recommends 5 to 7 advisors for it and you adjust (3 to 9). The chosen seats discuss the idea live on the stage; their takes become the assumptions.
 
-**The Croatian seats**: five advisors built for this hackathon with `/newroaster` from their public Croatian and English sources, brains and agents written in Croatian: Mate Rimac (Vizionar), Saša Cvetojević (Investitor), Alan Sumina (Growth hacker), Tomislav Car (Graditelj proizvoda) and Nenad Bakić (Financijski skeptik). They sit on the default board next to Graham, Hormozi, Bezos and Buffett; the other original advisors stay on call in the picker. To add more Croatian people: `/newroaster <ime>` with `FETCH_LANGS=hr,en` for the fetch step (see `.claude/skills/newroaster/SKILL.md`), then `sh build/portrait-seat.sh <slug> <key>` for the portrait.
+**The Croatian seats**: eight advisors (Rimac, Cvetojević, Sumina, Car, Bakić, Burazin, Cvetić Oreščanin, Boban Pejić) built for this hackathon with `/newroaster` from their public Croatian and English sources, brains and agents written in Croatian: Mate Rimac (Vizionar), Saša Cvetojević (Investitor), Alan Sumina (Growth hacker), Tomislav Car (Graditelj proizvoda) and Nenad Bakić (Financijski skeptik). They sit on the default board next to Graham, Hormozi, Bezos and Buffett; the other original advisors stay on call in the picker. To add more Croatian people: `/newroaster <ime>` with `FETCH_LANGS=hr,en` for the fetch step (see `.claude/skills/newroaster/SKILL.md`), then `sh build/portrait-seat.sh <slug> <key>` for the portrait. Each Croatian seat lists foreign seats in its roster `shadow`: their hot sheet and principles are inlined into its system prompt as silent backing for a thinner brain. The seat never names them and `/api/seats` strips the field.
 
 Every conclusion the app shows is tagged **Podatak** (read from your evidence), **AI procjena** (the model's inference, never a proof) or **Dokaz** (from the evidence and counts toward your criterion). Test strength is fixed: 5 past-behaviour interviews > pre-orders > landing-page signups > survey (last).
 

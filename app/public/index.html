@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Roast Room</title>
+  <title>Dokaži</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F1114'/%3E%3Ccircle cx='16' cy='9' r='3.2' fill='%23FF5C5C'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23FFBE3D'/%3E%3Ccircle cx='16' cy='23' r='3.2' fill='%233FD68C'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,10 +12,10 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Roast Room, početna">
+    <a class="brand" href="/" aria-label="Dokaži, početna">
       <span class="brand-light" aria-hidden="true"><i class="r"></i><i class="a"></i><i class="g"></i></span>
-      <span class="brand-name">Roast Room</span>
-      <span class="brand-tag">AI peče ideju. Dokaze donosiš ti.</span>
+      <span class="brand-name">Dokaži</span>
+      <span class="brand-tag">AI nije dokaz. Kupac je.</span>
     </a>
     <div class="top-actions">
       <span class="runner" id="runner" title="Kako se generira sadržaj">…</span>
@@ -56,11 +56,19 @@
           <h1>Koju ideju pečemo?</h1>
           <p>Napiši je kao da objašnjavaš prijatelju: tko ima problem, kako ga danas rješava, što ti nudiš i tko bi to platio. Ne mora biti uredno.</p>
         </header>
+        <section class="roster" id="roster" aria-label="Savjetnici koji mogu sjesti za stol" hidden>
+          <div class="roster-head">
+            <div class="roster-faces" id="rosterFaces"></div>
+            <p class="roster-text"><b id="rosterCount"></b> savjetnika može sjesti za stol. Nakon što pošalješ ideju, Voditelj predlaže panel, a ti ga mijenjaš.</p>
+            <button class="ghost small" type="button" id="rosterToggle" aria-expanded="false" aria-controls="rosterGrid">Pogledaj sve</button>
+          </div>
+          <div class="roster-grid" id="rosterGrid" hidden></div>
+        </section>
         <form id="ideaForm" class="idea-form">
           <textarea id="ideaText" rows="7" minlength="20" required placeholder="Npr. Studenti u Zagrebu koji žive u podstanarstvu teško nalaze cimera kojem vjeruju. Danas pitaju po grupama na Facebooku. Ja bih napravio..."></textarea>
           <div class="samples" id="samples" aria-label="Primjeri ideja"></div>
           <div class="form-row">
-            <p class="hint">Panel od sedam savjetnika raspravlja oko minute. Iz rasprave dobiješ 5 do 7 pretpostavki na kojima ideja stoji ili pada.</p>
+            <p class="hint">Odabereš tko sjedi za stolom, panel raspravlja oko minute. Iz rasprave dobiješ 5 do 7 pretpostavki na kojima ideja stoji ili pada.</p>
             <button class="primary" type="submit" id="ideaGo">Pošalji ideju panelu</button>
           </div>
         </form>
@@ -75,7 +83,7 @@
         </header>
         <div class="btools">
           <button class="ghost small" type="button" data-pick="rec">Preporučeni</button>
-          <button class="ghost small" type="button" data-pick="default">Zadani (7)</button>
+          <button class="ghost small" type="button" data-pick="default">Zadani</button>
           <button class="ghost small" type="button" data-pick="all">Svi (max 9)</button>
           <span class="count" id="boardCount"></span>
         </div>
@@ -206,7 +214,7 @@
           </div>
           <div class="form-row">
             <button class="ghost" type="button" id="lockBack">Pogledaj test</button>
-            <button class="primary" type="button" id="evGo" disabled>Predaj dokaze</button>
+            <button class="primary" type="button" id="evGo" disabled>Pokaži kupca</button>
           </div>
         </div>
         <section class="verdict" id="verdict" hidden></section>

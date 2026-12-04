@@ -1,4 +1,4 @@
-// Smoke test for the Roast Room loop in demo mode: runs all four steps in-process and
+// Smoke test for the Dokaži loop in demo mode: runs all four steps in-process and
 // checks the response shapes the frontend relies on. `npm run smoke:roast`.
 process.env.ROAST_RUNNER = "demo";
 const roast = await import("../lib/roast.mjs");
@@ -10,7 +10,7 @@ const isStr = (x) => typeof x === "string" && x.length > 0;
 const isInt = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi;
 
 for (const [label, idea, lang] of [
-  ["showcase (Roast Room, hr)", "Roast Room: AI alat koji studentima rastavlja poslovnu ideju na pretpostavke i ne pušta ih dalje dok ne donesu dokaze od stvarnih kupaca.", "hr"],
+  ["showcase (Dokaži, hr)", "Dokaži: AI alat koji studentima rastavlja poslovnu ideju na pretpostavke i ne pušta ih dalje dok ne donesu dokaze od stvarnih kupaca.", "hr"],
   ["generic (en)", "A subscription box of Croatian craft beers delivered monthly to expats in Germany.", "en"],
 ]) {
   console.log(`\n${label}`);
@@ -61,21 +61,21 @@ for (const [label, idea, lang] of [
 console.log("\nidea council (demo, streamed)");
 {
   const board = council.boardKeys();
-  ok(board.length === 7 && board.every((k) => typeof k === "string"), `boardKeys: ${board.join(",")}`);
+  ok(board.length >= 3 && board.length <= 9 && board.every((k) => typeof k === "string"), `boardKeys: ${board.join(",")}`);
   const collect = (s) => new Promise((resolve) => {
     const events = [];
     const res = { write(line) { for (const l of String(line).split("\n")) if (l.startsWith("data: ")) { const ev = JSON.parse(l.slice(6)); events.push(ev); if (ev.type === "end") resolve(events); } }, on() {} };
     council.subscribeIdeaCouncil(s, res);
   });
   const SEAT_KEYS = ["type", "t", "seat", "text", "assumption", "evidenceWanted"];
-  for (const [label, idea, lang] of [["showcase", "Roast Room: AI alat koji studentima rastavlja poslovnu ideju na pretpostavke i ne pušta ih dalje dok ne donesu dokaze od stvarnih kupaca.", "hr"], ["generic en", "A subscription box of Croatian craft beers delivered monthly to expats in Germany.", "en"]]) {
+  for (const [label, idea, lang] of [["showcase", "Dokaži: AI alat koji studentima rastavlja poslovnu ideju na pretpostavke i ne pušta ih dalje dok ne donesu dokaze od stvarnih kupaca.", "hr"], ["generic en", "A subscription box of Croatian craft beers delivered monthly to expats in Germany.", "en"]]) {
     const s = council.startIdeaCouncil({ idea, lang });
     ok(isStr(s.id) && s.status === "running" && council.getIdeaCouncil(s.id) === s, `${label}: session started`);
     const events = await collect(s);
     const seats = events.filter((e) => e.type === "seat");
     ok(events[0]?.type === "phase" && isStr(events[0].label), `${label}: phase first`);
-    ok(events.filter((e) => e.type === "seat_start").length === 7, `${label}: 7 seat_start`);
-    ok(seats.length === 7 && seats.map((e) => e.seat).sort().join() === [...board].sort().join(), `${label}: 7 seat events, one per board seat`);
+    ok(events.filter((e) => e.type === "seat_start").length === board.length, `${label}: one seat_start per board seat`);
+    ok(seats.length === board.length && seats.map((e) => e.seat).sort().join() === [...board].sort().join(), `${label}: seat events, one per board seat`);
     ok(seats.every((e) => Object.keys(e).sort().join() === SEAT_KEYS.slice().sort().join() && isStr(e.text) && isStr(e.evidenceWanted) && isStr(e.assumption.text) && isInt(e.assumption.impact, 1, 5) && isInt(e.assumption.uncertainty, 1, 5) && isStr(e.assumption.why) && ["problem", "customer", "pay", "channel", "feasibility", "other"].includes(e.assumption.type)), `${label}: seat event shape`);
     ok(seats.every((e) => e.text.split(/\s+/).length <= 50), `${label}: takes are short`);
     ok(events.filter((e) => e.type === "chair").length >= 1 && events.filter((e) => e.type === "chair").every((e) => isStr(e.text)), `${label}: chair line(s)`);
@@ -83,11 +83,11 @@ console.log("\nidea council (demo, streamed)");
     ok(A && isStr(A.title) && isStr(A.oneLiner) && isStr(A.customer), `${label}: assumptions event`);
     ok(A && A.assumptions.length >= 5 && A.assumptions.length <= 7, `${label}: 5..7 assumptions (${A?.assumptions.length})`);
     ok(A && A.assumptions.every((a, i) => a.id === `a${i + 1}` && isStr(a.text) && a.risk === a.impact * a.uncertainty && Array.isArray(a.seats) && a.seats.length >= 1 && a.seats.every((k) => board.includes(k)) && a.quote && a.seats.includes(a.quote.seat) && isStr(a.quote.text) && a.quote.text.length <= 120), `${label}: seats + quote per assumption`);
-    ok(A && A.takes.length === 7 && A.takes.every((t) => board.includes(t.seat) && isStr(t.text)), `${label}: takes in the final payload`);
+    ok(A && A.takes.length === board.length && A.takes.every((t) => board.includes(t.seat) && isStr(t.text)), `${label}: takes in the final payload`);
     ok(events.every((e) => Number.isInteger(e.t) && e.t >= 0), `${label}: every event carries t`);
     ok(events.at(-1).type === "end" && s.status === "done" && s.result?.title === A.title && s.result.assumptions.length === A.assumptions.length, `${label}: end + result stored`);
     const late = await collect(s); // a late subscriber gets the replay and an end
-    ok(late.filter((e) => e.type === "seat").length === 7 && late.at(-1).type === "end", `${label}: replay for a late subscriber`);
+    ok(late.filter((e) => e.type === "seat").length === board.length && late.at(-1).type === "end", `${label}: replay for a late subscriber`);
     const Q = await roast.questions({ idea, assumption: A.assumptions[0], lang, council: { takes: A.takes }, board });
     ok(Q.questions.every((q) => q.seat === null || board.includes(q.seat)), `${label}: questions accept council/board`);
   }
@@ -101,12 +101,12 @@ console.log("\nknowledge-base driven generation (demo, procedural)");
 {
   const K = await import("../lib/knowledge.mjs");
   ok(K.rules.size >= 100 && K.questions.length >= 40 && K.redFlags.length === 22, `knowledge: ${K.rules.size} rules, ${K.questions.length} bank items, ${K.redFlags.length} red flags`);
-  ok(["assumptions", "questions", "test", "evaluate", "takes"].every((k) => K.kbContext(k).startsWith("KNOWLEDGE BASE (Roast Room")), "knowledge: every context slice carries the header");
+  ok(["assumptions", "questions", "test", "evaluate", "takes"].every((k) => K.kbContext(k).startsWith("KNOWLEDGE BASE (Dokaži")), "knowledge: every context slice carries the header");
   ok(K.kbContext("takes").length <= 3000 && K.kbContext("questions").length <= 40000 && ["assumptions", "test", "evaluate"].every((k) => K.kbContext(k).length <= 30000), "knowledge: context sizes within caps");
   const ruleOk = (ids) => Array.isArray(ids) && ids.length >= 1 && ids.length <= 5 && ids.every((id) => K.hasRule(id));
   const RUNGS = ["story", "workaround", "money_spent", "commitment"];
   const IDEAS = [
-    ["showcase", "Roast Room: AI alat koji studentima rastavlja poslovnu ideju na pretpostavke i ne pušta ih dalje dok ne donesu dokaze od stvarnih kupaca.", "hr"],
+    ["showcase", "Dokaži: AI alat koji studentima rastavlja poslovnu ideju na pretpostavke i ne pušta ih dalje dok ne donesu dokaze od stvarnih kupaca.", "hr"],
     ["cimer", "Studenti u Zagrebu koji žive u podstanarstvu teško nalaze cimera kojem vjeruju. Danas pitaju po Facebook grupama i Njuškalu, bez ikakve provjere. Napravio bih aplikaciju gdje se ljudi verificiraju preko fakultetskog maila i ocjenjuju kao cimeri. Zaradu vidim u naplati 5 € za verificirani profil.", "hr"],
     ["rucak", "Studenti koji nemaju X-icu ili žive daleko od menze jedu loše i skupo. Mame i bake iz kvarta kuhaju viškove. Platforma koja spaja kuharice iz susjedstva i studente za dostavu ručka po 4 €, s pretplatom na tjedan.", "hr"],
   ];

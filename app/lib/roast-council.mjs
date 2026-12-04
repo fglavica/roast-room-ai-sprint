@@ -1,5 +1,5 @@
 // The idea council: after the founder submits an idea, every seat at the table (the original
-// Roast Room advisors, each with its brain, or whichever seats the founder picked) gives one
+// twelve advisors, each with its brain, or whichever seats the founder picked) gives one
 // take on the idea, the Chair names the tensions, then merges the takes into the step-2
 // assumptions with seat attribution. Played live on the stage over SSE.
 //
@@ -126,7 +126,7 @@ async function seatTake(idea, L, key, kb = "") {
   const seat = byKey[key];
   const out = await generate({
     system: systemFor(key), schema: SEAT_SCHEMA, maxTokens: 2000, label: `take:${key}`,
-    prompt: `ROAST ROOM, IDEA COUNCIL: FIRST READ
+    prompt: `DOKAŽI, IDEA COUNCIL: FIRST READ
 
 A young founder in Croatia brought an idea for a first read by the board. You hold the ${seat.short.toUpperCase()} seat (${seat.pillar}). The founder has not invested much yet; the board's job is to find the assumption to test first, not to judge the idea.${kb}
 
@@ -232,6 +232,11 @@ const WHY = {
     buffett: "Čuvar dna: koliko gubite ako ste u krivu.", naval: "Gradi li ovo polugu i vlasništvo ili iznajmljuje vrijeme.",
     sanchez: "Graditi ili kupiti nešto što već radi.", blakely: "Hoće li kupci proizvod voljeti dovoljno da ga sami prodaju.",
     leila: "Može li tim i vodstvo ovo iznijeti, i tko se mora promijeniti.", musk: "Koje je stvarno ograničenje i što se može izbaciti.",
+    rimac: "Je li ambicija dovoljno velika i može li se izvesti iz Hrvatske.", cvetojevic: "Što investitor vidi osim priče: tko je već platio.",
+    sumina: "Odakle prvih tisuću korisnika i koliko svaki košta.", car: "Što se može isporučiti u 30 dana i hoće li se itko vratiti.",
+    bakic: "Brojke: trošak, prihod i točka pokrića prije entuzijazma.",
+    burazin: "Hoće li developeri sami posegnuti za ovim i može li rasti globalno od prvog dana.", cvetic: "Tko kod kupca potpisuje, koliko traje prodaja i kako se skalira bez kaosa.",
+    boban: "Zašto bi kupac zapamtio brend i vratio se umjesto da ode jeftinijem.",
   },
   en: {
     bezos: "Who the customer is and how reversible the decision is.", graham: "Do people actually want this: past behaviour before opinions.",
@@ -240,6 +245,11 @@ const WHY = {
     buffett: "Downside guard: how much you lose if you are wrong.", naval: "Does this build leverage and ownership, or rent out your time.",
     sanchez: "Build it, or buy something that already works.", blakely: "Will customers love the product enough to sell it for you.",
     leila: "Can the team and its leadership carry this, and who has to change.", musk: "What the real constraint is, and which steps can go.",
+    rimac: "Is the ambition big enough, and can it be executed from Croatia.", cvetojevic: "What an investor sees besides the story: who has paid.",
+    sumina: "Where the first thousand users come from and what each costs.", car: "What can ship in 30 days and whether anyone comes back.",
+    bakic: "The numbers: cost, revenue and break-even before enthusiasm.",
+    burazin: "Will developers reach for this themselves, and can it grow globally from day one.", cvetic: "Who signs at the customer, how long the sale takes, and how it scales without chaos.",
+    boban: "Why a customer would remember the brand and come back instead of going cheaper.",
   },
 };
 const whyFor = (key, L) => (WHY[L.code === "en" ? "en" : "hr"][key] || byKey[key]?.question || "").slice(0, 90);
@@ -297,11 +307,21 @@ function heuristicBoard(idea, L) {
   if (has(/leverage|equity|platform|platform|marketplace|mreža|network effect|poluga|udjel/)) add("naval");
   if (has(/speed|first principles|hardware|hardver|robot|manufactur|proizvodnj|faster|brže/)) add("musk");
   if (has(/attention|content|tiktok|instagram|youtube|discord|community|zajednic|sadržaj|influenc|viral/)) add("garyvee");
-  for (const k of ["hormozi", "martell", "garyvee", "wickman"]) { if (keys.length >= 5) break; add(k); }
+  // the Croatian seats: numbers, product, growth, investor, ambition
+  if (has(/cijen|pric|prihod|revenue|troš|cost|marž|margin|profit|financ|brojk|number|€|eur|pretplat|subscri|kredit|loan/)) add("bakic");
+  if (has(/proizvod|product|softver|software|app|aplikac|platform|mvp|prototip|prototype|web|saas|alat|tool/)) add("car");
+  if (has(/korisni|users|igr|game|rast|growth|akvizic|download|instal|marketing|oglas|ads|kanal|channel/)) add("sumina");
+  if (has(/invest|ulag|ulož|anđe|angel|fundrais|kapital|capital|\bvc\b|dionic|udjel|equity|pitch/)) add("cvetojevic");
+  if (has(/hrvat|croat|zagreb|split|rijeka|osijek|hardver|hardware|proizvodnj|manufactur|\bauto|robot|global|svijet|world|export|izvoz/)) add("rimac");
+  if (has(/developer|programer|\bapi\b|\bsdk\b|open.?source|infrastruktur|infrastructure|cloud|devtool|dev tool|ai agent|agent[ia]|\bllm\b|github/)) add("burazin");
+  if (has(/b2b|enterprise|poduzeć|tvrtk|korporac|\bbank|telekom|prodajn|sales|ugovor|contract|nabav|procurement|\bcrm\b|\berp\b|odjel/)) add("cvetic");
+  if (has(/brend|brand|lojaln|loyal|premium|organsk|\bbio\b|\beko|retail|dućan|povrat|identitet|ambalaž|packag/)) add("boban");
+  const matched = new Set(keys); // seats the idea itself called for; fill-ins go first when trimming
+  for (const k of ["bakic", "car", "sumina", "cvetojevic", "rimac", "burazin", "cvetic", "boban", "hormozi", "martell", "garyvee", "wickman"]) { if (keys.length >= 5) break; add(k); }
   // too many hits: drop the most expendable first, never the base trio
-  const expendable = ["wickman", "martell", "leila", "musk", "sanchez", "naval", "hormozi", "garyvee", "blakely"];
+  const expendable = ["wickman", "martell", "leila", "musk", "sanchez", "naval", "boban", "cvetic", "burazin", "rimac", "sumina", "car", "cvetojevic", "bakic", "garyvee", "blakely", "hormozi"];
   while (keys.length > 7) {
-    const drop = expendable.find((k) => keys.includes(k));
+    const drop = expendable.find((k) => keys.includes(k) && !matched.has(k)) || expendable.find((k) => keys.includes(k));
     if (!drop) break;
     keys.splice(keys.indexOf(drop), 1);
   }
@@ -311,7 +331,7 @@ function heuristicBoard(idea, L) {
 // ------------------------------------------------------------------ demo mode: a scripted table
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const pace = () => sleep(600 + Math.floor(Math.random() * 300));
-const isShowcase = (idea = "") => /roast ?room/i.test(idea);
+const isShowcase = (idea = "") => /^\s*doka[žz]i\b|doka[žz]i\s*:|roast ?room/i.test(idea);
 const subject = (idea = "") => String(idea).replace(/\s+/g, " ").trim().slice(0, 70).replace(/[.,;:]+$/, "");
 
 const SHOWCASE_TAKES = {
@@ -327,6 +347,14 @@ const SHOWCASE_TAKES = {
   blakely: "Hoće li student koji prođe petlju to sam ispričati cimeru? Ako proizvod ne izaziva priču, nema rasta bez plaćenog oglasa. Prvo napravite da ga jedan student voli.",
   leila: "Tko u timu vodi studente kad odustanu na zaključanom koraku? To je posao s ljudima, ne s kodom. Ako nitko ne želi tu ulogu, petlja puca na petom koraku.",
   musk: "Koje je stvarno ograničenje: alat ili volja studenata da izađu van? Ako je volja, izbacite pola koraka i testirajte samo zaključani korak, ručno, ovaj tjedan.",
+  rimac: "Alat koji studentima kaže da izađu van i provjere ideju? Dobro, ali ambicija je mala ako ostane na jednom fakultetu. Napravite ga da radi za svakog klinca s idejom u regiji, pa vidite hoće li prvih pet uopće obaviti razgovore.",
+  cvetojevic: "Kao anđeo gledam ovako: studenti nemaju novca, fakulteti imaju proračun. Pokažite mi jedan fakultet koji je platio pilot, pa ćemo razgovarati. Do tada je ovo lijep alat bez kupca.",
+  sumina: "Odakle dolazi prvih tisuću studenata? Ako je odgovor „profesor će ih poslati”, to je jedan kanal koji ne skalira. Mjerite koliko ih dođe do zaključanog koraka, to je vaša retencija.",
+  car: "Ovo se može isporučiti u trideset dana bez animiranih glava: forma, pet pitanja i zaključani korak. Napravite to prvo, dajte petorici studenata i gledajte hoće li se vratiti s dokazima.",
+  bakic: "Brojke: koliko studenata godišnje ima ideju, koliko ih plati pet eura i koliko košta svaki razgovor s modelom? Ako trošak po studentu prelazi prihod, imate humanitarnu akciju, ne proizvod.",
+  burazin: "Ovo je alat za studente, ne za developere, pa pitam drugo: radi li ista petlja za studenta u Lisabonu kao u Zagrebu? Ako je sve vezano na hrvatska pravila i jedan fakultet, nemate proizvod nego lokalni projekt.",
+  cvetic: "Student neće platiti, fakultet hoće. Ali tko na fakultetu potpisuje i koliko traje ta prodaja? Ako je odgovor „dekan, za godinu dana”, trebate jedan pilot s imenom i datumom prije ikakvog skaliranja.",
+  boban: "Zašto bi se student vratio nakon prvog roasta? Brend ovdje nije logo nego osjećaj da ga je netko ozbiljno uzeo. Ako nakon prve runde nema razloga za povratak, lojalnost ne postoji.",
 };
 const SHOWCASE_EVIDENCE = {
   bezos: "Pet studenata koji nakon razgovora kažu tko bi platio: oni ili fakultet, i zašto.",
@@ -341,6 +369,14 @@ const SHOWCASE_EVIDENCE = {
   blakely: "Student koji je sam preporučio alat drugom studentu, bez poticaja.",
   leila: "Ime osobe u timu koja vodi studente kroz zaključani korak i koliko sati tjedno.",
   musk: "Pet studenata provedenih kroz zaključani korak ručno, bez alata, ovaj tjedan.",
+  rimac: "Pet studenata izvan vašeg fakulteta koji su sami prošli petlju do kraja.",
+  cvetojevic: "Jedan fakultet ili inkubator koji je potpisao plaćeni pilot.",
+  sumina: "Kanal iz kojeg je došlo prvih sto studenata i koliko ih je došlo do zaključanog koraka.",
+  car: "Verzija bez animacija isporučena petorici studenata, s brojem povratnika nakon tjedan dana.",
+  bakic: "Trošak po studentu (pozivi modelu) nasuprot prihodu po studentu, za prvih dvadeset.",
+  burazin: "Jedan student izvan Hrvatske koji je prošao petlju bez vaše pomoći.",
+  cvetic: "Ime osobe na fakultetu koja može potpisati pilot i datum prvog sastanka.",
+  boban: "Pet studenata koji su se vratili na drugu pretpostavku bez podsjetnika.",
 };
 const GENERIC_TAKES = {
   hr: (s) => ({
@@ -356,6 +392,14 @@ const GENERIC_TAKES = {
     blakely: "Hoće li prvi kupac ovo sam ispričati prijatelju? Ako proizvod ne izaziva priču, rast ćete samo plaćenim oglasima. Prvo neka ga jedan čovjek voli.",
     leila: "Tko u timu radi posao koji nitko ne želi: zvati, pratiti, popravljati? Ako je odgovor „svi”, nitko. Proces pada na ljudima, ne na ideji.",
     musk: "Koje je stvarno ograničenje ovdje? Vjerojatno nije tehnologija. Izbacite pola koraka i testirajte samo to jedno, ručno, ovaj tjedan.",
+    rimac: `Je li „${s}” dovoljno veliko za deset godina života? Ako jest, bez izgovora o Hrvatskoj: prototip rukama, ovaj mjesec, pred nekim tko može platiti.`,
+    cvetojevic: "Kao investitor pitam: što mi pokazujete osim priče? Jedan kupac koji je platio vrijedi više od pedeset slajdova. Dok toga nema, nemate posao nego hobi s prezentacijom.",
+    sumina: `Odakle prvih tisuću korisnika za „${s}” i koliko svaki košta? Bez kanala i cijene akvizicije ne znate hoće li se ovo ikad isplatiti. Mjerite od prvog dana.`,
+    car: `Što od „${s}” možete isporučiti u trideset dana, ružno ali korisno? Dajte to petorici ljudi i gledajte vraćaju li se. Ostalo je plan, a planovi ne rade.`,
+    bakic: "Gdje su brojke? Koliko košta kupac, koliko donosi, kad ste na nuli? Ako se te tri brojke ne poklope na papiru, neće ni u životu. Pokažite mi račun, ne entuzijazam.",
+    burazin: `Ako „${s}” ciljaš samo na Hrvatsku, već si premali. Tko je korisnik koji ovo sam uzme i proba bez prodajnog razgovora, i radi li isto u drugoj zemlji? Pokaži mi deset stranaca koji su se sami prijavili.`,
+    cvetic: "Tko kod kupca potpisuje i tko plaća, jer to često nisu iste osobe? Koliko traje od prvog sastanka do ugovora? Ako ne znaš ta dva odgovora, nemaš prodajni proces, imaš nadu.",
+    boban: `Zašto bi se kupac „${s}” vratio drugi i treći put? Cijena ga dovede jednom, povjerenje ga vrati. Što radiš da te zapamti, i što bi rekao prijatelju o tebi u jednoj rečenici?`,
   }),
   en: (s) => ({
     bezos: `First question: who exactly is the customer for "${s}", and is this a decision you can walk back? If the first five conversations point to a different customer, do you change the product or the customer?`,
@@ -370,11 +414,19 @@ const GENERIC_TAKES = {
     blakely: "Will the first customer tell a friend about this on their own? If the product does not start a story, you only grow with paid ads. Make one person love it first.",
     leila: "Who on the team does the work nobody wants: calling, following up, fixing? If the answer is everyone, it is no one. Processes fail on people, not ideas.",
     musk: "What is the real constraint here? Probably not the technology. Cut half the steps and test that one thing by hand this week.",
+    rimac: `Is "${s}" big enough for ten years of your life? If so, no excuses about your country: build the prototype by hand this month and show someone who can pay.`,
+    cvetojevic: "As an investor I ask: what are you showing me besides a story? One customer who paid is worth more than fifty slides. Until then you have a hobby with a deck, not a business.",
+    sumina: `Where do the first thousand users of "${s}" come from, and what does each cost? Without a channel and an acquisition cost you cannot know if this ever pays. Measure from day one.`,
+    car: `What part of "${s}" can you ship in thirty days, ugly but useful? Hand it to five people and watch whether they come back. The rest is a plan, and plans do not ship.`,
+    bakic: "Where are the numbers? What does a customer cost, what do they bring in, when do you break even? If those three do not add up on paper, they will not add up in life. Show me the math, not the enthusiasm.",
+    burazin: `If "${s}" targets only Croatia you are already too small. Who picks this up and tries it alone, without a sales call, and does it work the same in another country? Show me ten strangers who signed up by themselves.`,
+    cvetic: "Who signs at the customer and who pays, because those are often different people? How long from first meeting to contract? Without those two answers you have hope, not a sales process.",
+    boban: `Why would a customer of "${s}" come back a second and a third time? Price brings them once, trust brings them back. What do you do to be remembered, and what would they say about you in one sentence?`,
   }),
 };
 const GENERIC_EVIDENCE = {
-  hr: { bezos: "Pet razgovora u kojima kupac sam kaže tko bi platio i zašto.", graham: "Jedna osoba koja je prošli mjesec sama tražila rješenje i što je napravila.", hormozi: "Netko tko je platio unaprijed ili ostavio polog.", garyvee: "Objava u jednoj grupi i pet odgovora u 48 sati.", martell: "Kalendar s pet dogovorenih razgovora do petka.", wickman: "Ručno isporučena prva verzija jednom kupcu, s bilješkom koliko je trajalo.", buffett: "Nekoliko ljudi koji su za sličnu stvar već platili i koliko.", naval: "Jedna isporuka koja se dogodila bez vašeg sudjelovanja.", sanchez: "Jedan razgovor s nekim tko već zarađuje na ovom problemu.", blakely: "Kupac koji je proizvod sam preporučio drugome.", leila: "Ime osobe koja vodi prve kupce i koliko sati tjedno.", musk: "Jedno ograničenje testirano ručno ovaj tjedan, bez koda." },
-  en: { bezos: "Five conversations where the customer says who would pay and why.", graham: "One person who looked for a solution themselves last month, and what they did.", hormozi: "Someone who paid up front or left a deposit.", garyvee: "One post in one group and five replies within 48 hours.", martell: "A calendar with five conversations booked by Friday.", wickman: "The first version delivered by hand to one customer, with a note of how long it took.", buffett: "A few people who already paid for something similar, and how much.", naval: "One delivery that happened without you.", sanchez: "One conversation with someone already making money on this problem.", blakely: "A customer who recommended the product to someone else unprompted.", leila: "The name of the person who runs the first customers, and the hours a week.", musk: "One constraint tested by hand this week, without code." },
+  hr: { bezos: "Pet razgovora u kojima kupac sam kaže tko bi platio i zašto.", graham: "Jedna osoba koja je prošli mjesec sama tražila rješenje i što je napravila.", hormozi: "Netko tko je platio unaprijed ili ostavio polog.", garyvee: "Objava u jednoj grupi i pet odgovora u 48 sati.", martell: "Kalendar s pet dogovorenih razgovora do petka.", wickman: "Ručno isporučena prva verzija jednom kupcu, s bilješkom koliko je trajalo.", buffett: "Nekoliko ljudi koji su za sličnu stvar već platili i koliko.", naval: "Jedna isporuka koja se dogodila bez vašeg sudjelovanja.", sanchez: "Jedan razgovor s nekim tko već zarađuje na ovom problemu.", blakely: "Kupac koji je proizvod sam preporučio drugome.", leila: "Ime osobe koja vodi prve kupce i koliko sati tjedno.", musk: "Jedno ograničenje testirano ručno ovaj tjedan, bez koda.", rimac: "Prototip napravljen rukama i jedna osoba koja ga je vidjela i htjela platiti.", cvetojevic: "Jedan kupac koji je platio, s iznosom i datumom.", sumina: "Jedan kanal s izmjerenom cijenom po korisniku, makar na deset korisnika.", car: "Verzija isporučena petorici ljudi i koliko ih se vratilo nakon tjedan dana.", bakic: "Tablica: trošak po kupcu, prihod po kupcu i mjesec kad ste na nuli.", burazin: "Deset korisnika izvan Hrvatske koji su se sami prijavili i vratili nakon tjedan dana.", cvetic: "Jedan potpisani pilot ili ponuda s imenom osobe koja odlučuje i datumom.", boban: "Pet kupaca koji su kupili drugi put bez popusta i podsjetnika." },
+  en: { bezos: "Five conversations where the customer says who would pay and why.", graham: "One person who looked for a solution themselves last month, and what they did.", hormozi: "Someone who paid up front or left a deposit.", garyvee: "One post in one group and five replies within 48 hours.", martell: "A calendar with five conversations booked by Friday.", wickman: "The first version delivered by hand to one customer, with a note of how long it took.", buffett: "A few people who already paid for something similar, and how much.", naval: "One delivery that happened without you.", sanchez: "One conversation with someone already making money on this problem.", blakely: "A customer who recommended the product to someone else unprompted.", leila: "The name of the person who runs the first customers, and the hours a week.", musk: "One constraint tested by hand this week, without code.", rimac: "A hand-built prototype and one person who saw it and wanted to pay.", cvetojevic: "One customer who paid, with the amount and the date.", sumina: "One channel with a measured cost per user, even on ten users.", car: "A version delivered to five people and how many came back after a week.", bakic: "A table: cost per customer, revenue per customer and the month you break even.", burazin: "Ten users outside Croatia who signed up by themselves and came back after a week.", cvetic: "One signed pilot or offer with the name of the decision maker and a date.", boban: "Five customers who bought a second time without a discount or a reminder." },
 };
 const CHAIR_LINES = {
   showcase: ["Graham i Hormozi otvaraju isto pitanje s dvije strane: hoće li studenti išta napraviti, i tko to plaća.", "Gary V i Martell gledaju kanal i vrijeme tima, Wickman traži mjeru. Buffett zatvara s rizikom."],
@@ -395,9 +447,9 @@ function chairLinesFor(board, L, show) {
   return [l1, l2];
 }
 // which seats stand behind an assumption of a given type, in demo mode
-const SEATS_BY_TYPE = { problem: ["graham", "bezos", "musk"], customer: ["bezos", "graham", "blakely"], pay: ["hormozi", "buffett", "sanchez"], channel: ["garyvee", "blakely"], feasibility: ["wickman", "martell", "leila", "musk"], other: ["buffett", "naval"] };
+const SEATS_BY_TYPE = { problem: ["graham", "bezos", "musk", "car", "burazin"], customer: ["bezos", "graham", "blakely", "cvetojevic", "boban", "cvetic"], pay: ["hormozi", "buffett", "sanchez", "bakic", "cvetojevic", "cvetic"], channel: ["garyvee", "blakely", "sumina", "boban"], feasibility: ["wickman", "martell", "leila", "musk", "car", "rimac", "burazin"], other: ["buffett", "naval"] };
 const SHOWCASE_SEATS = [["graham", "martell"], ["hormozi", "buffett"], ["graham", "bezos"], ["bezos"], ["garyvee"], ["wickman"], ["garyvee"]]; // by rank, matching roast-demo's showcase list
-const LENS_TYPE = { bezos: "customer", graham: "problem", hormozi: "pay", garyvee: "channel", martell: "feasibility", wickman: "feasibility", buffett: "pay", naval: "other", sanchez: "pay", blakely: "customer", leila: "feasibility", musk: "feasibility" };
+const LENS_TYPE = { burazin: "feasibility", cvetic: "pay", boban: "customer", rimac: "feasibility", cvetojevic: "pay", sumina: "channel", car: "feasibility", bakic: "pay", bezos: "customer", graham: "problem", hormozi: "pay", garyvee: "channel", martell: "feasibility", wickman: "feasibility", buffett: "pay", naval: "other", sanchez: "pay", blakely: "customer", leila: "feasibility", musk: "feasibility" };
 
 async function runDemo(s, L, board) {
   const show = isShowcase(s.idea);
@@ -405,6 +457,10 @@ async function runDemo(s, L, board) {
   const takes = show ? SHOWCASE_TAKES : (GENERIC_TAKES[E ? "en" : "hr"])(subject(s.idea));
   const evidence = show ? SHOWCASE_EVIDENCE : GENERIC_EVIDENCE[E ? "en" : "hr"];
   const chair = chairLinesFor(board, L, show);
+  // a seat the tables do not know (one added with /newroaster) speaks from its roster question
+  const say = (k) => takes[k] || (E
+    ? `My question for this idea: ${byKey[k]?.question || "who already has this problem?"} Until a real conversation answers it, everything else is a guess.`
+    : `Moje pitanje za ovu ideju: ${byKey[k]?.question || "tko već ima ovaj problem?"} Dok na to nemate odgovor iz stvarnog razgovora, sve ostalo je nagađanje.`);
   const base = await demo.assumptions({ idea: s.idea, lang: L.code });
   const byType = (type) => base.assumptions.find((a) => a.type === type) || base.assumptions[0];
   const played = [];
@@ -412,7 +468,7 @@ async function runDemo(s, L, board) {
     emit(s, "seat_start", { seat: key });
     await pace();
     const a = byType(LENS_TYPE[key] || "other");
-    const text = takes[key] || takes.graham;
+    const text = say(key);
     played.push({ seat: key, text });
     emit(s, "seat", { seat: key, text, assumption: { text: a.text, type: a.type, impact: a.impact, uncertainty: a.uncertainty, why: a.why }, evidenceWanted: evidence[key] || "" });
     if (i === 2 && chair[0] && board.length > 3) { await sleep(300); emit(s, "chair", { text: chair[0] }); }
@@ -421,9 +477,9 @@ async function runDemo(s, L, board) {
   await sleep(500);
   const frag = (t) => (t.length <= 120 ? t : t.slice(0, 117).replace(/\s+\S*$/, "") + "…");
   const list = base.assumptions.map((a, i) => {
-    const seats = (show ? SHOWCASE_SEATS[i] || SEATS_BY_TYPE[a.type] || [] : SEATS_BY_TYPE[a.type] || ["buffett"]).filter((k) => board.includes(k) && takes[k]);
+    const seats = (show ? SHOWCASE_SEATS[i] || SEATS_BY_TYPE[a.type] || [] : SEATS_BY_TYPE[a.type] || ["buffett"]).filter((k) => board.includes(k));
     const chosen = seats.length ? seats : [board[0]];
-    return { ...a, seats: chosen, quote: { seat: chosen[0], text: frag(takes[chosen[0]]) } };
+    return { ...a, seats: chosen, quote: { seat: chosen[0], text: frag(say(chosen[0])) } };
   });
   const result = { title: base.title, oneLiner: base.oneLiner, customer: base.customer, assumptions: list, takes: played };
   s.result = result;

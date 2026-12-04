@@ -1,6 +1,6 @@
-# Roast Room (Algebra Sprint AI re-work)
+# Dokaži (Algebra Sprint AI re-work)
 
-Hackathon re-work of the open-source Roast Room for challenge 10, "Is My Business Idea Any Good?":
+Dokaži: hackathon re-work of the open-source Roast Room for challenge 10, "Is My Business Idea Any Good?":
 help young people in Croatia test a business idea against real people before they invest time and money.
 
 The product is a loop, not a chat:
@@ -13,6 +13,7 @@ Three rules from the challenge brief are product rules, not suggestions:
 - **Every conclusion is tagged** `podatak` (read from the evidence), `ai_procjena` (the model's inference, never a proof) or `dokaz` (from the evidence and counts toward the criterion).
 - **Everything is generated from the idea, in the knowledge base's mindset.** Steps 2 to 4 are never templates: assumptions quote the founder's words and cite `Mx.Ry` rules, roast questions follow §0.4 of the knowledge base ("describe the last time…"), answers are graded 0 to 3 with a roast line and a lesson, the test targets a rung of the evidence ladder (M0.1). Demo mode is procedural from the same file, not canned.
 - **Croatian first, never English-only.** UI copy is Croatian. Generated materials follow the `lang` the user picks.
+- **The product is called „Dokaži”.** Tagline „AI nije dokaz. Kupac je.” (title slide, app header). The lock-step submit button is „Pokaži kupca”. Decided 2026-12-04 with two cheap naming gates due Saturday 2026-12-05 at noon; if either fails the name becomes „Pokaži kupca” (details in `../04-solution/ime.md`). Internal identifiers keep their names: the `roast-room` skill and brains, `/api/roast/*`, `roast*.mjs`, the knowledge-base file, and the original council at `/council/`.
 
 Tone: roast assumptions, not people. Never "this will fail" or a probability of success. Plain, short sentences.
 
@@ -22,9 +23,9 @@ Tone: roast assumptions, not people. Never "this will fail" or a probability of 
 |---|---|
 | `app/server.mjs` | Zero-dependency Node 20 server. Serves `app/public/` and the `/api/roast/*` routes. |
 | `app/lib/roast.mjs` | The four AI steps (assumptions, questions, test, evaluate) and session save/load. `runner` is `api` with `ANTHROPIC_API_KEY`, else `demo`. |
-| `app/lib/roast-demo.mjs` | Deterministic fixtures for demo mode (no key). The showcase idea is Roast Room itself. |
+| `app/lib/roast-demo.mjs` | Deterministic fixtures for demo mode (no key). The showcase idea is Dokaži itself. |
 | `app/lib/roast-council.mjs` | The idea council: every seat on the default board (the original advisors, with their brains) gives one take on the idea over SSE (`POST /api/roast/council`, `GET /api/roast/council/:id`), the Chair merges them into the step-2 assumptions with `seats` and a `quote` each. Demo mode is scripted. |
-| The five Croatian seats | `rimac`, `cvetojevic`, `sumina`, `car`, `bakic`: built with `/newroaster` (quick depth, Croatian-first captions via `FETCH_LANGS=hr,en`), brains and agents written in Croatian, roster `pillar`/`question` in Croatian so the board picker needs no `SEAT_HR` entry. Portraits via `sh build/portrait-seat.sh <slug> <key>` (needs `KIE_AI_API_KEY`). |
+| The eight Croatian seats | `rimac`, `cvetojevic`, `sumina`, `car`, `bakic`, `burazin`, `cvetic`, `boban`: built with `/newroaster` (quick depth, Croatian-first captions via `FETCH_LANGS=hr,en`), brains and agents written in Croatian, roster `pillar`/`question` in Croatian so the board picker needs no `SEAT_HR` entry. Portraits via `sh build/portrait-seat.sh <slug> <key>` (needs `KIE_AI_API_KEY`). Each has a `shadow` list in `roster.json`: foreign seats whose `_hot.md` and `principles.md` are inlined into its system prompt as silent backing (never named to the user; `/api/seats` strips the field). |
 | Putting our own people on the board | Add a seat to `.claude/skills/roast-room/roster.json`, an agent in `.claude/agents/council-<key>.md` (optional brain folder under `.claude/skills/roast-room/brains/<slug>/`), and portraits `app/public/portraits/<key>-{base,open,mid,blink}.webp`. `/newroaster <name>` automates all of it; then put the key in `roster.json` → `default`. |
 | `app/knowledge/RoastRoom_Startup_Knowledge_Base.md` | The mindset. 12 modules of rules (`M3.R2`), red flags (`RF-07`), question banks (`Q-M5-02`), scoring rubric, stage model, roast tone rules. Every generated assumption, question and test cites rule ids from here. `app/lib/knowledge.mjs` parses it and builds per-step prompt contexts. |
 | `app/lib/runner.mjs` | Decides how generation runs: `api` (ANTHROPIC_API_KEY), `cli` (no key, but `claude` is installed: headless Claude Code on the user's plan, via `app/lib/claude-cli.mjs`), else `demo` (procedural from the knowledge base). `ROAST_RUNNER` forces one. Every structured call goes through `generate()`. |

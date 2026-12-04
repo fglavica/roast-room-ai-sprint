@@ -1,4 +1,4 @@
-// Roast Room: the loop. Idea → assumptions ranked by risk → roast the riskiest → a test in your
+// Dokaži: the loop. Idea → assumptions ranked by risk → roast the riskiest → a test in your
 // language → locked until real evidence is uploaded → traffic light → next riskiest assumption.
 // The AI extracts, asks, designs and tags. It never turns a light green; only evidence does.
 import { createStage } from "./stage.js";
@@ -13,8 +13,8 @@ const STORE = "roastroom:state:v1";
 
 const SAMPLES = [
   {
-    label: "Roast Room (ovaj alat)", showcase: true,
-    text: "Roast Room: web alat za studente i mlade u Hrvatskoj koji imaju poslovnu ideju. AI rastavi ideju na pretpostavke, postavlja neugodna pitanja o najrizičnijoj i generira test (npr. 5 razgovora s potencijalnim kupcima) na hrvatskom. Korisnik ne može dalje dok ne učita stvarne dokaze: bilješke s razgovora ili CSV iz ankete. Semafor pokazuje što je još neprovjereno. Danas ti ljudi ideju provjeravaju tako da pitaju prijatelje i ChatGPT. Kupci bi mogli biti fakulteti i studentski inkubatori koji plaćaju licencu, ili sami studenti.",
+    label: "Dokaži (ovaj alat)", showcase: true,
+    text: "Dokaži: web alat za studente i mlade u Hrvatskoj koji imaju poslovnu ideju. AI rastavi ideju na pretpostavke, postavlja neugodna pitanja o najrizičnijoj i generira test (npr. 5 razgovora s potencijalnim kupcima) na hrvatskom. Korisnik ne može dalje dok ne učita stvarne dokaze: bilješke s razgovora ili CSV iz ankete. Semafor pokazuje što je još neprovjereno. Danas ti ljudi ideju provjeravaju tako da pitaju prijatelje i ChatGPT. Kupci bi mogli biti fakulteti i studentski inkubatori koji plaćaju licencu, ili sami studenti.",
   },
   {
     label: "Cimer kojem vjeruješ",
@@ -83,8 +83,10 @@ async function boot() {
     seats = (r.seats || []).map((x) => (SEAT_HR[x.key] ? { ...x, pillar: SEAT_HR[x.key][0], question: SEAT_HR[x.key][1] } : x));
     board = (config.board || r.board?.default || []).filter((k) => seats.some((s) => s.key === k));
     if (!board.length) board = seats.slice(0, 7).map((s) => s.key);
+    const defBtn = document.querySelector('[data-pick="default"]'); if (defBtn) defBtn.textContent = `Zadani (${board.length})`;
   } catch { seats = []; board = []; }
   stage = createStage($("#stage"), { seats });
+  renderRoster();
   load();
   langSel.value = state.lang;
   renderSamples();
@@ -747,3 +749,27 @@ function bind() {
 }
 
 boot();
+
+// ------------------------------------------------------------- who can sit at the table (shown before the idea)
+function renderRoster() {
+  const root = $("#roster");
+  if (!root) return;
+  if (!seats.length) { root.hidden = true; return; }
+  root.hidden = false;
+  const av = (s) => `<img src="${stage.portrait(s.key)}" alt="" style="--c:${esc(s.color || "#555")}">`;
+  $("#rosterFaces").innerHTML = seats.map((s) => `<button type="button" data-seat="${s.key}" title="${esc(s.name)}" aria-label="${esc(s.name)}">${av(s)}</button>`).join("");
+  $("#rosterCount").textContent = String(seats.length);
+  $("#rosterGrid").innerHTML = seats.map((s) => `
+    <div class="rcard" id="rc-${s.key}">${av(s)}<span><b>${esc(s.name)}</b><small>${esc(s.pillar)}</small><span class="rq">${esc(s.question || "")}</span></span></div>`).join("");
+  const grid = $("#rosterGrid"), btn = $("#rosterToggle");
+  const open = (on) => { grid.hidden = !on; btn.setAttribute("aria-expanded", String(on)); btn.textContent = on ? "Sakrij savjetnike" : "Pogledaj sve"; };
+  btn.addEventListener("click", () => open(grid.hidden));
+  $("#rosterFaces").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-seat]");
+    if (!b) return;
+    open(true);
+    $$(".rcard.hl").forEach((x) => x.classList.remove("hl"));
+    const card = $(`#rc-${b.dataset.seat}`);
+    if (card) { card.classList.add("hl"); card.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  });
+}

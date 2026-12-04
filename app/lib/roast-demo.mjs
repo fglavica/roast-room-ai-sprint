@@ -1,4 +1,4 @@
-// Demo mode for the Roast Room loop: used when there is no API key and no `claude` CLI
+// Demo mode for the Dokaži loop: used when there is no API key and no `claude` CLI
 // (or ROAST_RUNNER=demo). Procedural, not canned: it reads the founder's idea (segment, problem,
 // price, status quo), detects the stage, and builds assumptions, questions, grading, the test and
 // the evaluation from the knowledge base (app/lib/knowledge.mjs), so two ideas give two different
@@ -7,7 +7,7 @@ import * as K from "./knowledge.mjs";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const delay = () => sleep(500 + Math.floor(Math.random() * 400));
-const isShowcase = (idea = "") => /roast ?room/i.test(idea);
+const isShowcase = (idea = "") => /^\s*doka[žz]i\b|doka[žz]i\s*:|roast ?room/i.test(idea);
 const en = (lang) => String(lang || "hr").toLowerCase() === "en";
 const cut = (s, n) => { const t = String(s || "").replace(/\s+/g, " ").trim(); return t.length <= n ? t : t.slice(0, n - 1).replace(/\s+\S*$/, "") + "…"; };
 const lc1 = (s) => (s ? s[0].toLowerCase() + s.slice(1) : s);
@@ -110,12 +110,12 @@ export async function assumptions({ idea, lang }) {
 
 function showcaseAssumptions() {
   return {
-    title: "Roast Room: provjera ideje prije ulaganja",
+    title: "Dokaži: provjera ideje prije ulaganja",
     oneLiner: "AI rastavlja ideju na pretpostavke i ne pušta dalje dok student ne donese dokaze od stvarnih kupaca.",
     customer: "Studenti i mladi do 30 u Hrvatskoj s konkretnom idejom, koji još nisu uložili puno vremena ni novca.",
     stage: "idea", payer: "third_party",
     assumptions: withRisk([
-      { text: "Studenti će stvarno izaći i napraviti test (npr. 5 razgovora) kad im alat to zada, umjesto da odustanu na zaključanom koraku.", type: "customer", impact: 5, uncertainty: 5, why: "Cijela petlja ovisi o tome da netko donese dokaz. Bez toga je Roast Room još jedan chatbot.", rules: ["M3.R8", "M0.5"], module: "M3" },
+      { text: "Studenti će stvarno izaći i napraviti test (npr. 5 razgovora) kad im alat to zada, umjesto da odustanu na zaključanom koraku.", type: "customer", impact: 5, uncertainty: 5, why: "Cijela petlja ovisi o tome da netko donese dokaz. Bez toga je Dokaži još jedan chatbot.", rules: ["M3.R8", "M0.5"], module: "M3" },
       { text: "Netko će za ovo platiti: fakulteti ili studentski programi licencu, ili studenti pretplatu od oko 5 € mjesečno.", type: "pay", impact: 5, uncertainty: 4, why: "Ni jedan razgovor o plaćanju još nije obavljen.", rules: ["M5.R1", "M2.R5", "M9.R5"], module: "M5" },
       { text: "Studenti s idejom žele kritičku provjeru prije gradnje, a ne samo potvrdu da je ideja dobra.", type: "problem", impact: 5, uncertainty: 4, why: "Ako većina traži potvrdu, proizvod koji 'roasta' neće se koristiti.", rules: ["M1.R5", "M0.2"], module: "M1" },
       { text: "Studenti danas ideju provjeravaju uglavnom kod prijatelja i obitelji, a ne kod nepoznatih kupaca.", type: "customer", impact: 4, uncertainty: 3, why: "To je problem koji rješavamo. Imamo samo anegdote, ne podatke.", rules: ["M3.R2", "M0.3"], module: "M3" },
@@ -356,7 +356,7 @@ function showcaseTest(by) {
     why: "Pretpostavka je o ponašanju, pa je jedini dobar dokaz prošlo ponašanje (M0.1, M3.R1). Anketa bi dala uljudne odgovore.",
     steps: [
       "Nađi 5 studenata koji trenutno imaju ideju za posao (ne prijatelje iz tima) (M3.R2).",
-      "Razgovor od 15 minuta, uživo ili na pozivu. Ne spominji Roast Room dok ne završiš pitanja (M3.R4).",
+      "Razgovor od 15 minuta, uživo ili na pozivu. Ne spominji Dokaži dok ne završiš pitanja (M3.R4).",
       "Zapiši doslovne odgovore odmah nakon razgovora u bilješke, jedan dokument po osobi (M3.R10).",
       "Na kraju svakog razgovora zatraži konkretnu obvezu: termin razgovora s njihovim prvim nepoznatim kupcem u sljedećih 7 dana (M5.R5).",
       "Zalijepi bilješke ovdje. Alat označava što je podatak, što procjena, a što dokaz prema kriteriju.",

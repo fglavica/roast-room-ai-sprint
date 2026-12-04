@@ -8,7 +8,7 @@ let failed = 0;
 const ok = (cond, msg) => { console.log(`  ${cond ? "ok  " : "FAIL"} ${msg}`); if (!cond) failed++; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const rosterKeys = SEATS.map((s) => s.key);
-const IDEA_HR = "Roast Room: web alat za studente i mlade u Hrvatskoj koji imaju poslovnu ideju. AI rastavi ideju na pretpostavke, postavlja neugodna pitanja i generira test na hrvatskom. Studenti ili fakulteti plaćaju pretplatu od 5 € mjesečno.";
+const IDEA_HR = "Dokaži: web alat za studente i mlade u Hrvatskoj koji imaju poslovnu ideju. AI rastavi ideju na pretpostavke, postavlja neugodna pitanja i generira test na hrvatskom. Studenti ili fakulteti plaćaju pretplatu od 5 € mjesečno.";
 const IDEA_EN = "A consumer brand of cold-brew coffee for students in Zagreb, sold through Instagram and TikTok, with a weekly subscription. We would hire two part-time baristas and a small team to run pop-ups.";
 
 async function collect(session, timeoutMs = 30000) {

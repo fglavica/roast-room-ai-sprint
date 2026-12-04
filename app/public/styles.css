@@ -1,4 +1,4 @@
-/* Roast Room (Algebra Sprint AI re-work).
+/* Dokaži (Algebra Sprint AI re-work).
    A dark room with one warm accent (ember) for actions and the lock, and a traffic light
    (red / amber / green) that belongs to the content, not the chrome. Manrope for text,
    JetBrains Mono for anything that is a label, a criterion, or a script to read aloud. */
@@ -526,3 +526,20 @@ details.alts li b { color: var(--ink); font-weight: 600; }
 .overall { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 12px 14px; border-radius: var(--r); background: var(--panel-2); border: 1px solid var(--line-2); font-size: 14px; color: var(--ink); }
 .overall .n { font: 800 26px/1 var(--font); letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
 .overall .n small { font: 500 12px/1 var(--mono); color: var(--ink-3); margin-left: 4px; }
+
+/* who can sit at the table: the roster gallery on the idea screen */
+.roster { display: grid; gap: 12px; padding: 12px 14px; border-radius: var(--r); background: var(--panel-2); border: 1px solid var(--line); margin-bottom: 14px; }
+.roster-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.roster-faces { display: flex; flex-wrap: wrap; row-gap: 6px; padding-left: 10px; }
+.roster-faces button { margin-left: -10px; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; position: relative; transition: transform 0.2s var(--ease); }
+.roster-faces button:hover, .roster-faces button:focus-visible { transform: translateY(-3px); z-index: 2; }
+.roster img { display: block; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; background: var(--panel-3); border: 2px solid var(--panel); box-shadow: 0 0 0 1.5px var(--c, var(--line-2)); }
+.roster-text { flex: 1 1 220px; margin: 0; font-size: 13px; color: var(--ink-3); line-height: 1.45; }
+.roster-text b { color: var(--ink); }
+.roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.rcard { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px 12px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); }
+.rcard img { width: 48px; height: 48px; }
+.rcard b { display: block; color: var(--ink); font-size: 13.5px; line-height: 1.2; }
+.rcard small { display: block; color: var(--ink-3); font-size: 12px; margin-top: 2px; }
+.rcard .rq { display: block; color: var(--ink-2); font-size: 12.5px; margin-top: 6px; line-height: 1.4; }
+.rcard.hl { border-color: var(--ember); }

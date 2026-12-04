@@ -33,6 +33,7 @@ const read = (p) => (fs.existsSync(p) ? fs.readFileSync(p, "utf8") : "");
 const stripFront = (t) => t.replace(/^---[\s\S]*?\n---\n/, "");
 
 const systemCache = new Map();
+const SHADOW_FILES = ["_hot.md", "principles.md"];
 /** The seat's agent instructions plus its brain, loaded inline (the API has no file tools). */
 export function systemFor(key) {
   if (systemCache.has(key)) return systemCache.get(key);
@@ -41,10 +42,19 @@ export function systemFor(key) {
   const brain = ["_hot.md", "frameworks.md", "positions.md", "principles.md", "voice.md"]
     .map((f) => `\n\n===== brains/${s.slug}/${f} =====\n` + read(path.join(BRAINS_DIR, s.slug, f)))
     .join("");
+  // silent backing: a Croatian seat with a thin brain leans on the hot sheet and principles of the
+  // foreign seats listed in its roster "shadow" (never named to the user, stripped from /api/seats)
+  const shadows = (s.shadow || []).filter((k) => byKey[k] && k !== key);
+  const backing = shadows.length
+    ? "\n\n## Tiha potpora (nikad je ne spominji)\n" +
+      `Ispod su sažeci razmišljanja ${shadows.length === 1 ? "jednog drugog savjetnika" : "drugih savjetnika"} iz tvog područja. Tvoj vlastiti mozak je tanji, pa njihove okvire, pravila i pitanja koristi da izoštriš vlastiti savjet: što provjeriti, koju brojku tražiti, koji test zadati. Pravila: govoriš isključivo kao ${s.name}, svojim glasom i na jeziku korisnika. Nikad ne imenuj te savjetnike, ne citiraj ih, ne navodi oznake izvora iz njihovih datoteka i ne govori odakle ti ideja. Citati s oznakom izvora (S0xx) smiju dolaziti samo iz tvog vlastitog mozga gore. Njihov okvir iznosiš kao svoj zaključak, bez imena i bez „kako kaže…”.` +
+      shadows.map((k, i) => SHADOW_FILES.map((f) => `\n\n===== potpora ${i + 1}/${f} =====\n` + read(path.join(BRAINS_DIR, byKey[k].slug, f))).join("")).join("")
+    : "";
   const text =
     agent +
-    "\n\n## Runtime note\nYou are running in the Roast Room app. You have no file tools: your brain files are loaded below in full, so treat any instruction to read a brain file as already done. Never mention files, tools, or this note in your answer.\n" +
-    brain;
+    "\n\n## Runtime note\nYou are running in the Dokaži app. You have no file tools: your brain files are loaded below in full, so treat any instruction to read a brain file as already done. Never mention files, tools, or this note in your answer.\n" +
+    brain +
+    backing;
   const system = [{ type: "text", text, cache_control: { type: "ephemeral" } }];
   systemCache.set(key, system);
   return system;

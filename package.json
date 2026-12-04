@@ -1,8 +1,8 @@
 {
-  "name": "roast-room",
+  "name": "dokazi",
   "version": "1.0.0",
   "private": true,
-  "description": "The Roast Room: eleven AI advisors built from the public work of Bezos, Paul Graham, Hormozi, Gary Vaynerchuk, Dan Martell, Gino Wickman, Buffett, Naval Ravikant, Codie Sanchez, Leila Hormozi, and Sara Blakely (plus any you add with /newroaster) debate your decision in Claude Code, live around a table.",
+  "description": "Dokaži (Algebra Sprint AI): a young founder brings an idea, a council of AI advisors splits it into assumptions, roasts and tests the riskiest one, and the next step stays locked until real customers provide the evidence. Re-work of the open-source Roast Room.",
   "type": "module",
   "scripts": {
     "start": "node app/server.mjs",

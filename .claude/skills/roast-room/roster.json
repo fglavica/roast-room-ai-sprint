@@ -6,10 +6,10 @@
     "sumina",
     "car",
     "bakic",
-    "graham",
-    "hormozi",
-    "bezos",
-    "buffett"
+    "burazin",
+    "cvetic",
+    "boban",
+    "graham"
   ],
   "seats": [
     {
@@ -153,7 +153,10 @@
       "pillar": "Vizionar: ambicija i izvedba",
       "question": "Je li ovo dovoljno veliko i možeš li to stvarno napraviti iz Hrvatske?",
       "dimension": "Veličina vizije i izvedivost",
-      "color": "#2fa4d6"
+      "color": "#2fa4d6",
+      "shadow": [
+        "musk"
+      ]
     },
     {
       "key": "cvetojevic",
@@ -164,7 +167,11 @@
       "pillar": "Investitor: što anđeo financira",
       "question": "Zašto bih uložio u ovo i što mi pokazuješ osim priče?",
       "dimension": "Investicijska privlačnost",
-      "color": "#c9a227"
+      "color": "#c9a227",
+      "shadow": [
+        "graham",
+        "buffett"
+      ]
     },
     {
       "key": "sumina",
@@ -175,7 +182,11 @@
       "pillar": "Growth hacker: akvizicija i metrike",
       "question": "Kako dovodiš prvih tisuću korisnika i koliko te svaki košta?",
       "dimension": "Rast i ekonomija akvizicije",
-      "color": "#a3be3c"
+      "color": "#a3be3c",
+      "shadow": [
+        "hormozi",
+        "garyvee"
+      ]
     },
     {
       "key": "car",
@@ -186,7 +197,11 @@
       "pillar": "Graditelj proizvoda: tim i isporuka",
       "question": "Što možeš isporučiti u 30 dana i hoće li to itko koristiti?",
       "dimension": "Proizvod, tim i isporuka",
-      "color": "#b06ad9"
+      "color": "#b06ad9",
+      "shadow": [
+        "bezos",
+        "graham"
+      ]
     },
     {
       "key": "bakic",
@@ -197,7 +212,55 @@
       "pillar": "Financijski skeptik: brojke i rizik",
       "question": "Gdje su brojke i što se dogodi kad se ne poklope?",
       "dimension": "Financijska održivost i rizik",
-      "color": "#d6543f"
+      "color": "#d6543f",
+      "shadow": [
+        "buffett"
+      ]
+    },
+    {
+      "key": "burazin",
+      "name": "Ivan Burazin",
+      "short": "Burazin",
+      "initials": "IB",
+      "slug": "ivan-burazin",
+      "pillar": "Tech scaler: developer alati, AI infrastruktura, globalni rast",
+      "question": "Je li ovo nešto što developeri sami posežu i može li rasti globalno od prvog dana?",
+      "dimension": "Tehnološka skalabilnost i globalni rast",
+      "color": "#35c0a8",
+      "shadow": [
+        "musk",
+        "graham"
+      ]
+    },
+    {
+      "key": "cvetic",
+      "name": "Anita Cvetić Oreščanin",
+      "short": "Cvetić Oreščanin",
+      "initials": "AC",
+      "slug": "anita-cvetic-orescanin",
+      "pillar": "B2B strateg: enterprise prodaja, skaliranje, organizacija",
+      "question": "Tko kod kupca potpisuje, koliko traje prodaja i kako to skaliraš bez kaosa?",
+      "dimension": "Enterprise prodaja i organizacija",
+      "color": "#5a73e8",
+      "shadow": [
+        "wickman",
+        "martell"
+      ]
+    },
+    {
+      "key": "boban",
+      "name": "Jadranka Boban Pejić",
+      "short": "Boban Pejić",
+      "initials": "JB",
+      "slug": "jadranka-boban-pejic",
+      "pillar": "Graditeljica brenda: brendiranje, diferencijacija, lojalnost",
+      "question": "Zašto bi te kupac zapamtio i vratio se, umjesto da ode jeftinijem?",
+      "dimension": "Brend, diferencijacija i lojalnost kupaca",
+      "color": "#e58aa8",
+      "shadow": [
+        "garyvee",
+        "blakely"
+      ]
     }
   ]
 }

@@ -1,4 +1,4 @@
-// The startup knowledge base (BIRD Incubator 2026/27, compiled for Roast Room) parsed once into
+// The startup knowledge base (BIRD Incubator 2026/27, compiled for Dokaži) parsed once into
 // rules, question-bank items, red flags and sections, plus the slices each generation step gets
 // as system context. Every generated assumption, question and test cites rule ids from here.
 import fs from "node:fs";
@@ -6,7 +6,7 @@ import path from "node:path";
 import { APP_ROOT } from "./env.mjs";
 
 export const KB_PATH = path.join(APP_ROOT, "knowledge", "RoastRoom_Startup_Knowledge_Base.md");
-export const KB_HEADER = "KNOWLEDGE BASE (Roast Room, BIRD Incubator 2026/27). Cite rule ids exactly as written here.";
+export const KB_HEADER = "KNOWLEDGE BASE (Dokaži, BIRD Incubator 2026/27). Cite rule ids exactly as written here.";
 export const STAGES = ["idea", "validating", "selling"];
 export const STAGE_MODULES = { idea: ["M1", "M2", "M3", "M6", "M9"], validating: ["M3", "M4", "M5", "M6", "M7", "M9"], selling: ["M5", "M8", "M9", "M10", "M11"] };
 export const RUNGS = ["compliment", "story", "workaround", "money_spent", "commitment"];

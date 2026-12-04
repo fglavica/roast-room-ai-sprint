@@ -58,7 +58,7 @@ let H;
 // `<file>.url` sidecar (written next to every result we download), or STYLE_REF_URL for the style image.
 const STYLE_REF_URL = process.env.STYLE_REF_URL || "https://raw.githubusercontent.com/fglavica/roast-room-ai-sprint/main/.claude/skills/newroaster/assets/style-reference.jpg";
 async function ref(fileOrUrl) {
-  if (/^https?:/i.test(fileOrUrl)) return fileOrUrl;
+  if (/^(https?|data):/i.test(fileOrUrl)) return fileOrUrl;
   const side = fileOrUrl + ".url";
   if (fs.existsSync(side)) return fs.readFileSync(side, "utf8").trim();
   try { return await upload(fileOrUrl); } catch (e) {
@@ -80,12 +80,19 @@ async function upload(file) {
   return url;
 }
 
-/** One Seedream 5 Pro image-to-image job, saved to `out`. */
+// Which image model does the work. The original seven used Seedream 5 Pro at 2K (14 credits a frame);
+// PORTRAIT_MODEL=seedream/5-5-image-to-image with PORTRAIT_SIZE=1K is about 4 credits and matches the style.
+const MODEL = process.env.PORTRAIT_MODEL || "seedream/5-pro-image-to-image";
+function inputFor(prompt, image_urls) {
+  if (/^seedream\/5-5/.test(MODEL)) return { prompt, image_urls, aspect_ratio: "1:1", size: process.env.PORTRAIT_SIZE || "1K", output_format: "png", background: "opaque", nsfw_checker: false };
+  return { prompt, image_urls, aspect_ratio: "1:1", quality: process.env.PORTRAIT_QUALITY || "high", output_format: "png", nsfw_checker: false };
+}
+/** One image-to-image job, saved to `out`. */
 async function still(prompt, refs, out) {
   const image_urls = await Promise.all(refs.map(ref));
   const r = await fetch(`${API}/api/v1/jobs/createTask`, {
     method: "POST", headers: H,
-    body: JSON.stringify({ model: "seedream/5-pro-image-to-image", input: { prompt, image_urls, aspect_ratio: "1:1", quality: "high", output_format: "png", nsfw_checker: false } }),
+    body: JSON.stringify({ model: MODEL, input: inputFor(prompt, image_urls) }),
   });
   const j = await r.json();
   const id = j?.data?.taskId;
@@ -143,7 +150,7 @@ if (cmd === "photo") {
   H = { "Content-Type": "application/json", Authorization: `Bearer ${key()}` };
   const n = Number(rest[rest.indexOf("--n") + 1]) || 2;
   const src = fs.existsSync(path.join(dir, "photo-source.txt")) ? fs.readFileSync(path.join(dir, "photo-source.txt"), "utf8").trim() : "";
-  const refs = [/^https?:/i.test(src) ? src : need(path.join(dir, "photo.jpg")), need(STYLE_REF)];
+  const refs = [/^(https?|data):/i.test(src) ? src : need(path.join(dir, "photo.jpg")), need(STYLE_REF)];
   await all(Array.from({ length: n }, (_, i) => [`${STYLE} Person: ${arg}`, refs, path.join(dir, `cand${i + 1}.png`)]));
 } else if (cmd === "pick") {
   fs.copyFileSync(need(path.join(dir, `cand${arg}.png`)), path.join(dir, "base.png"));
@@ -152,7 +159,9 @@ if (cmd === "photo") {
 } else if (cmd === "frames") {
   H = { "Content-Type": "application/json", Authorization: `Bearer ${key()}` };
   const base = need(path.join(dir, "base.png"));
-  await all(Object.entries(EDITS).map(([shape, prompt]) => [prompt, [base], path.join(dir, `${shape}.png`)]));
+  // PORTRAIT_FRAMES=open,blink limits which talking frames are made (credits); default all three
+  const want = (process.env.PORTRAIT_FRAMES || "open,mid,blink").split(",").map((x) => x.trim()).filter((x) => EDITS[x]);
+  await all(Object.entries(EDITS).filter(([shape]) => want.includes(shape)).map(([shape, prompt]) => [prompt, [base], path.join(dir, `${shape}.png`)]));
 } else {
   console.error("usage: portrait.mjs photo|base|pick|frames <dir> ... | probe");
   process.exit(1);
