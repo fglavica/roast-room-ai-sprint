@@ -96,17 +96,24 @@ async function run(s, L) {
   const kb = await kbContext("takes");
   for (const k of board) emit(s, "seat_start", { seat: k });
   const takes = [];
-  const chairAt = new Set([3, 6]);
+  let chairSoFar = "";
   const onTake = async (key, r) => {
-    takes.push({ seat: key, text: r.text, assumption: r.assumption, evidenceWanted: r.evidenceWanted });
-    emit(s, "seat", { seat: key, text: r.text, assumption: r.assumption, evidenceWanted: r.evidenceWanted });
-    const n = takes.length;
-    if (chairAt.has(n) && n < board.length) {
-      chairAt.delete(n);
-      try { const line = await chairLine(L, takes.slice()); if (line) emit(s, "chair", { text: line }); } catch { /* a missing chair line is fine */ }
-    }
+    takes.push({ seat: key, text: r.text, assumption: r.assumption, evidenceWanted: r.evidenceWanted, reactsTo: r.reactsTo });
+    emit(s, "seat", { seat: key, text: r.text, assumption: r.assumption, evidenceWanted: r.evidenceWanted, reactsTo: r.reactsTo });
   };
-  await Promise.allSettled(board.map((key) => seatTake(s.idea, L, key, kb).then((r) => onTake(key, r)).catch((e) => console.error(`[idea-council] seat ${key} failed:`, e?.message || e))));
+  // A discussion, not a poll: seats speak in waves (ROAST_WAVE seats at a time). The first wave
+  // reads the idea cold; every later wave hears the takes so far and the Chair's one-line read of
+  // the tension, and must disagree or add rather than repeat. Each seat also gets its own angle
+  // brief, so the obvious assumption is named once, by whoever owns that dimension.
+  const WAVE = Math.max(1, Math.min(board.length, Number(process.env.ROAST_WAVE) || 3));
+  for (let i = 0; i < board.length; i += WAVE) {
+    const wave = board.slice(i, i + WAVE);
+    const ctx = { board, heard: takes.slice(), chair: chairSoFar };
+    await Promise.allSettled(wave.map((key) => seatTake(s.idea, L, key, kb, ctx).then((r) => onTake(key, r)).catch((e) => console.error(`[idea-council] seat ${key} failed:`, e?.message || e))));
+    if (takes.length && i + WAVE < board.length) {
+      try { const line = await chairLine(L, takes.slice()); if (line) { chairSoFar = line; emit(s, "chair", { text: line }); } } catch { /* a missing chair line is fine */ }
+    }
+  }
   if (!takes.length) throw new Error(runnerMode() === "cli" ? "No seat answered. Check that `claude -p` works in a terminal (claude --version, and that you are logged in)." : "No seat answered. Check ANTHROPIC_API_KEY and the model.");
 
   const merged = await chairMerge(s.idea, L, takes, board);
@@ -118,12 +125,30 @@ async function run(s, L) {
 // ------------------------------------------------------------------ api / cli mode: one take per seat
 const SEAT_SCHEMA = S.obj({
   take: S.str,
+  reactsTo: S.str,
   assumption: S.obj({ text: S.str, type: TYPES, impact: S.int, uncertainty: S.int, why: S.str }),
   evidenceWanted: S.str,
 });
 
-async function seatTake(idea, L, key, kb = "") {
+async function seatTake(idea, L, key, kb = "", ctx = {}) {
   const seat = byKey[key];
+  const others = (ctx.board || []).filter((k) => k !== key && byKey[k]).map((k) => `${byKey[k].short}: ${byKey[k].pillar}`).join("; ");
+  const heard = ctx.heard || [];
+  const angle = `
+YOUR ANGLE
+Your pillar: ${seat.pillar}. The question you never let go: ${seat.question || ""}. The dimension you grade: ${seat.dimension || seat.pillar}.
+The table divides the work. The other seats own: ${others || "nothing else; you are alone"}.
+Attack from your own dimension. The most obvious assumption, the one anyone at the table would name first, belongs to whoever owns that dimension; if that is not you, give it at most half a sentence and go to the assumption only your lens catches. Prefer an assumption type that matches your dimension. Two seats saying the same thing is a wasted seat.`;
+  const table = heard.length ? `
+
+<table_so_far>
+${takesText(heard)}
+</table_so_far>${ctx.chair ? `
+<chair_so_far>${ctx.chair}</chair_so_far>` : ""}
+
+You speak after these seats. This is a discussion, not a poll: open by disagreeing with one of them by short name, or by adding what nobody has said. Never repeat an assumption already on the table, even reworded; if yours is taken, take the next one in your dimension. Set "reactsTo" to the key of the seat you answer (one of: ${heard.map((x) => x.seat).join(", ")}), or "" if you add something new.` : `
+
+You speak first, before the other seats. Set "reactsTo" to "".`;
   const out = await generate({
     system: systemFor(key), schema: SEAT_SCHEMA, maxTokens: 2000, label: `take:${key}`,
     prompt: `DOKAŽI, IDEA COUNCIL: FIRST READ
@@ -134,16 +159,20 @@ A young founder in Croatia brought an idea for a first read by the board. You ho
 ${idea}
 </idea>
 
-Give your opening read in ${L.name}, first person, in your own voice and through your own lens.
+${angle}${table}
 
-- "take": at most 45 words, spoken like one line at a table. Name the single assumption behind this idea you would attack first, and why. No preamble, no greeting, no "as X I think", no source ids or citations here.
+Give your read in ${L.name}, first person, in your own voice and through your own lens.
+
+- "take": at most 45 words, spoken like one line at a table. Name the single assumption in your dimension you would attack first, and why. No preamble, no greeting, no "as X I think", no source ids or citations here. When you answer another seat, use their short name in the first sentence.
 - "assumption": that assumption as one testable sentence about the world (not about the product), with type (problem | customer | pay | channel | feasibility | other), impact 1 to 5 (how badly the idea breaks if it is false), uncertainty 1 to 5 (how little real evidence exists; the founder's conviction, friends' praise and AI estimates are not evidence), and "why" in one sentence.
 - "evidenceWanted": one sentence on what evidence from real people would satisfy you. Prefer past behaviour or money changing hands (the evidence ladder: compliments < stories < workarounds < money already spent < commitments); never ask for a survey when a past-behaviour signal is possible.
 - Roast the assumption, not the founder. Never say or imply the idea will fail or succeed, never give odds, never invent market numbers; use only numbers that appear in the idea text.
 - Keep the enum values literal; translate only the prose.`,
   });
+  const reactsTo = heard.some((x) => x.seat === out.reactsTo) ? String(out.reactsTo) : "";
   return {
     text: String(out.take || "").replace(/\s+/g, " ").trim().slice(0, 400),
+    reactsTo,
     assumption: {
       text: String(out.assumption?.text || "").trim().slice(0, 500),
       type: TYPES.enum.includes(out.assumption?.type) ? out.assumption.type : "other",
@@ -157,7 +186,7 @@ Give your opening read in ${L.name}, first person, in your own voice and through
 const takesText = (takes) => takes.map((t) => {
   const s = byKey[t.seat];
   const a = t.assumption;
-  return `[${t.seat}: ${s?.short || t.seat}, ${s?.pillar || ""}]\ntake: ${t.text}\nassumption: ${a.text} (type ${a.type}, impact ${a.impact}, uncertainty ${a.uncertainty}) — ${a.why}\nevidence wanted: ${t.evidenceWanted}`;
+  return `[${t.seat}: ${s?.short || t.seat}, ${s?.pillar || ""}${t.reactsTo ? `, answering ${byKey[t.reactsTo]?.short || t.reactsTo}` : ""}]\ntake: ${t.text}\nassumption: ${a.text} (type ${a.type}, impact ${a.impact}, uncertainty ${a.uncertainty}) — ${a.why}\nevidence wanted: ${t.evidenceWanted}`;
 }).join("\n\n");
 
 async function chairLine(L, takes) {
@@ -219,7 +248,7 @@ function normaliseMerged(out, takes, board) {
   if (list.length < 3) throw new Error("The Chair returned too few assumptions");
   return {
     title: String(out.title || "").slice(0, 60), oneLiner: String(out.oneLiner || ""), customer: String(out.customer || ""),
-    assumptions: list, takes: takes.map((t) => ({ seat: t.seat, text: t.text })),
+    assumptions: list, takes: takes.map((t) => ({ seat: t.seat, text: t.text, reactsTo: t.reactsTo || "" })),
   };
 }
 
