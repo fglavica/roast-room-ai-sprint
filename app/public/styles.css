@@ -543,3 +543,12 @@ details.alts li b { color: var(--ink); font-weight: 600; }
 .rcard small { display: block; color: var(--ink-3); font-size: 12px; margin-top: 2px; }
 .rcard .rq { display: block; color: var(--ink-2); font-size: 12.5px; margin-top: 6px; line-height: 1.4; }
 .rcard.hl { border-color: var(--ember); }
+
+/* advisors grouped by country */
+.roster-groups { display: flex; flex-wrap: wrap; gap: 8px 22px; width: 100%; }
+.rgroup { display: grid; gap: 6px; }
+.rgroup-label, .roster-grid h4, .bgroup { font: 600 11px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.roster-grid h4, .bgroup { grid-column: 1 / -1; margin: 6px 0 -2px; display: flex; align-items: center; gap: 8px; }
+.roster-grid h4::after, .bgroup::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.roster-grid h4 small, .bgroup small { font: inherit; color: var(--ink-3); opacity: 0.8; }
+.roster-grid h4:first-child, .bgroup:first-child { margin-top: 0; }

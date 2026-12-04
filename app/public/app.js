@@ -244,12 +244,13 @@ async function openBoard() {
 function renderBoard() {
   const why = Object.fromEntries((state.recommended || []).map((x) => [x.seat, x.why]));
   const on = new Set(state.board || []);
-  $("#bgrid").innerHTML = seats.map((s) => `
+  const bcard = (s) => `
     <label class="bcard ${on.has(s.key) ? "on" : "off"}" data-seat="${s.key}">
       <img src="${stage.portrait(s.key)}" alt="">
       <span><b>${esc(s.name)}</b><small>${esc(s.pillar)}</small><span class="bq">${esc(s.question || "")}</span>${why[s.key] ? `<span class="bw">${esc(why[s.key])}</span>` : ""}</span>
       <input type="checkbox" ${on.has(s.key) ? "checked" : ""} aria-label="${esc(s.name)}">
-    </label>`).join("");
+    </label>`;
+  $("#bgrid").innerHTML = seatGroups(seats).map(([c, list]) => `<h4 class="bgroup">${esc(COUNTRY_LABEL[c] || c)}<small>${list.length}</small></h4>` + list.map(bcard).join("")).join("");
   const n = on.size;
   const c = $("#boardCount");
   c.textContent = `${n}/9 za stolom`;
@@ -751,16 +752,27 @@ function bind() {
 boot();
 
 // ------------------------------------------------------------- who can sit at the table (shown before the idea)
+const COUNTRY_LABEL = { hr: "Hrvatska", us: "SAD" };
+/** Seats grouped by country, Croatia first, roster order inside each group. */
+function seatGroups(list) {
+  const m = new Map();
+  for (const s of list) { const c = s.country || "us"; if (!m.has(c)) m.set(c, []); m.get(c).push(s); }
+  return [...m.entries()].sort((a, b) => (a[0] === "hr" ? -1 : b[0] === "hr" ? 1 : 0));
+}
 function renderRoster() {
   const root = $("#roster");
   if (!root) return;
   if (!seats.length) { root.hidden = true; return; }
   root.hidden = false;
   const av = (s) => `<img src="${stage.portrait(s.key)}" alt="" style="--c:${esc(s.color || "#555")}">`;
-  $("#rosterFaces").innerHTML = seats.map((s) => `<button type="button" data-seat="${s.key}" title="${esc(s.name)}" aria-label="${esc(s.name)}">${av(s)}</button>`).join("");
+  const groups = seatGroups(seats);
+  $("#rosterFaces").innerHTML = groups.map(([c, list]) => `
+    <div class="rgroup"><span class="rgroup-label">${esc(COUNTRY_LABEL[c] || c)} · ${list.length}</span>
+      <div class="roster-faces">${list.map((s) => `<button type="button" data-seat="${s.key}" title="${esc(s.name)}" aria-label="${esc(s.name)}">${av(s)}</button>`).join("")}</div>
+    </div>`).join("");
   $("#rosterCount").textContent = String(seats.length);
-  $("#rosterGrid").innerHTML = seats.map((s) => `
-    <div class="rcard" id="rc-${s.key}">${av(s)}<span><b>${esc(s.name)}</b><small>${esc(s.pillar)}</small><span class="rq">${esc(s.question || "")}</span></span></div>`).join("");
+  $("#rosterGrid").innerHTML = groups.map(([c, list]) => `<h4>${esc(COUNTRY_LABEL[c] || c)}<small>${list.length}</small></h4>` + list.map((s) => `
+    <div class="rcard" id="rc-${s.key}">${av(s)}<span><b>${esc(s.name)}</b><small>${esc(s.pillar)}</small><span class="rq">${esc(s.question || "")}</span></span></div>`).join("")).join("");
   const grid = $("#rosterGrid"), btn = $("#rosterToggle");
   const open = (on) => { grid.hidden = !on; btn.setAttribute("aria-expanded", String(on)); btn.textContent = on ? "Sakrij savjetnike" : "Pogledaj sve"; };
   btn.addEventListener("click", () => open(grid.hidden));

@@ -89,14 +89,21 @@ function inputFor(prompt, image_urls) {
 }
 /** One image-to-image job, saved to `out`. */
 async function still(prompt, refs, out) {
-  const image_urls = await Promise.all(refs.map(ref));
-  const r = await fetch(`${API}/api/v1/jobs/createTask`, {
-    method: "POST", headers: H,
-    body: JSON.stringify({ model: MODEL, input: inputFor(prompt, image_urls) }),
-  });
-  const j = await r.json();
-  const id = j?.data?.taskId;
-  if (!id) throw new Error(`createTask: ${JSON.stringify(j)}`);
+  // a job that was created but whose result never downloaded (network blip) is polled again
+  // from its `<out>.task` sidecar instead of being paid for twice
+  const taskFile = out + ".task";
+  let id = fs.existsSync(taskFile) && !fs.existsSync(out) ? fs.readFileSync(taskFile, "utf8").trim() : "";
+  if (!id) {
+    const image_urls = await Promise.all(refs.map(ref));
+    const r = await fetch(`${API}/api/v1/jobs/createTask`, {
+      method: "POST", headers: H,
+      body: JSON.stringify({ model: MODEL, input: inputFor(prompt, image_urls) }),
+    });
+    const j = await r.json();
+    id = j?.data?.taskId;
+    if (!id) throw new Error(`createTask: ${JSON.stringify(j)}`);
+    fs.writeFileSync(taskFile, id + "\n");
+  }
   const t0 = Date.now();
   for (let delay = 4000; ; delay = Math.min(delay * 1.25, 15000)) {
     if (Date.now() - t0 > 15 * 60 * 1000) throw new Error(`${path.basename(out)}: timed out`);
@@ -111,6 +118,7 @@ async function still(prompt, refs, out) {
     if (!url) throw new Error(`${path.basename(out)}: no result url`);
     fs.writeFileSync(out, Buffer.from(await (await fetch(url)).arrayBuffer()));
     fs.writeFileSync(out + ".url", url + "\n");
+    fs.rmSync(taskFile, { force: true });
     return out;
   }
 }
