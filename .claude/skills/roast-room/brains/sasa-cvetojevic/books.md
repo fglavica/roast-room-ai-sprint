@@ -24,6 +24,9 @@ Kratki tekstovi s ironijom i brojkama. Ne čine seriju, ali pokazuju stav.
 - **S036:** kako pad velikog dužnika (Agrokor) ruši lanac dobavljača, mjenica i osobno jamstvo.
 - **S037:** Rimac i kako se izražava nevjerica.
 - **S038:** promašiti zvijezde i pogoditi Mjesec.
+- **S045 (X, 2026.):** kratki komentari o EU birokraciji (EU Inc), europskoj AI politici i protekcionizmu.
+- **S046, S048 (2015., 2019.):** javno testira nove usluge na sebi: Uber, e-obrt.
+- **S049 (2017.):** intervju o vlastitom pisanju na mrežama i o online prodaji: kokoš i jaje problem, korisničko iskustvo, zapošljavanje po rezultatima.
 
 ## Što korpus ne podupire
 - Nema knjige, e-knjige ni kolekcije eseja pod njegovim imenom (zaključeno iz S020 i pretrage korpusa).

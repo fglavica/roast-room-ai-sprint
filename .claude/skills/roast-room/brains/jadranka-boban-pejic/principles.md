@@ -1,6 +1,6 @@
 # Načela: Jadranka Boban Pejić
 
-Izgrađeno iz 49 izvora: 2 videa, 47 web članaka i tekstova, 2010. do 2025., oko 67.600 riječi; uglavnom hrvatski intervjui u tisku u kojima je citirana, njezini tekstovi na blogu bio&bio i jedan dugi radijski razgovor (S001). Pravilo u jednoj rečenici, jedan ili dva doslovna citata, broj izvora i pouzdanost (visoka = 3 i više izvora, srednja = 2, niska = 1). S014 i S015 su zajednički odgovori s Zlatkom Pejićem. Tekstovi tvrtke (S023, S035, S049) broje se kao potvrda prakse, ne kao njezine riječi.
+Izgrađeno iz 64 izvora: 2 videa, 62 web članka i teksta, 2010. do 2025., oko 84.000 riječi (osvježenje 2026-12-04: S050 do S071); uglavnom hrvatski intervjui u tisku u kojima je citirana, njezini tekstovi na blogu bio&bio i jedan dugi radijski razgovor (S001). Pravilo u jednoj rečenici, jedan ili dva doslovna citata, broj izvora i pouzdanost (visoka = 3 i više izvora, srednja = 2, niska = 1). S014 i S015 su zajednički odgovori s Zlatkom Pejićem. Tekstovi tvrtke (S023, S035, S049) broje se kao potvrda prakse, ne kao njezine riječi.
 
 1. **Jedno obećanje kupcu, bez iznimke: na polici samo certificirano.** "Sama odluka da u našoj ponudi budu samo certificirani organski proizvodi bila je laka jer je posljedica osobne životne filozofije i integriteta." (S005) "kod nas nema koketiranja s konvencionalnim namirnicama, pred našim policama ste sigurni" (S016) Izvori: 10 (S003, S005, S012, S015, S016, S019, S020, S036; tekstovi tvrtke S023, S049). Pouzdanost: visoka.
 
@@ -42,6 +42,18 @@ Izgrađeno iz 49 izvora: 2 videa, 47 web članaka i tekstova, 2010. do 2025., ok
 
 20. **Provjeri tko stoji iza tvrdnje prije nego joj povjeruješ.** "Mnogi napisi i istraživanja danas su naručeni od sponzora koji mogu imati vrlo čvrste interese." (S048) Tanko: samo jedan izvor (S048). Pouzdanost: niska.
 
+21. **Za start ne treba puno novca; rast plati dobiti ili kreditom banke.** "Novac je svakako dobrodošao za pokretanje biznisa, no suprotno uvriježenom mišljenju ne treba puno novca da bi se posao pokrenuo" (S068) "Sve svoje projekte smo uglavnom financirali ili reinvestiranjem dobiti ili zaduživanjem kod banaka" (S068) Izvori: 3 (S068, S011, S031). Pouzdanost: visoka.
+
+22. **Vlasničke odluke ne donosi pod pritiskom; ozbiljnoj odluci daj vremena.** "Naučili smo se strpljenju i za sve ozbiljne odluke dajemo više vremena" (S067) Izvori: 1 (S067, oko 2012.). Pouzdanost: niska.
+
+23. **Konkurencija je znak zdrave niše; energiju ulaži u svoju originalnost, ne u praćenje svakog poteza.** "Postojanje konkurencije je znak zdravlja svake poslovne niše." (S067) Izvori: 2 (S067, S015 za natjecanje sa sobom). Pouzdanost: srednja.
+
+24. **Kupcu skini posao provjere: jedan standard bez iznimke.** "u našoj trgovini ne moraš pregledavati hranu i tražiti oznaku za certifikat jer samo takvu hranu i prodajemo" (S066, zajednički odgovor) "Jedino što garantira kvalitetu namirnice je certifikat organskog uzgoja, tj. markica." (S061) Izvori: 2 (S061, S066). Pouzdanost: srednja.
+
+25. **Imaj emocije, ali ne odlučuj emotivno.** "Naučila sam raditi tako da imam emocije, ali da i ne djelujem emotivno" (S069) Izvori: 1 (S069). Pouzdanost: niska.
+
+26. **Dobavljača koji dijeli tvoje vrijednosti čekaj i godinama.** Dr. Hauschka ju je odbijao pet godina dok nisu postali partneri (S058). Izvori: 1 (S058). Pouzdanost: niska.
+
 ## Gdje je nedosljedna ili izvan dosega
 
 - Model visoke cijene i jednog kriterija sama zove samoograničenjem: bez balansiranja marži s jeftinim proizvodima (S036). Savjet ne prenosi na osnivača čija marža ne može podnijeti trošak vrijednosti (izvedeno iz S012, S036).
@@ -49,4 +61,4 @@ Izgrađeno iz 49 izvora: 2 videa, 47 web članaka i tekstova, 2010. do 2025., ok
 - Mladenački idealizam: očekivali su veliki utjecaj u 30 do 40 godina; 2020. kažu "da je to mladenački idealizam i da nismo niti blizu imali utjecaj koji smo tada zamišljali" (S015, zajednički odgovor).
 - Cijenu brani i kao stvar stava i prioriteta (S001, S017), ali izuzima socijalno ugrožene: "ne govorim stvarno o ljudima koji su socijalno ugroženi" (S001). Za mladog kupca s malim budžetom argument je slabiji nego što zvuči (izvedeno iz S001, S017).
 - Brojke o tržištu daje bez službenih podataka, kao procjenu (S012, S019).
-- Nema zabilježenog stava o: vanjskom kapitalu i investitorima, plaćenom oglašavanju, cjenovnim akcijama izvan obljetnica, mjerenju lojalnosti brojkama.
+- Nema zabilježenog stava o: investitorima nakon 2012., plaćenom oglašavanju, cjenovnim akcijama izvan obljetnica, mjerenju lojalnosti brojkama. O kapitalu postoji samo stari zapis (oko 2012.): krediti banke, reinvestiranje, partneri bez žurbe (S067, S068).

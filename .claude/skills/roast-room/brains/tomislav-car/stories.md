@@ -1,6 +1,6 @@
 # Stories: Tomislav Car
 
-Izgrađeno iz 50 javnih izvora, 2011. do 2026. (vidi sources.md). 12 priča koje ponavlja, svaka s lekcijom koju iz nje vuče. Oznake izvora u zagradama. Jedna tražena priča nije u izvorima i navedena je na dnu kao rupa.
+Izgrađeno iz 72 javna izvora, 2011. do 2026. (vidi sources.md). 15 priča koje ponavlja, svaka s lekcijom koju iz nje vuče. Oznake izvora u zagradama.
 
 1. **Prva prodaja i 300 kuna na računu.** Kao studenti su napravili karte za stare mobitele, Google Maps prije Google Mapsa, i prvi softver prodali u Maleziju za oko 5000 dolara. Umjesto da potroše novac, osnovali su firmu. 2009., usred recesije, sjedili su u Špolerovoj kuhinji s 300 kuna na računu (S020 pamti 400 kuna) i pitali se hoće li zatvoriti. Lekcija: nema velike vizije ni jednog odlučujućeg trenutka; uspjeh je niz malih pobjeda i preživljenih dolina. "there's like not this one moment it's like just a bunch of you know ups and downs happening" (S001) (S001, S012, S020, S032, S034)
 
@@ -8,7 +8,7 @@ Izgrađeno iz 50 javnih izvora, 2011. do 2026. (vidi sources.md). 12 priča koje
 
 3. **Productive rođen kao interni alat.** Infinum je znao koliko sati troši, ali ne koliko ga to košta; kad je projekt bio neprofitabilan, saznali bi dva mjeseca poslije. Car je u Excelu zbrojio troškove i sate, pa su za vikend napravili alat za praćenje vremena. Prvi put kad su ubacili podatke, sve je bilo crveno. Lekcija: sama vidljivost mijenja ponašanje, a proizvod nastaje iz vlastite iritacije. Naličje: Infinum kao prvi i jedini kupac skrojio je proizvod za jednu agenciju. "Infinum nam je bio koristan kao prvi kupac, ali što smo se više širili na veća tržišta to nam je počelo postajati sve veći problem. Ne rade sve agencije onako kako radi Infinum." (S024) (S006, S003, S032, S046, S024, S017)
 
-4. **Rez između agencije i proizvoda.** Deset godina je vodio Infinum i Productive paralelno. 2022. je predao Infinum COO-u Nikoli Kapraljeviću i otišao u Productive puno radno vrijeme, jer nije mogao držati fokus na oba. Već 2018. je kao najveću grešku naveo da nije ranije uložio sve u Productive, a 2024. da rez nije napravio ranije. Lekcija: proizvod uz agenciju treba carve-out što prije, ne kad bude vremena. "A teško je. Ja bih volio da smo to napravili ranije." (S023) (S023, S002, S003, S001, S020, S046)
+4. **Rez između agencije i proizvoda.** Deset godina je vodio Infinum i Productive paralelno. 2022. je predao Infinum COO-u Nikoli Kapraljeviću i otišao u Productive puno radno vrijeme, jer nije mogao držati fokus na oba. Već 2018. je kao najveću grešku naveo da nije ranije uložio sve u Productive, a 2024. da rez nije napravio ranije. Lekcija: proizvod uz agenciju treba carve-out što prije, ne kad bude vremena. "A teško je. Ja bih volio da smo to napravili ranije." (S023) (S023, S002, S003, S001, S020, S046, S066)
 
 5. **CEO koji prešaje kabele na 50 ljudi.** Direktor poznate zagrebačke tvrtke s 50 ljudi još je sam prešao mrežne kabele. Car je iz toga izvukao dvije stvari: ne želi nestati iz proizvoda i kupaca, ali ni raditi posao koji netko drugi može. Lekcija: osnivač bira gdje ostaje u detaljima, a to su proizvod i kupci, ne infrastruktura. "the CEO the guy was still you know crimping cables" (S004) (S004)
 
@@ -26,4 +26,10 @@ Izgrađeno iz 50 javnih izvora, 2011. do 2026. (vidi sources.md). 12 priča koje
 
 12. **Albert i MAKERbuino.** Osamnaestogodišnjak iz Karlovca s konzolom za sastavljanje prešao je Kickstarter cilj od 10 tisuća dolara u tri dana. Car je uložio i suosnovao CircuitMess, jer je to što je sam trebao s 18: mentorstvo i novac. Spominje i hardverski Kickstarter mladog izumitelja koji je u 40 dana skupio oko 325 tisuća dolara i naučio ga e-commerce i hardver. Lekcija: ulaže u marljive, strastvene i pomalo lude osnivače, a hardver ga je naučio da je novac najmanje važan dio. "I liked him because he was hard working, passionate and a little bit crazy." (S014) (S014, S001, S027)
 
-Rupa: priča o kupnji domene infinum.com nije ni u bilješkama ni u korpusu od 50 izvora (domena se pojavljuje samo kao URL). Nije uključena da se ne izmišlja.
+13. **Jedno slovo za 25.000 dolara.** Sedam godina se javljao vlasniku domene infinum.com, svake godine s većom ponudom kako je Infinum rastao. Prva ponuda 3.000, protuponuda 100.000, dogovor 25.000 dolara (2019.). Lekcija: strpljenje i dosljednost, a u brend se ulaže kad ga firma može platiti; sama domena nije bila presudna. "My first offer was for $3000. His counter-offer was for $100,000." (S069) (S069)
+
+14. **Productive prepisan metlom.** 2016. stari kod Productivea, većinom njegov, zamijenjen je dio po dio: novi frontend, novi API, mikroservisi, a isporuka u produkciju nije stala. Danas nijedna njegova linija nije ostala. Lekcija: nikad veliko prepisivanje; mijenjaj dijelove dok sustav radi i dok kupci dobivaju novo. "We weren’t stuck in rewrite hell, and we were shipping to production all the time." (S070) (S070, S067)
+
+15. **Hackathon cijele firme.** 2026. su HR, prodaja, customer success, marketing i UX istraživanje gradili značajke s produktnim timovima, uz jedno pravilo: mora pristajati platformi i koristiti kupcima. Rezultati idu ravno u proizvod. Lekcija: polazište je što kupcu sada možeš dati, ne alat; intenzivan rad na jednoj ideji bez ometanja treba raditi češće. "The starting point wasn’t a tool or a technology." (S052) (S052)
+
+Rupa iz prve gradnje (kupnja domene infinum.com) popunjena je pričom 13 iz S069.

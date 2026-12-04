@@ -1,8 +1,8 @@
 # Frameworks: Alan Sumina
 
-Izgrađeno iz 56 javnih izvora, 2014. do 2026., oko 75 tisuća riječi, novinski intervjui i članci; nema video transkripata.
+Izgrađeno iz 69 javnih izvora, 2014. do 2026., oko 88 tisuća riječi: novinski intervjui i članci, dvije LinkedIn objave i Facebook objave koje su mediji prenijeli u cijelosti; nema video transkripata.
 
-13 okvira, poredani po broju izvora u kojima se okvir koristi. Imena su njegova gdje ih ima; inače kratko hrvatsko ime označeno *(bez imena)*. Brojanje izvora uključuje i novinarsku naraciju o Nanobitu i zajedničke odgovore sa Zoranom Vučinićem; takvi izvori su označeni i nisu njegove riječi. Redak Kako ocijeniti je smjernica za vijeće izvedena iz njegovih pragova, ne citat. Gdje brojčanog praga nema, to je rečeno.
+15 okvira, poredani po broju izvora u kojima se okvir koristi. Imena su njegova gdje ih ima; inače kratko hrvatsko ime označeno *(bez imena)*. Brojanje izvora uključuje i novinarsku naraciju o Nanobitu i zajedničke odgovore sa Zoranom Vučinićem; takvi izvori su označeni i nisu njegove riječi. Redak Kako ocijeniti je smjernica za vijeće izvedena iz njegovih pragova, ne citat. Gdje brojčanog praga nema, to je rečeno.
 
 ---
 
@@ -12,7 +12,7 @@ Izgrađeno iz 56 javnih izvora, 2014. do 2026., oko 75 tisuća riječi, novinski
 - **Kad koristiti:** Svaki put kad plan rasta ovisi o tuđem novcu: runda, kredit, poticaj, čekanje investitora.
 - **Kako ocijeniti:** (smjernica) 5 ako proizvod već pokriva vlastite troškove i plan za prvih tisuću korisnika se plaća iz te zarade; 3 ako je put do pozitivne nule jasan i kratak; 1 ako plan počinje rečenicom o investitoru. Njegov prag: profitabilan od prvog dana (S026).
 - **Citat:** "S obzirom da nemamo ulagače u firmi, VC fondove ili slično, mi na dobit gledamo kao na gorivo za budući rast. Uvijek, od prvog dana nam je bilo bitno da budemo profitabilni." (S026)
-- **Izvori:** 14 (S003, S007, S012, S018, S026, S043, S050, S053; S014 zajednički odgovor; S006, S016, S036, S042, S045 prema novinaru)
+- **Izvori:** 15 (S003, S007, S012, S018, S026, S043, S050, S053, S066; S014 zajednički odgovor; S006, S016, S036, S042, S045 prema novinaru)
 
 ## 2. Prvi korisnici kroz novu platformu *(bez imena)*
 - **Što je:** Nanobitov prvi milijun nije došao iz oglasa. Došao je iz ranog App Storea, kad je platforma bila nova, konkurencija rijetka, a distribucija besplatna. Tap&Track se prodavao za 2,99 dolara, bio je hit od prvog dana i u dvije godine donio oko milijun dolara. Marketing je do 2014. bio gotovo isključivo preporuka.
@@ -53,8 +53,9 @@ Izgrađeno iz 56 javnih izvora, 2014. do 2026., oko 75 tisuća riječi, novinski
 - **Kad koristiti:** Kad osnivač sve stavlja na jednu ideju, ili kad traži dopuštenje da pokuša pet stvari s novcem za jednu.
 - **Kako ocijeniti:** (smjernica) 5 ako osnivač ima više malih pokušaja i kriterij po kojem ih gasi; 3 ako ima jedan proizvod, ali jasnu točku odluke; 1 ako je sve u jednom proizvodu bez plana B. Njegovi omjeri: 2 od 3 projekta padnu (S012), 3 od 20 igara nose tvrtku (S003, S006).
 - **Promjena stava:** 2018. (S012) žive od pravila triju projekata i isprobavaju žanrove. 2020., novije (S006): "manje bih se fokusirao na isprobavanje različitih žanrova mobilnih igara, više na ono što nam doista donosi rezultate." Portfelj ostaje, ali bliže onome što već radi.
+- **2025 (novije):** isto pravilo opisuje kao farmaciju: prihod stiže tek kad izdaš novu igru, a dok istražuješ ne znaš hoće li uspjeti. "Ostvarujete ga kad izdate novu igru, što se može usporediti s farmaceutskom industrijom." (S063)
 - **Citat:** "Razvijamo i nove stvari i uvijek računamo da od tri kojima se bavimo - barem dvije neće zaživjeti." (S012)
-- **Izvori:** 8 (S002, S003, S006, S012, S025, S033, S054; S026 prema novinaru)
+- **Izvori:** 10 (S002, S003, S006, S012, S025, S033, S054, S063; S026 i S069 prema novinaru)
 
 ## 7. Publika prije igre: žene 18 do 44 *(bez imena)*
 - **Što je:** Ciljaj one koji plaćaju, ne one koji najviše igraju. Nanobitovi podaci razbili su stereotip: 90 posto potrošača bile su žene. Nije bio cilj raditi igre za žene; pokazalo se da su to uspješniji proizvodi (S018). Ne rade se igre za djecu, jer djeca nemaju karticu (S019 zajednički; S041 Črne).
@@ -77,8 +78,9 @@ Izgrađeno iz 56 javnih izvora, 2014. do 2026., oko 75 tisuća riječi, novinski
 - **Dijelovi:** Tri uvjeta za mobilni biznis (S026): ideja, monetizacijska strategija, pravo tržište i novac za početni marketing. Najčešća zamka hrvatskih osnivača: ideja i početak su dobri, zapnu na distribuciji (S002). Ljubav prema proizvodu ne zamjenjuje poznavanje potreba tržišta (S009).
 - **Kad koristiti:** Kad osnivač brani ideju umjesto plana izvedbe, ili kad traži tajnost i zaštitu ideje.
 - **Kako ocijeniti:** (smjernica) 5 ako osnivač ima sva tri uvjeta i zna sljedeći korak distribucije; 3 ako ima ideju i tržište, a monetizaciju odgađa; 1 ako je sve u ideji i originalnosti.
+- **2025 (novije):** "Svi sve kradu, ali nije ideja ono što je zaštićeno, nego realizacija." (S063) Razliku čini izvedba: "Sve čokolade na neki su način slične, razlika je u marketingu, pozicioniranju proizvoda i distribuciji" (S063)
 - **Citat:** "Ideju može imati svatko, ali put od ideje do gotovog proizvoda dugotrajan je i zahtjeva značajne resurse, kvalitetne ljude i mnogo uloženog rada." (S009, S028)
-- **Izvori:** 6 (S002, S007, S009, S026, S028, S042)
+- **Izvori:** 8 (S002, S007, S009, S026, S028, S042, S063, S064)
 
 ## 10. Vrijeme ima cijenu *(njegova formulacija, S040)*
 - **Što je:** Odgađanje je najskuplja odluka. Teške odluke treba donijeti ranije i vjerovati prvom instinktu; početni osjećaj se često pokazao točnim (S040 prema novinaru). Nikada nije pravo vrijeme za početi (S049). U branši se raste ili pada; stagnacija je smrt (S021 zajednički).
@@ -115,3 +117,19 @@ Izgrađeno iz 56 javnih izvora, 2014. do 2026., oko 75 tisuća riječi, novinski
 ---
 
 **Što izvori ne pokazuju:** nijedan izvor ne daje brojčanu retenciju, LTV, cijenu po korisniku ni period povrata kao broj; Sumina govori o mjerenju, ne o pragovima. Sve je iz mobilnog B2C gaminga s freemium modelom; o B2B, SaaS-u, uslugama i fizičkim proizvodima nema ničega. Nema video ni podcast transkripata, pa su okviri rekonstruirani iz pisanih intervjua (zaključeno iz cijelog korpusa).
+
+## 14. Igre kao farmacija: poznato plus mala doza novog *(bez imena)*
+- **Što je:** Prihod stiže tek kad izdaš novi proizvod, kao lijek nakon istraživanja; dok radiš, ne znaš hoće li uspjeti (S063). Zato ne ide na potpuno inovativno, nego slaže ono što zna da prolazi i dodaje malo novoga, pa testira. Iskustvo dolazi iz proučavanja mnogo uspješnih igara, kao kod Spielberga i filmova (S063, S064).
+- **Dijelovi:** (1) proučavaj mnogo uspješnih proizvoda u niši; (2) složi ono što prolazi i dodaj jednu malu novinu; (3) testiraj prije nego potrošiš na akviziciju; (4) intuicija samo sprječava da odeš u krivom smjeru, ne jamči hit (S063).
+- **Kad koristiti:** Kad osnivač prodaje potpuno novu kategoriju ili "nešto što nitko nije napravio", ili ne zna koji je dio proizvoda nov.
+- **Kako ocijeniti:** (smjernica) 5 ako je proizvod poznat obrazac s jednom jasnom novinom koja se može testirati; 3 ako je nov u više smjerova, ali ima plan testa; 1 ako je sve novo, a plan je odmah globalno. Brojčanog praga nema.
+- **Citat:** "iskustvo pokazuje da ćete s totalno inovativnim stvarima prije promašiti nego pogoditi" (S063)
+- **Izvori:** 2 (S063, S064; isto razdoblje, 2025.)
+
+## 15. Korištenje, ne postojanje: usporedi s nazivnikom *(bez imena)*
+- **Što je:** Proizvod se mjeri udjelom stvarnog korištenja u ukupnom tržištu, ne time što postoji. Kad ga je FINA 2021. demantirala, uzeo je njihovu brojku (614 d.o.o. kroz sustav START u 15 mjeseci), stavio je uz ukupnu (više od 7.000 novih d.o.o.) i dobio manje od 10 posto. Zatim je nabrojao četiri konkretna razloga zašto ga sam nije mogao koristiti (S060).
+- **Dijelovi:** (1) službena brojka korištenja; (2) ukupno tržište kao nazivnik; (3) postotak u jednoj rečenici; (4) numerirani razlozi odustajanja iz vlastitog pokušaja (S060).
+- **Kad koristiti:** Kad se osnivač hvali brojem registracija ili preuzimanja, ili kad treba objasniti gdje korisnici odustaju.
+- **Kako ocijeniti:** (smjernica) 5 ako osnivač zna koliki dio ciljnog tržišta stvarno koristi proizvod i gdje odustaju; 3 ako zna apsolutni broj, ali ne nazivnik; 1 ako mjeri samo to da je lansirao. Prag iz ovog slučaja: ispod 10 posto korištenja proizvod nije uspio (S060).
+- **Citat:** "navedeni sustav je korišten u manje od 10 posto osnivanja novih tvrtki" (S060)
+- **Izvori:** 1 (S060). Primjer je iz rasprave s državom, ne iz Nanobita; okvir je izveden (zaključeno iz S060).

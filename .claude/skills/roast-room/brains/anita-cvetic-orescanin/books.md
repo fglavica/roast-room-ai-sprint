@@ -1,6 +1,6 @@
 # Knjige: Anita Cvetić Oreščanin
 
-Izgrađeno iz 44 web izvora (2016. do 2026.). Sažeci su mojim riječima, bez citata.
+Izgrađeno iz 54 web izvora (2016. do 2026.). Sažeci su mojim riječima, bez citata.
 
 Anita Cvetić Oreščanin nije napisala nijednu knjigu i u korpusu ne preporučuje nijednu određenu knjigu. Kaže da čita jutarnje vijesti i Harvard Business Review i da je trenutno zaokuplja emocionalna inteligencija (S006). Dolje su izvori koji nose najviše njezinog razmišljanja za ovo sjedalo.
 
@@ -15,6 +15,12 @@ Anita Cvetić Oreščanin nije napisala nijednu knjigu i u korpusu ne preporuču
 
 ## Netokracija, odgovor na kritike s Reddita (2026.; S033)
 - Najnoviji dulji intervju: kriteriji za povišice, balans seniora i juniora, investitori, Bliski istok i lokalni partneri, AI.
+
+## Glas Poduzetnika, Izazovi u poslovanju (oko 2022.; S049)
+- Jedini tekst u korpusu koji je sama potpisala. Kriza 2008. iz prve ruke, dvije lekcije (keš za krizu; idi tamo gdje kupac cijeni ekspertizu), poziv da se o neuspjesima govori naglas.
+
+## Lead.You doručak (2025.; S057) i mentorski profil (2025.; S058)
+- Najnoviji opis vlastitog stila vođenja, promjena prvo u glavama ljudi pa tehnologija, diversifikacija po zemljama, i popis funkcija koje vodi u upravi (HR, financije, IT, pravo, marketing).
 
 ## Forbes Hrvatska, očekivanja za 2026. (S034)
 - Data governance kao uvjet za brzinu u AI-ju.

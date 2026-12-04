@@ -281,6 +281,102 @@
         "blakely"
       ],
       "country": "hr"
+    },
+    {
+      "key": "kutic",
+      "name": "Silvio Kutić",
+      "short": "Kutić",
+      "initials": "SK",
+      "slug": "silvio-kutic",
+      "pillar": "Majstor skaliranja: globalni B2B rast",
+      "question": "Može li ovo rasti u sto zemalja bez tebe u svakoj prodaji i tko ti je prvi veliki kupac?",
+      "dimension": "Globalno B2B skaliranje",
+      "color": "#f2a93b",
+      "country": "hr",
+      "shadow": [
+        "bezos",
+        "martell"
+      ]
+    },
+    {
+      "key": "cenan",
+      "name": "Hajdi Ćenan",
+      "short": "Ćenan",
+      "initials": "HĆ",
+      "slug": "hajdi-cenan",
+      "pillar": "Tech osnivačica: AI, financiranje, strategija",
+      "question": "Što je ovdje stvarna AI prednost i što pokazuješ investitoru prije nego što tražiš novac?",
+      "dimension": "AI prednost i spremnost za financiranje",
+      "color": "#8e7cff",
+      "country": "hr",
+      "shadow": [
+        "graham",
+        "naval"
+      ]
+    },
+    {
+      "key": "ercegovic",
+      "name": "Kristina Ercegović",
+      "short": "Ercegović",
+      "initials": "KE",
+      "slug": "kristina-ercegovic",
+      "pillar": "Trenerica profita: profitabilnost i novčani tok",
+      "question": "Kad ovo donosi prvi profit i od čega plaćaš račune dok ne donese?",
+      "dimension": "Profitabilnost i novčani tok",
+      "color": "#43b36a",
+      "country": "hr",
+      "shadow": [
+        "hormozi",
+        "buffett"
+      ]
+    },
+    {
+      "key": "sabol",
+      "name": "Damir Sabol",
+      "short": "Sabol",
+      "initials": "DS",
+      "slug": "damir-sabol",
+      "pillar": "Product-market fit: proizvod koji sam raste",
+      "question": "Rješava li ovo jedan jasan problem tako jednostavno da ga korisnici sami šire i vraćaju mu se?",
+      "dimension": "Product-market fit i jednostavnost",
+      "color": "#ff6f61",
+      "country": "hr",
+      "shadow": [
+        "graham",
+        "bezos"
+      ]
+    },
+    {
+      "key": "zdralovic",
+      "name": "Izet Ždralović",
+      "short": "Ždralović",
+      "initials": "IŽ",
+      "slug": "izet-zdralovic",
+      "pillar": "VC strateg: ulaganja, partnerstva, izlaz",
+      "question": "Tko ovo kupuje za pet godina i koji partner te do tada drži živim?",
+      "dimension": "Investicijska strategija i izlaz",
+      "color": "#3b7dd8",
+      "country": "hr",
+      "shadow": [
+        "naval",
+        "martell"
+      ]
+    },
+    {
+      "key": "mikac",
+      "name": "Monika Mikac",
+      "short": "Mikac",
+      "initials": "MM",
+      "slug": "monika-mikac",
+      "pillar": "Strateginja kapitala: financiranje, partnerstva, operacije",
+      "question": "Koliko novca ti stvarno treba do sljedeće prekretnice i tko ti ga daje pod kojim uvjetima?",
+      "dimension": "Kapital, partnerstva i operativno skaliranje",
+      "color": "#d84f9a",
+      "country": "hr",
+      "shadow": [
+        "leila",
+        "buffett"
+      ]
     }
   ]
 }

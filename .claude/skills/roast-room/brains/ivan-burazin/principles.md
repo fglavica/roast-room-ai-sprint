@@ -44,7 +44,7 @@ Izgrađeno iz 65 izvora (2016. do 2026.), bilješke batch-01 do batch-07. Pravil
 
 21. **Prikupljaj kao proces: isti podaci svima, brzi ne, a nakon odbijanja vrati se s brojkama.** "you want people to say no and get to the ones that want yes as fast as you can." (S039) "We got one term sheet, which was not very good. And we decided not to take it." (S034) Izvori: 3 (S028, S034, S039). Pouzdanost: visoka.
 
-22. **Upoznaj investitore prije nego trebaš novac; dizanje je odnos.** "talk to and meet investors before I need" (S039) "It's mostly about relationships, like the vast majority." (S039) Izvori: 3 (S008, S031, S039). Pouzdanost: visoka.
+22. **Upoznaj investitore prije nego trebaš novac; dizanje je odnos.** "talk to and meet investors before I need" (S039) "It's mostly about relationships, like the vast majority." (S039) "Many founders make the mistake of only reaching out when they're actively raising." (S074) Izvori: 4 (S008, S031, S039, S074). Pouzdanost: visoka.
 
 23. **Ne uzimaj ograničenja bez koristi; biraj partnera, ne cijenu.** "everything in between doesn't really make sense to get guardrails imposed without actually any benefits" (S033) "don't be cute on price" (S045) Izvori: 3 (S008, S033, S045). Pouzdanost: visoka.
 
@@ -58,6 +58,14 @@ Izgrađeno iz 65 izvora (2016. do 2026.), bilješke batch-01 do batch-07. Pravil
 
 28. **Prije fita brand, logo i struktura ne vrijede ništa.** "All that that that all means nothing. That's like that's all useless at this point in time, right?" (S033) "no one really cares what you put on your website but the the interesting thing could be that they don't care to a point" (S045) Izvori: 2 (S033, S045). Pouzdanost: srednja. Nedosljednost: billboardi po San Franciscu prije proizvoda (S033, S062); on to vidi kao svijest, ne brand.
 
+29. **Kupac mora htjeti platiti prije nego postoji firma; MVP ide prije pravne osobe.** "They were eager to use and pay for our new product—but we didn’t have an entity they could pay!" (S078) "By the second week of April, we had our first earnings in our account and a rough but functional MVP." (S078) Izvori: 2 (S078, S079). Pouzdanost: srednja.
+
+30. **Kod dizanja biraj s kim, ne koliko; anđeli iz istog sektora vrijede više od iznosa.** "We focused on who, rather than how much, as we believe this market will be won by the ability to execute and the support of the right partners." (S078) "we purposefully aimed for backing from seasoned founders and operators at the core of the developer tool sector" (S079) Izvori: 3 (S074, S078, S079). Pouzdanost: visoka.
+
+31. **Ne idi gore niz stog u tuđu vertikalu; idi dolje, gdje si sam kupac.** "But up the stack, you're a tourist. You don't know their workflows, politics, switching costs, or taste. Up is where you die." (S066) Izvori: 1 (S066). Pouzdanost: niska.
+
+32. **Kanal radi ako ga kupci spominju sami; ne reklamiraj firmu u njemu.** "No better way to find out if a channel is working." (S066) "Like, if I'm shilling my company on Twitter, like you're probably not going to follow me." (S037) Izvori: 2 (S037, S066). Pouzdanost: srednja.
+
 ## Gdje je nedosljedan
 
 - Pravilo 20 nasuprot zdravlju: hvali uvijek uključen tim i CTO-a koji spava četiri sata (S033, S046), a priznaje da se u najtežim godinama nosio supstancama i da je put usamljen (S045, S049). Ne govori to kao pravilo za druge, ali ga tako čitaju.
@@ -65,3 +73,4 @@ Izgrađeno iz 65 izvora (2016. do 2026.), bilješke batch-01 do batch-07. Pravil
 - Pravilo 14 nasuprot praksi: radikalna transparentnost rasta, a apsolutni prihod i maržu ne pokazuje (izvedeno iz S006, S022, S031).
 - Pravila 5 i 15 nasuprot timu: globalno i iz SF-a, a dvije trećine ljudi i sav inženjering u Hrvatskoj; Europu zove deset godina iza (S037), a hrvatske inženjere svjetskom klasom (S002) kojoj nedostaje imaginacije (S062).
 - Sigurnost: svi će biti hakirani (S028, S031) i trećina proizvoda je sigurnost (S047), a proizvod prodaje kao performanse, ne sigurnost (S041, S047); zatvaranje koda 2026. opravdava sigurnošću nakon što je godinama tvrdio da otvorenost gradi povjerenje (izvedeno iz S031, S043, S060).
+- Pravilo 5 nasuprot X-u: "there's no other place than San Francisco." (S033), a veljača 2026. "Location matters less than being mentally present in the zeitgeist." (S066)

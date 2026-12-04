@@ -1,6 +1,6 @@
 # Okviri: Ivan Burazin
 
-Izgrađeno iz 65 izvora (2016. do 2026.): 27 videa i 38 tekstova, bilješke batch-01 do batch-07. S011, S016 i S020 nemaju njegovih izjava i ne broje se. Redoslijed: najčešće korišteni prvi. Imena su njegova gdje ih ima; inače kratko ime označeno *(bez imena)*. Redak Kako bodovati je smjernica za vijeće izvedena iz njegovih pragova, ne citat. Gotovo sve što danas govori dolazi iz jednog slučaja (Daytona 2025. i 2026., infrastruktura za AI agente u super-ciklusu); to treba imati na umu kod svakog okvira.
+Izgrađeno iz 80 izvora (2016. do 2026.): 27 videa i 53 teksta, bilješke batch-01 do batch-07 i batch-li (X, LinkedIn, Daytona blog; S066 do S080, okviri 20 do 22). S011, S016 i S020 nemaju njegovih izjava i ne broje se. Redoslijed: najčešće korišteni prvi. Imena su njegova gdje ih ima; inače kratko ime označeno *(bez imena)*. Redak Kako bodovati je smjernica za vijeće izvedena iz njegovih pragova, ne citat. Gotovo sve što danas govori dolazi iz jednog slučaja (Daytona 2025. i 2026., infrastruktura za AI agente u super-ciklusu); to treba imati na umu kod svakog okvira.
 
 ---
 
@@ -31,7 +31,8 @@ Izgrađeno iz 65 izvora (2016. do 2026.): 27 videa i 38 tekstova, bilješke batc
 - **Citat:** "Like boom or bust. There is no middle ground." (S032)
 - **Drugi citat:** "not focusing is the worst thing for us." (S062)
 - **Granica:** Sam kaže da je pivot trebao ranije, a odmah dodaje da bi ranije bilo prerano; to priznaje kao gledanje unatrag (S006, S032, S033).
-- **Izvori:** 13 (S002, S004, S006, S028, S032, S033, S035, S037, S039, S046, S054, S055, S062)
+- **Pisana verzija u trenutku pivota (travanj 2025.):** isti rez opisan kao preusmjeravanje jezgre s ljudi na agente. "Daytona has decided to realign its focus from solving developer environment inconsistencies for humans to solving runtimes for AI agents." (S068) Smjer je, kaže, dala zajednica oko open sourcea (S068). Mjesec dana prije reza objavio je da je Daytona broj jedan open source CDE (S071, 2024-12-30), pa je rez ubio i proizvod koji je vodio u svojoj kategoriji.
+- **Izvori:** 15 (S002, S004, S006, S028, S032, S033, S035, S037, S039, S046, S054, S055, S062, S068, S071)
 
 ## 4. PLG lijevak bez prodavača *(bez imena; on govori bottom-up, PLG)*
 - **Što je:** Developer sam pronađe proizvod, plati tvrtkinom karticom i povuče ga u tvrtku; veliki ugovor počinje kad u zajednički Slack kanal uđu sigurnost i nabava. Bottom-up raste bez novih ljudi, top-down traži prodavače razmjerno broju kupaca.
@@ -60,7 +61,8 @@ Izgrađeno iz 65 izvora (2016. do 2026.): 27 videa i 38 tekstova, bilješke batc
 - **Kako bodovati:** Visoko ako ljudi traže pristup, plaćaju ili zovu sami. Srednje ako kažu da je zanimljivo i pristanu na sljedeći korak. Nisko ako je dokaz pohvala, anketa ili lista čekanja. Njegov prag za fit: svi problemi su dobri problemi (premalo servera, previše upita).
 - **Citat:** "every single one that finished the call said oh send me the API key" (S033)
 - **Drugi citat:** "the market is now pulling you and you're not pushing the market anymore." (S032)
-- **Izvori:** 10 (S002, S022, S029, S032, S033, S034, S037, S039, S041, S062)
+- **Raniji oblik (2023.):** kupci su htjeli platiti prije nego je postojala firma. "They were eager to use and pay for our new product—but we didn’t have an entity they could pay!" (S078) Prije drugog pokušaja u istoj kategoriji tražio je dolazne upite, a ne mišljenja (S077).
+- **Izvori:** 12 (S002, S022, S029, S032, S033, S034, S037, S039, S041, S062, S077, S078)
 
 ## 7. Dokaz kroz NRR i stopu rasta *(bez imena)*
 - **Što je:** Dva broja koja pokazuje investitorima: koliko brzo raste prihod i rastu li postojeći kupci sami. Procjenama veličine tržišta u novoj kategoriji ne vjeruje; gleda korištenje.
@@ -97,7 +99,8 @@ Izgrađeno iz 65 izvora (2016. do 2026.): 27 videa i 38 tekstova, bilješke batc
 - **Citat:** "you shouldn't open source the core value to your customer. You should open source the core value to your user, if you can." (S043)
 - **Drugi citat:** "to have a successful open source project and a successful business, lightning has to strike twice." (S036)
 - **Promjena stava (tri faze):** 2024.: Apache 2.0 i upozorenje protiv AGPL-a jer kupac sam hosta i ne plati (S043, S053, S060). 2025. do travnja 2026.: cijeli novi proizvod pod AGPL-om, "so Amazon doesn't like just use it and so you don't get into the elastic issue." (S035), uz priznanje da nije imao vremena odvojiti repozitorije (S036). Novije, studeni 2026.: zatvorio je izvorni kod, "open source generally as a business model doesn't really make sense anymore." (S031)
-- **Izvori:** 6 (S035, S036, S043, S045, S053, S060), uz promjenu stava u S029, S031, S032
+- **Dopuna iz bloga (2024.):** siječanj 2024. licenca se još razmatra (S076); ožujak 2024. Apache 2.0 uz obećanje: "since Daytona is licensed under Apache 2.0, the community has the safeguard to create a fork should the project veer off course." (S075) Prosinac 2024. mjeri zajednicu, forkove i kontributore, ne samo zvjezdice: "While valuable, stars alone are too simplistic to serve as the sole metric of true success." (S071)
+- **Izvori:** 9 (S035, S036, S043, S045, S053, S060, S071, S075, S076), uz promjenu stava u S029, S031, S032
 
 ## 11. Zajednica oko problema, give first *(Give first je od Techstarsa)*
 - **Što je:** Zajednica oko problema koji rješavaš daje korisničku bazu, ne samo publiku, i jeftinija je od oglasa koji brzo dođu do opadajućih povrata. Prvo daš vrijednost, ne tražiš ništa; odnos se mjeri kroz dvije do tri godine, ne u leadovima.
@@ -143,7 +146,8 @@ Izgrađeno iz 65 izvora (2016. do 2026.): 27 videa i 38 tekstova, bilješke batc
 - **Citat:** "how easily can an agent autonomously access, autonomously understand, autonomously operate within this environment?" (S040)
 - **Drugi citat:** "you sell to the parent and the child." (S032)
 - **Granica:** "if you ask like what else is there in agent experience, the the short answer is like I have no idea." (S040)
-- **Izvori:** 5 (S032, S036, S038, S040, S056)
+- **Dopuna (travanj 2025.):** cloud koji pretpostavlja da nitko ne gleda; deklarativni builder jer agent nema lokalni kontekst. "Traditional clouds assume someone is there to click through dashboards or SSH into machines. Daytona assumes no one is watching." (S069)
+- **Izvori:** 6 (S032, S036, S038, S040, S056, S069)
 
 ## 16. Ubij ili melji: 3 do 4 mjeseca bez znaka fita *(bez imena)*
 - **Što je:** U brzom valu, ako nakon 3 do 4 mjeseca nema ni naznake fita, ugasi i idi dalje. Između YC škole ubij i ponovi i istočnoeuropske melji do kraja; test je izaziva li proizvod zanimanje.
@@ -162,7 +166,8 @@ Izgrađeno iz 65 izvora (2016. do 2026.): 27 videa i 38 tekstova, bilješke batc
 - **Citat:** "it was basically every time we do fundraise, we run a process." (S028)
 - **Drugi citat:** "Write it short. Like has to be like a tweet." (S028)
 - **Granica:** "I'm not a VC so I don't I I don't know how that looks" (S028); preporuke petorice priznaje da nije mogao na pre-seedu jer nije imao veze (S039).
-- **Izvori:** 5 (S024, S028, S039, S044, S050)
+- **Dopuna (seed 2024.):** sedam savjeta iz seed runde: founder-market fit (pravo da preuzmeš tržište), timing, odnosi prije potrebe, iskusni partneri, transparentnost, struktura open sourcea, prikupljanje kao prodaja. "Fundraising is sales - sell your company and vision to investors. Run a structured, efficient fundraising process." (S074) Linije, ne točke (Mark Suster): redovita izvješća investitoru pokazuju putanju (S074). Pitanje koje mora znati odgovoriti: "Why do you have the right to run and to take over this market?" (S074)
+- **Izvori:** 7 (S024, S028, S039, S044, S050, S074, S078)
 
 ## 18. Ljestvica investabilnosti na pre-seedu *(bez imena)*
 - **Što je:** Tko dobije prvi novac, redom: osnivač koji je investitorima već zaradio, osnivač koji je propao s tuđim novcem, pečati (Ivy League, Google, OpenAI), mreža i obitelj, i na kraju oni bez ičega, kojima treba odlična priča, radni proizvod i korisnici. Iz Hrvatske dolaziš s popustom na cijenu i percepciju.
@@ -182,6 +187,31 @@ Izgrađeno iz 65 izvora (2016. do 2026.): 27 videa i 38 tekstova, bilješke batc
 - **Drugi citat:** "if it fails like miserably like you just don't we just don't do those things anymore" (S044)
 - **Izvori:** 5 (S001, S044, S046, S048, S060)
 
+## 20. Idi niz stog, ne uz njega *(bez imena)*
+- **Što je:** Gotovo nitko nije uspio idući gore niz stog (u tuđe vertikale i tijekove rada); uspješni idu dolje, prema primitivima koje kao kupac poznaju. U vertikali sa zadanim pobjednikom trošak prelaska je društven, ne cijena ni značajke.
+- **Dijelovi:** 1) Jesi li ti kupac sloja koji gradiš? 2) Poznaješ li tijekove rada, politiku i ukus kupca? 3) Postoji li u vertikali zadani pobjednik? 4) Ako da, cijena i značajke ga ne mijenjaju.
+- **Kad ga koristi:** Kad osnivač s horizontalnim alatom želi ući u vertikalu, ili kad veliki igrač ulazi u tuđe tržište.
+- **Kako bodovati:** Visoko ako osnivač gradi sloj ispod sebe koji sam koristi. Nisko ako ulazi u vertikalu kao turist, bez znanja tijekova rada, protiv etabliranog zadanog izbora.
+- **Citat:** "Almost no company has succeeded by going up the stack. Everyone who has, went down." (S066)
+- **Drugi citat:** "Every vertical has an incumbent that became the default. Once that happens, the switching cost is purely social, not price or features." (S066)
+- **Izvori:** 1 (S066), dvije objave na X-u, rujan 2026.
+
+## 21. Dokaz prije drugog pokušaja: upiti, plaćanje, pa firma *(bez imena)*
+- **Što je:** Prije nego je riskirao karijeru na drugom pokušaju u istoj kategoriji, tražio je vanjske signale: dolazne upite, interes analitičara, javne slučajeve velikih tvrtki. Zatim MVP do točke kad kupci žele platiti, tek onda firma, pa novac od ljudi iz sektora.
+- **Dijelovi:** 1) Je li ovo samo još jedan balon? 2) Dolazni interes bez guranja. 3) MVP do spremnosti na plaćanje. 4) Pravna osoba kad netko želi platiti. 5) Biraj s kim dižeš, ne koliko.
+- **Kad ga koristi:** Kod povratka u kategoriju u kojoj je već propao (Codeanywhere, Daytona 2023.).
+- **Kako bodovati:** Visoko ako osnivač ima kupce koji žele platiti prije nego je sve formalno. Nisko ako firma, logo i runda dolaze prije prvog kupca.
+- **Citat:** "They were eager to use and pay for our new product—but we didn’t have an entity they could pay!" (S078)
+- **Drugi citat:** "But a nagging question remained: was this just another bubble?" (S077)
+- **Izvori:** 3 (S077, S078, S079)
+
+## 22. Definiraj bučnu kategoriju *(bez imena)*
+- **Što je:** Kad se u kategoriju ugura 40-ak tvrtki koje to nisu, kupac ne zna što mu treba. Vođa kategorije definira što proizvod mora moći (pauza, nastavak, stanje) i razdvaja prave konkurente od imitatora.
+- **Kad ga koristi:** Kad tržište postane moderno i svi se prozivaju istim imenom.
+- **Kako bodovati:** Visoko ako osnivač zna jednu rečenicu po kojoj se njegov proizvod razlikuje od imitatora. Nisko ako se predstavlja trendovskom riječi.
+- **Citat:** "The problem with undefined markets is that the noise drowns out the signal." (S066)
+- **Izvori:** 1 (S066)
+
 ---
 
 ## Gdje okviri griješe ili se ne slažu
@@ -191,3 +221,6 @@ Izgrađeno iz 65 izvora (2016. do 2026.): 27 videa i 38 tekstova, bilješke batc
 - Smjela predviđanja izrečena kao sigurnost: svi će biti hakirani u 12 mjeseci (S028, S031), CPU kriza veća od GPU krize (S037), ChatGPT bez mjesta uz osobne agente (S031), SaaS agenti nestaju za 12 mjeseci (S039). Sam kaže da su mu se prognoze ostvarile, ali ne u razmjerima koje je mislio (S041).
 - Prodaja: 2024. tvrdi da njegov proizvod uspijeva samo top-down (S048), 2026. da je sve PLG (S031). Oba su bila točna za svoj proizvod; okvir 4 nije univerzalan.
 - Open source: tri suprotna stava u dvije godine (okvir 10); prije savjeta o licenci pitaj koji datum vrijedi.
+- Lokacija: 2025. "there's no other place than San Francisco." (S033), a veljača 2026. "You can pretty much win from anywhere if you're locked in." (S066). Sjedište je 2024. bilo u New Yorku (S070).
+- Prodaja 2023.: enterprise prije javnog lansiranja, Fortune 500 plaća (S079); to je bio ispravan dokaz za proizvod koji je kasnije ugasio.
+- Veličina tržišta: piše da će godišnje raditi "at least 164 trillion sandboxes" (S068), a ozbiljnim procjenama veličine tržišta kaže da ne bi previše vjerovao (S022).

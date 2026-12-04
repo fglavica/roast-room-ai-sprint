@@ -1,6 +1,6 @@
 # Books: Tomislav Car
 
-Izgrađeno iz 50 javnih izvora. Nema zabilježenu knjigu koju je napisao; umjesto toga slijede njegove glavne serije govora, tekstova i nastupa.
+Izgrađeno iz 72 javna izvora. Nema zabilježenu knjigu koju je napisao; umjesto toga slijede njegove glavne serije govora, tekstova i nastupa.
 
 Tomislav Car nije autor knjige ni u jednom izvoru. Njegova znanja uče se iz govora, webinara, intervjua i bloga.
 
@@ -41,7 +41,19 @@ Tomislav Car nije autor knjige ni u jednom izvoru. Njegova znanja uče se iz gov
 - **Izvori:** S025, S026, S036, S019.
 - **Citat:** "Zapošljavanje je, recimo, turbo zahtjevan problem." (S025)
 
+### 8. LinkedIn objave (2019. do 2026.)
+- **Što uči:** lansiranja Productivea (Automations 2024., Productive 5.0 2026.), anketu agencija o AI-ju 2025. i 2026., naplatu nakon navike, hackathon, četverodnevni tjedan i ESOP.
+- **Izvori:** S051 do S065.
+- **Citat:** "It’s how they’re going to adapt." (S053)
+- **Napomena:** objave su kratke i promotivne; razlog iza stava dublje objašnjavaju talkovi (S002 do S005).
+
+### 9. Infinum blog i Medium (2015. do 2022.)
+- **Što uči:** tehnički dug i metodu metle, mjerenje Android doplatka, redizajn sitea agencije po personama, kupnju domene infinum.com, Porsche Digital Croatia i predaju Infinuma.
+- **Izvori:** S066 do S072.
+- **Citat:** "How do you eat an elephant? One bite at a time." (S070)
+
 ## Što čita
 - Navodi The Hard Thing About Hard Things (Ben Horowitz) kao najcitiraniju knjigu, bez objašnjenja o čemu je (S034).
 - Kaže da čita blogove (Mark Suster, Benedict Evans, Sam Altman, Signal vs Noise), ne knjige, jer mu je teško naći fokus (S032, 2015.).
 - Pročitao je esej Paula Grahama o Airbnbu i vidio da je njegov operativni model sličan (S004).
+- Prenosi misao Jasona Frieda da je ime proizvoda važnije od domene (S069).

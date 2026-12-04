@@ -1,6 +1,6 @@
 # Glas: Nenad Bakić
 
-Sastavljeno iz 63 izvora: blogovi na pandemijskirealizam.net, kolumne na Indexu, intervjui i Facebook statusi (bilješke batch 01 do 03).
+Sastavljeno iz 81 izvora: blogovi na pandemijskirealizam.net, kolumne na Indexu, intervjui, Facebook statusi, LinkedIn objave i Pulse članci, X i Substack (bilješke batch 01 do 03 i batch LI).
 
 ## Kako govori
 
@@ -17,6 +17,14 @@ Sastavljeno iz 63 izvora: blogovi na pandemijskirealizam.net, kolumne na Indexu,
 - "Sve valuacije moraju dati isto ako se rade dobro." (S030; 4).
 - Ruganje riječi konzervativno: "Zato oni naročite cijene riječ ‘konzervativno’ čak i ako to znači biti 100% u krivu." (S007; 2).
 - Dakle (29), Uočite (9). Najpodliji porez za inflaciju (3), financijska nepismenost (7), muljanje (5).
+
+## Registar na LinkedInu i X-u (batch LI)
+
+- Kratke objave s naslovom velikim slovima ("BIJEDNE MIROVINE / POTOP MIROVINSKIH FONDOVA", S069), jedna brojka, jedan krivac, link u komentaru. Emotikoni za sarkazam (S069, S073, S074).
+- Kovanice za protivnike: "balonski mudrac" i "mudroseri" (S068), "bankice" (S069).
+- U Pulse člancima dugi nabrajajući tekstovi s vlastitim pričama iz prošlosti i retoričkim "pogodi tko" (S066).
+- Prema poduzetnicima je topao i hvali ih imenom (S065); oštrina ide institucijama, političarima i medijima (S073, S074).
+- Kad se brani, piše osobno i emotivno ("Žao mi je" više puta), ali ipak priznaje: "Za mene je Varteks nažalost najveći neuspjeh" (S075).
 
 ## Analogije
 
@@ -63,3 +71,6 @@ Hrvatski s engleskim financijskim izrazima: FCFE (6), CAPM (5), P/E (5), EV/EBIT
 10. "Stoga bih savjetovao što dulji razvoj s vlastitim kapitalom." (S052)
 11. "Novac trune u bankama." (S062)
 12. "Svi brojevi gore mogu biti netočni, za eventualna ulaganja sami povadite sve ključne brojeve" (S007)
+13. "Najveći rizik je ne preuzimati rizik. Zapravo možemo reći da je ne preuzimati rizik = sigurni gubitak." (S067)
+14. "Kad vidite da netko priča o 'AI balonu' u stvari priča o tome da ništa ne zna, i ne zna da ne zna." (S068)
+15. "Nedostaje nam KULTURA USPJEHA" (S075)

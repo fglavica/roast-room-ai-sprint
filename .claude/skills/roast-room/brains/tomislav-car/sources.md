@@ -1,6 +1,6 @@
 # Sources: Tomislav Car
 
-50 sources (10 video, 39 web, 1 local), 122,256 words. Video dates are upload dates. Every quote in this brain carries one of these ids.
+72 sources (10 video, 46 web, 1 local, 15 linkedin), 131,072 words. Video dates are upload dates. Every quote in this brain carries one of these ids.
 
 Format: id | title | url | date | words
 
@@ -54,3 +54,35 @@ Format: id | title | url | date | words
 - S048 | Agency Owner Compensations in 2024 - Productive | https://productive.io/webinar/agency-owner-compensations-in-2024/ | undated | 514
 - S049 | ICT Business / DIGITALNA RJEŠENJA: Suradnja Infinum i A1 Hrvatska traje već 18 godina na digitalnim proizvodima | https://www.ictbusiness.info/telekomunikacije/suradnja-infinum-i-a1-hrvatska-traje-vec-18-godina-na-digitalnim-proizvodima | 2023-12-01 | 927
 - S050 | What to work on? | https://tomislavcar.com/writing/what-to-work-on | 2022-09-12 | 194
+- S051 | LinkedIn: I've been in this business for over twenty years and this has been the most intense year I've seen. | https://www.linkedin.com/posts/tomislavcar_ive-been-in-this-business-for-over-twenty-activity-7459598868427571200-DXWN | 2026-05-11 | 241
+- S052 | LinkedIn: AI has unlocked a whole new set of ideas for what Productive could do. | https://www.linkedin.com/posts/tomislavcar_ai-has-unlocked-a-whole-new-set-of-ideas-activity-7524409677905084416-hk6j | 2026-11-06 | 179
+- S053 | LinkedIn: “Are agencies going to disappear?” - I asked this question in a presentation a while back. | https://www.linkedin.com/posts/tomislavcar_are-agencies-going-to-disappear-i-asked-activity-7404561558900527106-QeJO | 2025-12-10 | 166
+- S054 | LinkedIn: Are agencies going to disappear? | https://www.linkedin.com/posts/tomislavcar_are-agencies-going-to-disappear-i-spent-activity-7435251714171019264-Jtqo | 2026-03-05 | 157
+- S055 | LinkedIn: Write up the notes, pull out the action items, update the project, log the hours... | https://www.linkedin.com/posts/tomislavcar_bye-bye-busy-work-how-the-agents-are-taking-activity-7473671046580191232-Y8cw | 2026-06-19 | 131
+- S056 | LinkedIn: Everyone has a take on what AI is doing to agencies. | https://www.linkedin.com/posts/tomislavcar_everyone-has-a-take-on-what-ai-is-doing-to-activity-7424836133873893376-0Wtu | 2026-02-04 | 104
+- S057 | LinkedIn: AI came for your content. | https://www.linkedin.com/posts/tomislavcar_free-your-mind-to-create-while-ai-streamlines-activity-7453459824182431744-_6tf | 2026-04-24 | 61
+- S058 | LinkedIn: When you’re building a product, monetization is something you should always balance with actual usag | https://www.linkedin.com/posts/tomislavcar_when-youre-building-a-product-monetization-activity-7450531746393079808-xTFy | 2026-04-16 | 89
+- S059 | LinkedIn: AI and SaaS, the build vs. buy dilemma in 2026 | https://www.linkedin.com/posts/tomislavcar_ai-and-saas-the-build-vs-buy-dilemma-in-activity-7483126056653066240-yju4 | 2026-07-15 | 60
+- S060 | LinkedIn: On the last SaaStanak conference I had the pleasure of talking with Maja Perović Baines on a bunch o | https://www.linkedin.com/posts/tomislavcar_on-the-last-saastanak-conference-i-had-the-activity-7473015614727491584-qA1Z | 2026-06-17 | 85
+- S061 | LinkedIn: We kicked the year off Productive with a large release - the long awaited Automations engine. | https://www.linkedin.com/posts/tomislavcar_we-kicked-the-year-off-productive-with-a-activity-7153769069974896640-MfP8 | 2024-01-18 | 142
+- S062 | LinkedIn: This week marks the start of the summer 4-day workweek at Productive. | https://www.linkedin.com/posts/tomislavcar_this-week-marks-the-start-of-the-summer-4-activity-7082288208054562816-9XQX | 2023-07-05 | 142
+- S063 | LinkedIn: Last week our team at Productive boldly launched a new project I personally find very exciting - and | https://www.linkedin.com/posts/tomislavcar_bold-activity-7087441670408921092-bijh | 2023-07-19 | 148
+- S064 | LinkedIn: We’ve launched “Building Productive”, a new online publication around how we’re building Productive  | https://www.linkedin.com/posts/tomislavcar_behind-product-development-building-productive-activity-7000867607943737346-Vu60 | 2022-11-22 | 63
+- S065 | LinkedIn: Next Tuesday (in Zagreb, where else), doing a talk/panel about product and service businesses with M | https://www.linkedin.com/posts/tomislavcar_mba-croatia-okrugli-stol-o-razvoju-it-bran%C5%A1e-activity-6492009229203968001-hV9n | 2019-01-18 | 42
+- S066 | Infinum Has a New CEO | https://infinum.com/blog/infinum-has-a-new-ceo/ | 2022-03-22 | 666
+- S067 | Is Your Business Sinking into Technical Debt? | https://infinum.com/blog/is-your-business-sinking-into-technical-debt/ | 2016-10-13 | 1164
+- S068 | Porsche and Infinum, Together on a Ride | https://infinum.com/the-capsized-eight/porsche-infinum-together-on-a-ride | 2020-09-08 | 256
+- S069 | We Bought One Letter for $25,000 | https://infinum.com/the-capsized-eight/we-bought-one-letter-for-25k | 2019-10-30 | 829
+- S070 | Sweep Away Technical Debt with Trigger’s Broom | https://infinum.com/the-capsized-eight/sweep-away-technical-debt-with-triggers-broom | 2018-11-15 | 1501
+- S071 | Android development is 30% more expensive than iOS. And we have the numbers to prove it! | https://medium.com/@carr_/android-development-is-30-more-expensive-than-ios-and-we-have-the-numbers-to-prove-it-202ca5f86a37 | 2015-11-17 | 771
+- S072 | Redesigning an agency website: trying to outsmart your older self | https://medium.com/@carr_/redesigning-an-agency-website-trying-to-outsmart-your-older-self-ea515bb74bf9 | 2015-09-08 | 1819
+
+## LinkedIn i slični kanali (osvježenje 2026-12-04)
+
+Dodano 22 izvora: 15 LinkedIn objava (S051 do S065), 5 tekstova s Infinum bloga (S066 do S070) i 2 s Mediuma (S071, S072).
+
+- **Radilo:** javne stranice objava (linkedin.com/posts/...) dohvaćene s preglednikovim user agentom; tekst objave stoji u JSON-LD (articleBody) ili og:description. Datum iz JSON-LD-a ili iz ID-a aktivnosti. Popis objava s javnog profila linkedin.com/in/tomislavcar.
+- **Izostavljeno jer je prekratko (ispod 25 riječi):** objave o Fable 5.1, multimodelskoj podršci, štandu na Infobip Shiftu, "Fire it up", "The Only Tool You Need", "What makes Productive different" i primjeru Scope of Work u 5.0.
+- **Povremeno blokirano:** LinkedIn vraća HTTP 429 kod brzih uzastopnih dohvata; uspjelo je nakon pauze.
+- **Zatvoreno:** X (@carr_) bez prijave daje samo bio, bez objava. Threads isto. LinkedIn Pulse članaka nije pronađeno.
+- **Zamijenjeno:** tomislavcar.com/writing za te tekstove ima samo najavu s linkom, pa su dohvaćene pune verzije s infinum.com.

@@ -1,6 +1,6 @@
 # Priče: Jadranka Boban Pejić
 
-Izgrađeno iz 49 izvora (2 videa, 47 web članaka i tekstova), 2010. do 2025., oko 67.600 riječi; većinom hrvatski novinski intervjui u kojima je citirana, njezini tekstovi na blogu bio&bio i jedan dugi radijski razgovor (S001). 13 priča. Citati su doslovni, s oznakama iz `sources.md`. Prepričano bez navodnika je parafraza. Činjenice iz tekstova novinara ili tvrtke tako su i označene.
+Izgrađeno iz 64 izvora (2 videa, 62 web članka i teksta), 2010. do 2025., oko 84.000 riječi; većinom hrvatski novinski intervjui u kojima je citirana, njezini tekstovi na blogu bio&bio i jedan dugi radijski razgovor (S001). 18 priča (14 do 18 dodane u osvježenju 2026-12-04). Citati su doslovni, s oznakama iz `sources.md`. Prepričano bez navodnika je parafraza. Činjenice iz tekstova novinara ili tvrtke tako su i označene.
 
 1. **Seminari prije trgovine.** Osamdesetih su u Jugoslaviji držali seminare o prehrani i preporučivali proizvode koji se nisu mogli kupiti, pa su ih radili sami. "mi smo morali to sve napraviti doma, da bismo ljudima pokazali na seminaru" (S001). Iz udruge je nastalo poduzeće tek kad je trebala distribucija: "Naravno, shvatili smo da za distribuciju ekoloških proizvoda ne možete biti udruga građana." (S007). Lekcija: tržište se stvara edukacijom, a tvrtka nastaje kad misija traži prodaju. (S001, S007, S011, S031)
 
@@ -27,3 +27,13 @@ Izgrađeno iz 49 izvora (2 videa, 47 web članaka i tekstova), 2010. do 2025., o
 12. **Korona: IGTV umjesto događaja u trgovini.** Kad događaja nije moglo biti, edukacija je prešla na prijenose iz trgovina: "osmislili smo javljanje uživo iz trgovina na IGTV-u s edukacijskim sadržajima" (S006). Činjenica iz S004 i S020 (novinar): promet web trgovine porastao je pet puta. Fokus je bio kontinuitet i mir (S012, S015). Lekcija: u krizi ne mijenjaj obećanje, promijeni kanal. (S004, S006, S012, S015, S020)
 
 13. **David se sam vratio.** Nije htjela djeci nametnuti svoj san; sin se nakon studija sam javio, deset godina vodio Zrno, a 2023. postao CEO (činjenica iz S003, S025, S029; njegove riječi nisu njezine). Prijenos je postupan: "nalazimo se u generacijskoj tranziciji koja će potrajati još nekoliko godina" (S011). Ona ostaje "ja kao mentorica, ambasadorica brenda i čuvarica vrijednosti" (S029). Lekcija: nasljednik koji bira nosi brend bolje od nasljednika kojeg se tjera. (S001, S003, S011, S025, S029)
+
+14. **Vesti s Hreljića.** Nisu imali novca: prve posude za seminare kupili su od prodanih vesti, novac od prvog seminara uložili u sljedeće, a Biovegu pokrenuli kreditom banke. "Mi zaista nismo imali nikakav novac kada smo počinjali." (S068) Lekcija: krenuti se može s malo; rast plaćaju dobit i banka.
+
+15. **Pet godina zvanja Dr. Hauschke.** Od 1988. zaljubljena u brend, svakih nekoliko mjeseci zvala je Njemačku dok nakon pet godina odbijanja nisu postali partneri (S058). Isti proizvodi stoje na policama od početka (S058). Lekcija: dobavljač s istim vrijednostima vrijedi čekanja, i tako se gradi polica kojoj kupac vjeruje.
+
+16. **Vi ste naša pobjednica.** Na dan dodjele EY Poduzetnika godine tim joj je na stolicu ostavio buket s porukom. "Ja sam svoju najvažniju nagradu dobila." (S064) Lekcija: priznanje tima vrijedi više od nagrade izvana.
+
+17. **Kriza oko 2012.: zbijeni redovi.** Reorganizirali su posao i postrožili kriterije prema sebi; rast je usporio, ustroj ojačao. "Kriza je usporila naš rast i mogućnost širenja. To nam je u isto vrijeme pomoglo da ojačamo unutarnji ustroj i dignemo poslovanje na višu razinu" (S067)
+
+18. **Kompostabilna folija, 2020.** U istoj godini kad piše kupcima o plastici, uvodi foliju na biljnoj bazi za vlastito pakiranje (S053). Lekcija: tekst kupcu i odluka u tvrtki idu zajedno; to je ono što kasnije postaje 111 proizvoda bez poskupljenja (vidi priču 6).

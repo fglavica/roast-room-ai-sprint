@@ -1,8 +1,8 @@
 # Knjige: Mate Rimac
 
-Izgrađeno iz 43 izvora (2015. do 2026.). Sažeci su mojim riječima, bez citata.
+Izgrađeno iz 61 izvora (2012. do 2026.). Sažeci su mojim riječima, bez citata.
 
-Mate Rimac nije napisao nijednu knjigu. Uči kroz intervjue, podcaste i vlastite Facebook statuse koje mediji pretiskuju. Dolje su dugi izvori iz kojih najviše uči, i što svaki od njih nosi za ovo sjedalo.
+Mate Rimac nije napisao nijednu knjigu. Uči kroz intervjue, podcaste, vlastite Facebook i Instagram statuse koje mediji pretiskuju i rijetke duge objave na LinkedInu. Dolje su dugi izvori iz kojih najviše uči, i što svaki od njih nosi za ovo sjedalo.
 
 ## Facebook statusi pretiskani u medijima (2016. do 2025.)
 - **Oglas za posao i kritika (S025, 2016.; pretisak S034):** ljude bira po volji, znanju i upornosti, svaka pozicija je odskočna daska; u Hrvatskoj te napadnu i kad zapošljavaš.
@@ -10,6 +10,18 @@ Mate Rimac nije napisao nijednu knjigu. Uči kroz intervjue, podcaste i vlastite
 - **Mem prosječni stručnjak naspram realnosti (S027, 2022.):** privatni ulagači preko 800 milijuna eura naspram sto puta manje javnih sredstava; graf umjesto rasprave.
 - **Drama s revizorskim izvještajem (S028, 2023.; pretisci S032, S040):** podjela firme na tri tvrtke stvara stotine ugovora među kolegama i dobit na papiru; revidirani izvještaj tiče se vlasnika, ali kašnjenje je greška koja se ne ponavlja; grupa gotovo bez duga.
 - **60 prototipova robotaksija (S030, 2025.):** javno obećanje ispuni javno na dan roka; točan iznos EU novca nasuprot medijskim brojkama; daljnji rast iz privatnog novca.
+- **LinkedIn rekord zapošljavanja (S053, 2022.; pretisak S054):** 450 novih ljudi, plan 750; ispravlja laskav broj direktora.
+- **Pljujte i mrzite (S051, 2022.):** puni tekst statusa iz S033: izlog mjeren radnim mjestima i kapitalom, uz priznanje promašenih rokova.
+- **Painting Academy (S052, 2023.):** obuka plaćena od prvog dana i bez zaključavanja ljudi.
+- **Oproštaj tete Sanje (S055, 2023.):** kultura i poštovanje prema poslu koji nitko ne vidi.
+- **Bugatti više nije gubitaš (S044, S045, 2026.):** dobit bez potpora i kritika FINA-e; objava obrisana dan kasnije.
+- **Lista poreznih dužnika (S046, S047, 2026.):** dokument umjesto rasprave, prihvaćena isprika.
+- **Prevare uz AI (S048, 2026., Instagram):** AI kao alat prevaranata.
+
+## LinkedIn objave (2023. do 2026.)
+- **Oproštaj od COO-a Franka Brunnera (S060, 2023.):** razdvajanje tvrtki bilo je "messy and difficult"; što cijeni kod operativnog direktora.
+- **Predaja Rimac Technologyja (S059, 2026.):** osnivač kao usko grlo, kriterij učinka za nasljednika, fokus na Bugatti Rimac kao CEO i CTO.
+- **Rimac Energy i podatkovni centri (S061, 2026.):** jedna rečenica o prijenosu tehnologije iz auta u AI infrastrukturu.
 
 ## Netokracija: put do kapitala (S023, 2019.)
 Najpotpunija lekcija o prikupljanju novca iz Hrvatske: nesuđeni investitor koji mjesecima vuče rok, povratak Camelu, kupac koji posuđuje bez ugovora, HBOR kredit uz prototipove kao zalog. Strateški ulagači koji su i kupci umjesto VC fondova. CEO nosi konačnu odgovornost; u krizi dolazi na posao u 8 i govori timu sve. Silicijska dolina i hype mentalitet nisu za njega. Biznis je maraton, ne sprint.

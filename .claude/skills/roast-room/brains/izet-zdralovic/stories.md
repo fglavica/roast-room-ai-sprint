@@ -1,0 +1,33 @@
+# Priče: Izet Ždralović
+
+Izgrađeno iz bilješki o 45 izvora (paneli, predavanje, hrvatski članci, LinkedIn članci i objave), 2010. do 2026. Citati su doslovni, s oznakama iz `sources.md`. Prepričano bez navodnika je parafraza. Mnoge priče dolaze iz tiska o Microblinku, ne iz njegovih usta; to piše uz priču. Priče koje se pojavljuju u najviše izvora su prve.
+
+1. **Erste i PhotoPay: prvi ugovor s poluproizvodom.** Erste je imao povjerenje u tim iz prethodne firme (e-računi) i dao im prvi ugovor dok proizvod još nije bio gotov. PhotoPay je pilotiran 2011. u aplikaciji Erste mBanking; prema članku, broj transakcija je u godinu dana skočio s 1600 na 160.000. "The use-case revealed 160% increase in the number of mobile banking users and 100 times increase in the number of mobile banking transactions which is a quite significant result." (S036) Lekcija: prvi veliki partner i njegova brojka otvaraju sljedeće banke. (S004, S011, S014, S028, S036)
+
+2. **Računi.hr: neuspjeh iz kojeg je nastao Microblink.** Prva firma (2010., BICRO uložio 900 tisuća kuna) radila je plaćanje računa kroz internet bankarstvo s dvadesetak banaka i nije uspjela. "prior to that we had another company that was a failure" (S023) Ostali su tim, znanje o uplatnicama i odnos s Ersteom. Lekcija: neuspjela firma je građevni blok, ne sramota. (S004, S022, S023, S042)
+
+3. **Premalo tržište gura u svijet.** PhotoPay je bio tehnologija koja traži primjenu, a tržište je bilo 12 europskih država s po dvadesetak banaka. "Morali smo tražiti druge primjene, osim banaka, koje bi bile dovoljno globalne." (S013) Iz čitanja uplatnica nastao je BlinkID, globalni proizvod. "We hit barriers at home, and it was the best thing that happened to us." (S025) Lekcija: lokalni problem je test, globalna primjena je posao. (S004, S013, S023, S025)
+
+4. **Photomath: potrošačka aplikacija kao marketing B2B platforme.** Damir Sabol je pomagao sinu sa zadaćom i došao na ideju; interna oklada bila je tisuće preuzimanja, a nakon TechCrunch Disrupta došli su milijuni. "We believe that PhotoMath is just the first step and a good showcase of what our mobile vision technology can do." (S030) Do kraja 2015. preko 24 milijuna preuzimanja (S040). Lekcija: proizvod koji svi vide prodaje tehnologiju firmama. (S004, S030, S040, S042)
+
+5. **Odvajanje Photomatha u zasebnu firmu.** Nakon otprilike godinu dana paralelnog rada osnivački tim se podijelio: Sabol vodi Photomath, Ždralović i Cerovec Microblink. "Photomath smo potpuno odvojili u posebnu tvrtku i oformili tim koji se potpuno fokusirao na jednu od najpopularnijih svjetskih edukacijskih aplikacija." (S041) Lekcija: svaka priča treba svoj tim i fokus; po riječima osnivača, to im je bila jedna od najboljih odluka (S003, prema članku). (S003, S004, S041, S042)
+
+6. **Silversmith: prvi vanjski novac nakon sedam godina.** Krajem 2020. bostonski growth fond uložio je 60 milijuna dolara kao manjinski ulagač; BlinkReceipt je spojen u Microblink, a CEO postaje Amerikanac Darren Bassman. "Cijeli proces investicije je bio intenzivan, ali brz." (S004) Lekcija: novac od ljudi istog mindseta, za ubrzanje profitabilnog posla, ne za kupnju firme. (S004, S005, S014, S016, S017, S027, S028)
+
+7. **Savjetnik kojeg nitko ne sluša.** Nepuna tri mjeseca nakon investicije osnivači su se povukli iz uprave, a on je postao seniorski savjetnik (S018, S019, S020). Gledano unatrag: "that's a position I would not suggest anybody to do" (S023) Lekcija: prije runde ili prodaje znaj koja ti je nova uloga; ne savjetuj firmu koju više ne vodiš. (S018, S019, S020, S023, S042)
+
+8. **Photomath ide Googleu, Microblink se kupuje.** Prodaja Photomatha Googleu bila mu je lakša jer ga identitet nije vezivao uz Photomath (S023, parafraza). Za Microblink kaže da je imao idealan scenarij: kupac je došao sam. "that's an ideal scenario and that's what we had at microblink" (S023) Lekcija: ne prodaješ, nego te kupe. Detalje uvjeta korpus ne daje. (S006, S023)
+
+9. **Lažni savjetnik u pitch decku.** Osnivač je u decku naveo savjetnika; nazvao ga je, a čovjek je rekao da nije njihov savjetnik. "if you cross that line with me for instance that for me that's a huge red flag" (S042) Startup u koji zbog laži nije uložio na početku ciklusa, kaže, ne žali (S042, parafraza). Lekcija: investitori se zovu međusobno; laž se sazna. (S042)
+
+10. **Daytona: od dva mjeseca runwaya do 100 milijuna run ratea.** Fond je Daytoni prije pivota dao više od dvadeset toplih preporuka kupcima i design partnerima (S043). "12 months ago: 2 months of runway left." (S046) Prema njegovoj objavi, za 12 mjeseci došli su do 100 milijuna dolara run ratea. "From the investor seat, I can tell you that all the glorious headlines sit on top of thousands of small, critical moments" (S043) Lekcija: iza uspjeha preko noći su fokus, pivot i upornost; investitor pomaže intro po intro. (S043, S046)
+
+11. **Sto LinkedIn konekcija.** Poznanik ga je pitao smije li vidjeti njegove konekcije i izabrao stotinu ljudi s kojima ga treba povezati. "Pitao me može li vidjeti moje LinkedIn konekcije. Odabrao je 100 konekcija s kojima je htio da ga povežem." (S013) Lekcija: preporuka vrijedi, ali on preporučuje samo proizvod u koji vjeruje, jer daje svoju vjerodostojnost. (S013)
+
+12. **Direktori koji se boje da im startup otima kruh.** U ranom Microblinku direktori velikih tvrtki bojali su se PhotoPaya, iako je namjera bila nadograditi njihove aplikacije plaćanjem kamerom. "U ranijim fazama Microblinka, događale su se situacije u kojima direktori velikih tvrtki izjavljuju bojazan" (S011) Lekcija: nađi čovjeka unutra kojem je tvoj uspjeh njegovo promaknuće. (S011)
+
+13. **Američki izbori 2016. i BlinkID.** Registracija birača uoči izbora otvorila je američko tržište: BlinkID je ušao u aplikacije partnera, privatnih tvrtki i NGO-a. "It is important to point out that the market in the US is open in this regard" (S029) Lekcija: SAD je otvoren malom dobavljaču koji prodaje kroz partnere. (S019, S029)
+
+14. **Drvo za Ameriku, skupi namještaj natrag.** Njegova slika regije: talent se izvozi kao radna snaga, a gotov proizvod kupuje skupo. "You are chopping the wood, shipping it to America, and buying expensive furniture. That’s what we’ve been doing here." (S025) Lekcija: dio talenta treba postati osnivači. Jedan izvor. (S025)
+
+15. **Angel ulaganja iz simpatije.** Počeo je kao angel bez due diligencea, ulažući u ljude koji su mu se sviđali; zatim ga je Luka Abrus pitao želi li uložiti u VC fond, i tako je došao do Silicon Gardensa (S042, parafraza). "you need to be ready to lose that money" (S042) Lekcija: simpatija nije due diligence. Angel tema pripada Saši Cvetojeviću; ovdje samo kao put do VC-a. (S042)

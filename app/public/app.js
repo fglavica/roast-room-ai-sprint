@@ -2,6 +2,7 @@
 // language → locked until real evidence is uploaded → traffic light → next riskiest assumption.
 // The AI extracts, asks, designs and tags. It never turns a light green; only evidence does.
 import { createStage } from "./stage.js";
+import { createOffice } from "./office.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -60,7 +61,8 @@ const fresh = () => ({
 });
 let state = fresh();
 let config = { runner: "demo", langs: [{ code: "hr", label: "Hrvatski" }] };
-let seats = [], board = [], stage = null, es = null;
+let seats = [], board = [], stage = null, office = null, es = null;
+let ready = false; // the founder clicked "Spreman sam": the office listens and the form is out
 const short = (k) => stage?.byKey[k]?.short || k;
 const face = (k) => (stage ? `<img src="${stage.portrait(k)}" alt="${esc(short(k))}" title="${esc(stage.byKey[k]?.name || k)}">` : "");
 
@@ -86,6 +88,8 @@ async function boot() {
     const defBtn = document.querySelector('[data-pick="default"]'); if (defBtn) defBtn.textContent = `Zadani (${board.length})`;
   } catch { seats = []; board = []; }
   stage = createStage($("#stage"), { seats });
+  office = createOffice($("#office"), { seats, portrait: stage.portrait, onPersonClick: showSeat });
+  office.setPeople(board.length ? board : seats.slice(0, 9).map((s) => s.key));
   renderRoster();
   load();
   langSel.value = state.lang;
@@ -189,6 +193,7 @@ function go(step) {
     li.setAttribute("aria-current", s === rail ? "step" : "false");
   });
   if (step === "room") requestAnimationFrame(() => stage?.layout());
+  if (step === "idea") office?.start(); else office?.stop();
   $("#work").scrollIntoView({ block: "start", behavior: "smooth" });
   save();
 }
@@ -204,11 +209,34 @@ function render() {
   if (step === "test") renderTest();
   if (step === "locked") renderLocked();
   if (step === "light") renderLight();
-  if (step === "idea") $("#ideaText").value = state.idea || "";
+  if (step === "idea") renderIdea();
   go(step);
 }
 
 // ------------------------------------------------------------- step 1: idea
+// The homepage is the office. Nobody listens until the founder says they are ready; an idea
+// that is already written (coming back from the board, a saved session) opens straight to the form.
+function renderIdea() {
+  $("#ideaText").value = state.idea || "";
+  const has = seats.length > 0;
+  $("#office").hidden = !has;
+  $("#rosterLine").hidden = !has;
+  setListening(has ? ready || Boolean(state.idea) : true, { focus: false });
+}
+
+function setListening(on, { focus = true } = {}) {
+  ready = on;
+  $("#ideaForm").hidden = !on;
+  $("#officeCta").hidden = on;
+  office?.listen(on);
+  const n = office ? Math.min(9, (board.length || seats.length)) : 0;
+  $("#ideaH1").textContent = on ? "Slušaju. Koju ideju pečemo?" : "Panel je u uredu.";
+  $("#ideaP").textContent = on
+    ? "Napiši je kao da objašnjavaš prijatelju: tko ima problem, kako ga danas rješava, što ti nudiš i tko bi to platio. Ne mora biti uredno."
+    : `${n ? `${n} savjetnika` : "Savjetnici"} brblja o tuđim idejama. Kad si spreman, utihnu i slušaju samo tebe.`;
+  if (on && focus) setTimeout(() => $("#ideaText").focus({ preventScroll: true }), 400);
+}
+
 function renderSamples() {
   $("#samples").innerHTML = SAMPLES.map((s, i) => `<button type="button" data-i="${i}" class="${s.showcase ? "showcase" : ""}">${esc(s.label)}</button>`).join("");
 }
@@ -617,23 +645,25 @@ function renderLight() {
 }
 
 // ------------------------------------------------------------- side panel
+// Each box shows up only once it has something to say; before that the workspace has the room.
 function renderPanel() {
-  const pt = $("#pTakes");
-  if (pt) {
-    pt.innerHTML = state.takes.length
-      ? state.takes.map((t) => `<li>${face(t.seat)}<span><b>${esc(short(t.seat))}</b>${esc(t.text)}</span></li>`).join("")
-      : `<li class="empty">Panel progovori nakon što predaš ideju.</li>`;
-    $("#pTakesCount").textContent = state.takes.length ? `${state.takes.length}/${(state.board?.length || board.length || state.takes.length)}` : "";
-  }
+  const hasTakes = state.takes.length > 0, hasA = state.assumptions.length > 0, hasLog = state.log.length > 0;
+  $("#pbTakes").hidden = !hasTakes;
+  $("#pbLights").hidden = !hasA;
+  $("#pbLog").hidden = !hasLog;
+  $("#panel").hidden = !(hasTakes || hasA || hasLog);
+  $(".layout").classList.toggle("solo", !(hasTakes || hasA || hasLog));
+  $("#pTakes").innerHTML = state.takes.map((t) => `<li>${face(t.seat)}<span><b>${esc(short(t.seat))}</b>${esc(t.text)}</span></li>`).join("");
+  $("#pTakesCount").textContent = hasTakes ? `${state.takes.length}/${(state.board?.length || board.length || state.takes.length)}` : "";
   const list = byRisk(state.assumptions);
   $("#pCount").textContent = list.length ? `${progress().proven}/${list.length} zeleno` : "";
-  $("#pLights").innerHTML = list.length ? list.map((a, i) => `<li class="${STATUS[a.status][1]} ${a.id === state.current ? "now" : ""}"><i></i><span>${esc(a.text)}<small>#${i + 1} · ${esc(STATUS[a.status][0])}${a.id === state.current ? " · u obradi" : ""}</small></span></li>`).join("") : `<li class="empty">Pretpostavke se pojave nakon 2. koraka.</li>`;
-  $("#pLogCount").textContent = state.log.length ? `${state.log.length} ${state.log.length === 1 ? "zapis" : "zapisa"}` : "";
-  $("#pLog").innerHTML = state.log.length ? state.log.map((e) => {
+  $("#pLights").innerHTML = list.map((a, i) => `<li class="${STATUS[a.status][1]} ${a.id === state.current ? "now" : ""}"><i></i><span>${esc(a.text)}<small>#${i + 1} · ${esc(STATUS[a.status][0])}${a.id === state.current ? " · u obradi" : ""}</small></span></li>`).join("");
+  $("#pLogCount").textContent = hasLog ? `${state.log.length} ${state.log.length === 1 ? "zapis" : "zapisa"}` : "";
+  $("#pLog").innerHTML = state.log.map((e) => {
     const a = aById(e.aid);
     const [vl] = VERDICT[e.verdict] || ["Nejasno"];
     return `<li><b>${esc(a?.text || "")}</b><span>${esc(e.summary)}</span><span class="m"><span>${new Date(e.at).toLocaleString("hr", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" })}</span><span>${esc(KIND_LABEL[e.kind] || e.kind)}</span>${bars(e.strength)}<span>${esc(vl)}</span><span>${e.files} dat. · ${Math.round(e.chars / 1000)}k zn.</span></span></li>`;
-  }).join("") : `<li class="empty">Svaki predani dokaz ostaje zapisan ovdje: tko, što, koliko jak.</li>`;
+  }).join("");
 }
 
 // ------------------------------------------------------------- export, saved, misc
@@ -686,11 +716,11 @@ async function openSession(id) {
 let newArmed = null;
 function onNew() {
   const b = $("#newBtn");
-  if (!state.assumptions.length) { state = { ...fresh(), lang: state.lang }; render(); return; }
+  if (!state.assumptions.length) { state = { ...fresh(), lang: state.lang }; ready = false; render(); return; }
   if (newArmed) {
     clearTimeout(newArmed); newArmed = null;
     b.textContent = "Nova ideja";
-    state = { ...fresh(), lang: state.lang };
+    state = { ...fresh(), lang: state.lang }; ready = false;
     save(); render(); toast("Prethodna ideja ostaje u Spremljenima.");
     return;
   }
@@ -701,7 +731,9 @@ function onNew() {
 // ------------------------------------------------------------- bind
 function bind() {
   $("#ideaForm").addEventListener("submit", onIdea);
-  $("#samples").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; $("#ideaText").value = SAMPLES[b.dataset.i].text; $("#ideaText").focus(); });
+  $("#readyBtn").addEventListener("click", () => setListening(true));
+  $("#ideaText").addEventListener("input", () => office?.react());
+  $("#samples").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; $("#ideaText").value = SAMPLES[b.dataset.i].text; $("#ideaText").focus(); office?.react(); });
   $("#lang").addEventListener("change", (e) => { state.lang = e.target.value; save(); });
   $("#newBtn").addEventListener("click", () => { es?.close(); es = null; onNew(); });
   $("#bgrid").addEventListener("click", (e) => { const card = e.target.closest(".bcard"); if (!card) return; e.preventDefault(); toggleSeat(card.dataset.seat); });
@@ -711,7 +743,7 @@ function bind() {
     renderBoard(); save();
   }));
   $("#boardGo").addEventListener("click", startCouncil);
-  $("#boardBack").addEventListener("click", () => { $("#ideaText").value = state.idea; go("idea"); });
+  $("#boardBack").addEventListener("click", () => { renderIdea(); go("idea"); });
   $$(".speed button").forEach((b) => b.addEventListener("click", () => { $$(".speed button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); stage?.setSpeed(Number(b.dataset.speed)); }));
   $("#skipBtn").addEventListener("click", () => { stage?.skip(); if (state.assumptions.length) toAssumptions(); else stage?.chairSays("Čekam da panel završi", { dots: true, tag: "preskačem" }); });
   $("#savedBtn").addEventListener("click", openSaved);
@@ -739,7 +771,7 @@ function bind() {
   $("#loop").addEventListener("click", (e) => {
     const li = e.target.closest("li"); if (!li || !li.classList.contains("done")) return;
     const s = li.dataset.step;
-    if (s === "idea") { $("#ideaText").value = state.idea; go("idea"); }
+    if (s === "idea") { renderIdea(); go("idea"); }
     else if (s === "assumptions") { renderAssumptions(); go("assumptions"); }
     else if (s === "roast") { renderRoast(); go("roast"); }
     else if (s === "test") { renderTest(); go("test"); }
@@ -760,28 +792,24 @@ function seatGroups(list) {
   return [...m.entries()].sort((a, b) => (a[0] === "hr" ? -1 : b[0] === "hr" ? 1 : 0));
 }
 function renderRoster() {
-  const root = $("#roster");
-  if (!root) return;
-  if (!seats.length) { root.hidden = true; return; }
-  root.hidden = false;
+  if (!seats.length) return;
   const av = (s) => `<img src="${stage.portrait(s.key)}" alt="" style="--c:${esc(s.color || "#555")}">`;
   const groups = seatGroups(seats);
-  $("#rosterFaces").innerHTML = groups.map(([c, list]) => `
-    <div class="rgroup"><span class="rgroup-label">${esc(COUNTRY_LABEL[c] || c)} · ${list.length}</span>
-      <div class="roster-faces">${list.map((s) => `<button type="button" data-seat="${s.key}" title="${esc(s.name)}" aria-label="${esc(s.name)}">${av(s)}</button>`).join("")}</div>
-    </div>`).join("");
   $("#rosterCount").textContent = String(seats.length);
   $("#rosterGrid").innerHTML = groups.map(([c, list]) => `<h4>${esc(COUNTRY_LABEL[c] || c)}<small>${list.length}</small></h4>` + list.map((s) => `
     <div class="rcard" id="rc-${s.key}">${av(s)}<span><b>${esc(s.name)}</b><small>${esc(s.pillar)}</small><span class="rq">${esc(s.question || "")}</span></span></div>`).join("")).join("");
+  $("#rosterToggle").addEventListener("click", () => openRoster($("#rosterGrid").hidden));
+}
+function openRoster(on) {
   const grid = $("#rosterGrid"), btn = $("#rosterToggle");
-  const open = (on) => { grid.hidden = !on; btn.setAttribute("aria-expanded", String(on)); btn.textContent = on ? "Sakrij savjetnike" : "Pogledaj sve"; };
-  btn.addEventListener("click", () => open(grid.hidden));
-  $("#rosterFaces").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-seat]");
-    if (!b) return;
-    open(true);
-    $$(".rcard.hl").forEach((x) => x.classList.remove("hl"));
-    const card = $(`#rc-${b.dataset.seat}`);
-    if (card) { card.classList.add("hl"); card.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
-  });
+  grid.hidden = !on;
+  btn.setAttribute("aria-expanded", String(on));
+  btn.textContent = on ? "Sakrij savjetnike" : "Svi savjetnici";
+}
+/** A click on someone in the office opens the roster on their card. */
+function showSeat(key) {
+  openRoster(true);
+  $$(".rcard.hl").forEach((x) => x.classList.remove("hl"));
+  const card = $(`#rc-${key}`);
+  if (card) { card.classList.add("hl"); card.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
 }

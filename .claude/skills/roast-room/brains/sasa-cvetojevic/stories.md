@@ -1,6 +1,6 @@
 # Stories: Saša Cvetojević
 
-Izrađeno iz 43 javna izvora (2011. do 2026.). Priče i slučajevi koje ponavlja: vlastite tvrtke, ulaganja, promašaji.
+Izrađeno iz 48 javnih izvora (2011. do 2026.). Priče i slučajevi koje ponavlja: vlastite tvrtke, ulaganja, promašaji.
 
 **Repsly, jedini veliki pogodak.** Prvi je ulagač u Salespod 2010., dvije do tri godine pomagao oko prvih kupaca, a 2025. prodan američkom fondu. Pokrio je gubitke ostalih. Lekcija: jedan pogodak plaća portfelj, ali čekanje iz Hrvatske traje oko 14 godina. Izvori: S027, S001, S009, S010, S016.
 - "Najbolja investicija do sada je Repsly Inc." (S016, 2019-01-06)
@@ -40,3 +40,10 @@ Izrađeno iz 43 javna izvora (2011. do 2026.). Priče i slučajevi koje ponavlja
 
 **Tesla i Sahara.** Prva Tesla 2014., rally Budimpešta do Bamaka. Htio je pokazati da elektromobilnost radi i potaknuti infrastrukturu. Lekcija: ruta je ispušni ventil, a vlastiti dokaz uvjerljiviji od govora. Izvori: S027, S001, S015.
 - "Afrika je ultimativni test na svakom planu. Tamo nikad i ništa ne ide kako ste planirali." (S015, 2020-08-09)
+
+**Prvi Uber u Zagrebu (2015.).** Na dan ulaska Ubera u Zagreb prvi se vozio i javno ga ocijenio, braneći ga kao dodatni prihod taksistima. Lekcija: novu tehnologiju isprobaj sam i sudi po iskustvu korisnika, ne po lobijima. Izvor: S048.
+- "Iskustvo je odlično. Vozila uredna, aplikacija radi odlično." (S048, 2015-10-22)
+
+**Obrt preko e-Građana (2019.).** Otvorio je obrt Spectrum online da provjeri radi li e-država, i rezultat javno opisao bez uljepšavanja. Lekcija: kritika države je jača kad si sustav sam prošao. Izvor: S046.
+
+**Carić odbija Zlatnu kunu (2020.).** Osnivač profitabilne firme odbio je nominaciju HGK-a i usput ismijao hrvatske poslovne anđele; Cvetojević, član žirija, kaže da mu je bio favorit i da ga polemika veseli. Lekcija: dio najboljih osnivača ne treba anđela, a anđeo to mora podnijeti. Izvor: S047.

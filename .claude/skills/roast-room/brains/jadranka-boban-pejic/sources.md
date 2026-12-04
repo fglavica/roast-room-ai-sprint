@@ -1,6 +1,6 @@
 # Sources: Jadranka Boban Pejić
 
-49 sources (2 video, 47 web), 67,580 words. Video dates are upload dates. Every quote in this brain carries one of these ids.
+64 sources (2 video, 62 web), 83,953 words. Video dates are upload dates. Every quote in this brain carries one of these ids.
 
 Format: id | title | url | date | words
 
@@ -53,3 +53,31 @@ Format: id | title | url | date | words
 - S047 | bio&bio slavi 20 godina: Pionir organske revolucije na hrvatskom tržištu | https://www.poduzetnistvo.org/news/bio-bio-slavi-20-godina-pionir-organske-revolucije-na-hrvatskom-trzistu | undated | 1005
 - S048 | Je li soja zaista loša za zdravlje | https://www.biobio.hr/bioblogija/li-soja-zaista-losa-zdravlje-2560/ | 2016-05-24 | 1644
 - S049 | Zdravi doručak na bio&bio način | https://www.biobio.hr/bioblogija/zdravi-dorucak-biobio-nacin-2877/ | 2019-05-06 | 810
+- S050 | Već 10 godina zajedno pišemo zdraviju biografiju | https://www.biobio.hr/bioblogija/vec-10-godina-zajedno-pisemo-zdraviju-biografiju-1651/ | 2013-05-06 | 548
+- S051 | Istinski aktivizam = mijenjanje osobnih navika | https://www.biobio.hr/bioblogija/istinski-aktivizam-mijenjanje-osobnih-navika-1377/ | 2018-09-29 | 586
+- S052 | Budi dio pozitivnih promjena | https://www.biobio.hr/bioblogija/budi-dio-pozitivnih-promjena-2980/ | 2020-04-21 | 512
+- S053 | Plastika - početak nove ere | https://www.biobio.hr/bioblogija/plastika-pocetak-nove-ere-2993/ | 2020-06-02 | 625
+- S054 | Neka nam 2021. bude najživotnija godina ikad! | https://www.biobio.hr/bioblogija/neka-nam-2021-bude-najzivotnija-godina-ikad-3083/ | 2020-12-31 | 416
+- S058 | Mojih 10 veličanstvenih | https://www.biobio.hr/bioblogija/mojih-10-velicanstvenih-3328/ | 2023-09-18 | 774
+- S061 | Jadranka Boban Pejić: Jedina garancija kvalitete namirnica je certifikat organskog uzgoja | https://www.naturala.hr/jadranka-boban-pejic-jedina-garancija-kvalitete-je-certifikat-organskog-uzgoja/ | 2017-04-21 | 2119
+- S063 | 'Uspješno poslovanje kompetentnim vođenjem i istinskom brigom za zaposlenike' - Profitiraj.hr | https://profitiraj.hr/uspjesno-poslovanje-kompetentnim-vodenjem-i-istinskom-brigom-za-zaposlenike/ | 2014-01-29 | 1388
+- S064 | Priznanje ženskom poduzetništvu i (ekologičnom) životnom projektu - Profitiraj.hr | https://profitiraj.hr/priznanje-zenskom-poduzetnistvu-i-ekologicnom-zivotnom-projektu/ | 2019-04-04 | 485
+- S066 | Jedini domaći lanac koji prodaje 100% certificiranu ekološku hranu - Profitiraj.hr | https://profitiraj.hr/jedini-domaci-lanac-koji-prodaje-100-certificiranu-ekolosku-hranu/ | 2020-09-15 | 710
+- S067 | Kako izgraditi brand koji će trajati desetljećima: Women in Adria | https://womeninadria.com/izgraditi-brand-koji-ce-trajati-desetljecima/ | undated | 1482
+- S068 | Novac za pokretanje posla: koliko je bitan?: Women in Adria | https://womeninadria.com/novac-za-pokretanje-posla/ | undated | 1830
+- S069 | Poduzetnik u genima nosi tu strast: Women in Adria | https://womeninadria.com/poduzetnik-strast/ | undated | 1224
+- S070 | Hrana za život - 30 godina knjige koja je pokrenula ideju, tržište i zajednicu | https://budidobro.com/hrana-za-zivot-30-godina-knjige-koja-je-pokrenula-ideju-trziste-i-zajednicu/ | 2025-05-14 | 1159
+- S071 | Ekološki proizvodi: Krug kvalitete se širi | https://jatrgovac.com/ekoloski-proizvodi-krug-kvalitete-se-siri/ | 2020-05-25 | 2515
+
+## Osvježenje 2026-12-04: LinkedIn i kanali u prvom licu
+
+Dodano S050 do S071. Izbačeno nakon dohvata: S055, S056, S057, S059, S060 (njezini blog tekstovi o prehrani i zdravlju, izvan stupa), S062 (kopija S069), S065 (PR bez njezinih riječi). S066 i S014/S015 su zajednički odgovori sa Zlatkom Pejićem. Datumi S067, S068 i S069 su procjena (oko 2012. do 2013.) iz sadržaja; stranice nemaju datum.
+
+Što je radilo:
+- bio&bio blog: popis svih 87 stranica bloga (610 objava), autor iz zaglavlja svake objave; 30 potpisuje ona, 5 je već bilo u korpusu. Tekstovi su očišćeni od blokova s proizvodima (skripta bi inače povukla cijelu stranicu trgovine).
+- Javne WordPress pretrage na profitiraj.hr, womeninadria.com, naturala.hr, jatrgovac.com, budidobro.com: tako su nađeni S061 do S071 (web pretraga sesije bila je potrošena).
+
+Što je bilo zaključano ili nije nađeno:
+- LinkedIn profil: HTTP 999 za anonimno čitanje. Isječci tražilice pokazuju samo dijeljene objave tvrtke (webshop, zapošljavanje) i lajkove, bez vlastitih tekstova; Pulse članaka nema.
+- LinkedIn stranice tvrtke (Biovega, bio&bio): 404 ili 429 (ograničenje broja upita).
+- Facebook i Instagram (njezini i bio&bio): nisu pokušani jer traže prijavu. X/Twitter, Medium, Substack: nema traga.

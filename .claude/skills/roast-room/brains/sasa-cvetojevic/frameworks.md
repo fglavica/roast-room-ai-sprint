@@ -1,6 +1,6 @@
 # Frameworks: Saša Cvetojević
 
-12 okvira, izvučenih iz 43 javna izvora (2011. do 2026.), pretežno iz serije Startup škola (2012. do 2013.) i dugih intervjua. Većina okvira nema ime; takvi su označeni *(bez imena)*. Pragovi su njegovi, a upute za ocjenjivanje su smjernica, ne njegova formula. Poredano po učestalosti.
+13 okvira, izvučenih iz 48 javnih izvora (2011. do 2026.), pretežno iz serije Startup škola (2012. do 2013.) i dugih intervjua. Većina okvira nema ime; takvi su označeni *(bez imena)*. Pragovi su njegovi, a upute za ocjenjivanje su smjernica, ne njegova formula. Poredano po učestalosti.
 
 ## 1. Portfelj deset prema jedan *(bez imena; u S027 ga zove "pravilo desetorke")*
 **Što je:** anđeo ulaže u deset do petnaest startupa jer većina propadne. Jedan pogodak mora pokriti sve ostalo.
@@ -97,6 +97,14 @@
 **Ocjena (smjernica):** nema brojke. Nedostatak pisanog ugovora i tri ista profila u timu su crvene zastavice (S021).
 **Citat:** "Što ranije i detaljnije, pisanim putem, uredite odnose, kasnije će poslovanje biti lakše." (S021)
 **Izvori (2):** S021, S017.
+
+## 13. Kokoš i jaje u prodaji preko interneta *(bez imena; on kaže "kokoš i jaje problem")*
+**Što je:** malo transakcija znači da logističari ne ulažu, a bez ulaganja korisničko iskustvo ostaje loše i transakcija ostaje malo. Krug se probija proizvodom koji se kupuje često, poznatim brendom i malim iznosom.
+**Dijelovi:** (1) prepoznaj krug (promet i usluga čekaju jedno drugo); (2) uđi s robom za svaki dan i malim iznosima da kupac isproba narudžbu, plaćanje i dostavu; (3) kad iskustvo prođe, kupac prelazi na skuplje; (4) ulaži u ono oko proizvoda: plaćanje, dostava, reklamacije.
+**Kada:** kod tržišta koja ovise o navici kupca i o tuđoj infrastrukturi (dostava, plaćanje).
+**Ocjena (smjernica):** inferirano iz S049. Plus ako osnivač zna koji mali, česti proizvod probija krug. Minus ako računa na dizajn trgovine, a dostava i reklamacije su tuđi problem.
+**Citat:** "Imamo kokoš i jaje problem. Kad bi se promet povećao, logističari bi uložili u kapacitete i bolje korisničko iskustvo, a promet se neće povećati dok je korisničko iskustvo loše." (S049)
+**Izvori (1):** S049.
 
 ## Gdje je nedosljedan
 - Upornost i odustajanje: hvali upornost (S004, S011), a priznaje "Ne znam kada odustati." (S013). Zaključeno iz S004, S013, S014.

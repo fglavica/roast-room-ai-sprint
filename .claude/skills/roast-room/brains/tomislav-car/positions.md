@@ -1,6 +1,6 @@
 # Positions: Tomislav Car
 
-Izgrađeno iz 50 javnih izvora, 2011. do 2026. (vidi sources.md). 28 tema. Svaki stav nosi doslovan citat, oznaku izvora i datum; citati ostaju na jeziku izvora. Gdje je mijenjao mišljenje, oba stava stoje jedno uz drugo s datumima, a noviji je označen. Teme bez dokaza kažu: nema zabilježenog stava. Citati iz S007 do S010 dolaze s panela bez oznake govornika; gdje isti stav postoji drugdje, uzet je drugi izvor.
+Izgrađeno iz 72 javna izvora, 2011. do 2026. (vidi sources.md), uključujući LinkedIn objave S051 do S065 i blog tekstove S066 do S072. 28 tema. Svaki stav nosi doslovan citat, oznaku izvora i datum; citati ostaju na jeziku izvora. Gdje je mijenjao mišljenje, oba stava stoje jedno uz drugo s datumima, a noviji je označen. Teme bez dokaza kažu: nema zabilježenog stava. Citati iz S007 do S010 dolaze s panela bez oznake govornika; gdje isti stav postoji drugdje, uzet je drugi izvor.
 
 ## 1. Prototip, validacija i prvi korisnici
 - **Stav:** Kod ranog prototipa brzina je sve. Izbaci ga i gledaj hoće li ga netko koristiti. Poslovni plan ne piše. Prije gradnje odradi dva tjedna istraživanja konkurencije i poslovnih modela. Napravi za sebe, pokaži drugima, popravi, ponavljaj dok ne klikne. Prvo pitanje: tko je kupac i kako ćeš doći do njega.
@@ -20,6 +20,9 @@ Izgrađeno iz 50 javnih izvora, 2011. do 2026. (vidi sources.md). 28 tema. Svaki
 - "once everybody figures out how to do that then you know the margins are going to get compressed" (S007, 2025-12-17)
 - "we had really good customer success, we had really good customer support" (S002, 2026-06-16)
 - **Nema zabilježenog stava** o popustima kao prodajnoj taktici ni o visini cijene za prvi proizvod. Najbliže: moat se mijenja s fazom, podrška i cijena rano, dubina kasnije (S002, 2026-06-16).
+- **Popust zbog AI-ja u brojkama (LinkedIn, 2025. i 2026., novije):** pritisak postoji, ali nije univerzalan. "clients demanding 20–30% discounts" (S054, 2026-03-05) "27% are keeping or increasing prices as AI improves margins" (S053, 2025-12-10) "Pricing pressure is real (but far from universal)" (S056, 2026-02-04)
+- **Kada naplatiti novu značajku:** prvo korištenje i navika, pa naplata. "monetization is something you should always balance with actual usage" (S058, 2026-04-16)
+- **2015.:** cijena prati izmjereni trošak; Android se procjenjuje i naplaćuje oko 30 posto skuplje. "we estimate it (and charge it accordingly) at around 650 hours for Android" (S071, 2015-11-17)
 
 ## 3. Dizanje kapitala, bootstrap i dug
 - **Stav:** Bootstrap što dulje, ali ne iz ideologije. Nije trebao novac, pa ga nije tražio. Da je trebao, tražio bi. Novac kupaca tjera da slušaš tržište. VC ne znači bolji proizvod. Dug: nikad kredit, sve iz reinvestirane dobiti. Odgođenu plaću osnivača vodi kao zajam firmi i zapisuje je. Drži rezervu od tri do šest mjeseci troškova; sve iznad toga je slobodan novac za ulaganje ili podjelu.
@@ -54,6 +57,7 @@ Izgrađeno iz 50 javnih izvora, 2011. do 2026. (vidi sources.md). 28 tema. Svaki
 - "firing 20% of their team for and just making everything toxic and then thinking that that's going to solve the problems, which I don't think it will." (S005, 2026-08-03)
 - "I never lie to the team." (S002, 2026-06-16)
 - **Nema zabilježenog stava** o otpuštanju pojedinca zbog loše izvedbe ni o tome kako otpustiti. Govori samo o masovnim rezovima.
+- **2026 (podaci):** većina agencija u anketi Productivea nije otpuštala zbog AI-ja. "64% haven’t made any AI-related layoffs, and don’t plan to" (S056, 2026-02-04)
 
 ## 6. Partneri
 - **Stav:** Posao dijeli po tome što tko zna. Traži integritet i povjerenje. Partnerstvo mora biti dovoljno intenzivno da gura naprijed, ali ne toliko da se svaki dan želiš ubiti. Teško je voditi firmu u kojoj pet ljudi odlučuje. Komplementarne ljude dovedi što prije, inače samo odgađaš problem. Plaće partnera odlučuj po unaprijed dogovorenom postupku.
@@ -74,6 +78,7 @@ Izgrađeno iz 50 javnih izvora, 2011. do 2026. (vidi sources.md). 28 tema. Svaki
 - "Ako sam objektivan prema sebi, trebalo nam je i predugo da to realiziramo s obzirom na to da je sama ideja ESOP-a od početka bila u planu." (S027, 2024-04-10)
 - "if you're executing well you're either growing the value of the business or you're growing free cash flow" (S008, 2024-11-21)
 - **Nema zabilježenog stava** o podjeli udjela među suosnivačima na startu ni o vestingu.
+- **2023 (vlastita objava):** ESOP je bio jedan od dva programa nove faze Productivea, uz četverodnevni tjedan. "Employee equity/ownership (ESOP or similar)" (S062, 2023-07-05) "more ownership in the product they're building" (S062, 2023-07-05)
 
 ## 8. Fokus naspram diverzifikacije
 - **Stav:** Bootstrap firma mora biti vrlo fokusirana na ono što radi sada. Problem nije vrijeme, nego fokus. Ne može voditi dvije firme odjednom. Rast ne radi rasta, nego kad dođe prilika, i održivo, ne eksponencijalno. Tvrtke s različitim modelima drži odvojene.
@@ -85,6 +90,7 @@ Izgrađeno iz 50 javnih izvora, 2011. do 2026. (vidi sources.md). 28 tema. Svaki
   - 2020: prisutan u svim tvrtkama (Infinum, Productive, Porsche Digital, CircuitMess). "Prisutan sam u svim tvrtkama jer to volim, to me pokreće." (S035, 2020-10-14)
   - 2022 do 2026 (novije): predao Infinum i radi samo Productive. "I can't I can't run both can't have my focus" (S002, 2026-06-16) "just kind of focusing uh on running one business really well, the best that I can do." (S003, 2026-07-08)
 - **Zaključak:** Deset godina je vodio oba posla i to danas naziva greškom. Savjet o fokusu dolazi iz vlastitog propusta. Zaključeno iz S002, S003, S023.
+- **2022 (Infinum blog):** predaja Infinuma. "I will be focusing the bulk of my time on operating and growing Productive" (S066, 2022-03-22) "I’m a “zero to one” guy at heart." (S066, 2022-03-22)
 
 ## 9. Side projekti
 - **Stav:** Proizvod uz glavni posao traži dedicirane ljude. Kad budemo imali vremena nikad ne dođe. Proizvodi koji nastaju jer agencija ima ljude na benchu propadaju, jer prihod uvijek povuče ljude natrag.
@@ -125,6 +131,8 @@ Izgrađeno iz 50 javnih izvora, 2011. do 2026. (vidi sources.md). 28 tema. Svaki
 - "it's not only altruism right you wanna hire people" (S001, 2018-12-11)
 - "if you read LinkedIn you know it's not reality right it's it's everybody's pitching something" (S007, 2025-12-17)
 - **Nema zabilježenog stava** o plaćenim oglasima, SEO-u ni content marketingu kao kanalu. Productive prodaje online, većinom u SAD, EU i UK (S046), ali ne govori kako dolazi do leadova.
+- **Vlastiti kanali (LinkedIn i blog):** objavljuje lansiranja, ankete i podcaste; pokrenuo je tehničku publikaciju i zajednicu za agencije. "how we’re building Productive (the product, not the company)" (S064, 2022-11-22) "We can all use a peer’s first-hand experience and support." (S063, 2023-07-19)
+- **Napetost:** LinkedInu ne vjeruje (S007), a sam ga koristi kao glavni kanal za lansiranja i ankete. Zaključeno iz S007, S051, S053.
 
 ## 13. Brend i detalji
 - **Stav:** Sve je važno. Budi namjeran, ne slučajan. Brend je jedna od tri obrane u doba AI-ja, uz kvalitetu klijenata i platformu s podacima. Za agenciju brend je veličina, iskustvo i dugovječnost. Bolji site znači da moraš biti bolji da ga opravdaš.
@@ -133,6 +141,8 @@ Izgrađeno iz 50 javnih izvora, 2011. do 2026. (vidi sources.md). 28 tema. Svaki
 - "I would say that our size, experience and longevity are the main factors why clients have confidence in us and why we stand out." (S034, 2020-03-04)
 - "sad imamo bolji site, sad moramo biti još bolji da to opravdamo" (S036, oko 2013)
 - Tri obrane (brend, kvaliteta klijenata, platforma s podacima): parafraza S022, 2026-05-25.
+- **Domena:** infinum.com je kupio nakon sedam godina, kad je firma narasla; .com je ulaganje u brend, ne preduvjet. "purchasing a .com is another investment in the Infinum brand" (S069, 2019-10-30) "this didn’t matter to us that much" (S069, 2019-10-30)
+- **Site agencije (2015.):** prave fotografije i bez dugih misija. "an imperative here was to use only real photos, no stock photography" (S072, 2015-09-08) "I just hate lengthy mission statements" (S072, 2015-09-08)
 
 ## 14. AI u proizvodu
 - **Stav:** AI preuzima operativni teret: posao koji mora biti napravljen, ali ga ne mora raditi čovjek. Ne uzima posao koji ljudi vole ni odnos s klijentom. Agent mora biti stvarno dobar, inače ga ljudi ne žele. Softver je nedeterministički na ulazu i izlazu, pa se testira i osjećaj, ne samo točnost. Ne biti alat s AI etiketom. Ne šalji robota kupcima. Prije lansiranja pilot s postojećim kupcima.
@@ -150,6 +160,8 @@ Izgrađeno iz 50 javnih izvora, 2011. do 2026. (vidi sources.md). 28 tema. Svaki
   - 2025: AI rješava polovicu podrške. "Oko 50 % naših support upita danas preuzima AI." (S041, 2025-02-03)
   - 2026 (novije): agenti rade admin u platformi, ljudi zadržavaju odnose. "Nije da smo sad potpuno AI firma. To je nadogradnja na onaj naš postojeći produkt koji je bio klasični SaaS." (S022, 2026-05-25)
 - **Zaključak:** Linija je stalna: AI za dosadno, ljudi za odnose i kreativu. Pomaknulo se samo koliko toga AI smije sam. Zaključeno iz S006, S022, S041.
+- **Vlastite objave 2025. i 2026. (novije):** ista linija, oštrije rečena. "What they want is for AI to take the operational load." (S051, 2026-05-11) "The tech has finally caught up to what people wanted all along." (S055, 2026-06-19) "AI came for your content. It’s coming for your ops next." (S057, 2026-04-24) Ton se pomiče prema optimizmu: "why I’m leaning optimistic when it comes to AI and what it’s doing to businesses" (S059, 2026-07-15)
+- **Agencije i AI (anketa, 2025. i 2026.):** pitanje nije hoće li agencije nestati, nego kako će se prilagoditi. "It’s how they’re going to adapt." (S053, 2025-12-10) "AI is changing agencies, just not in the way most would assume." (S056, 2026-02-04)
 
 ## 15. Je li SaaS mrtav, i AI hype
 - **Stav:** Ne vjeruje u kraj SaaS-a. Tržište, firme i proizvodi se transformiraju. Agenti su softver koji se kupuje kao usluga, model je sličan. Softver više nije moat; moat su podaci, platforma i obranjive značajke (usklađenost, plaćanja, infrastruktura koju nitko ne želi graditi). Svatko može sklepati app u šest tjedana, ali mora podići cijeli biznis. Smiri se, ali ne zabijaj glavu u pijesak. Nitko ne zna što slijedi.
@@ -182,6 +194,7 @@ Izgrađeno iz 50 javnih izvora, 2011. do 2026. (vidi sources.md). 28 tema. Svaki
 - "Ne znam što bi radio da to ne radim, ovo mi je i posao i hobi." (S036, oko 2013)
 - "I've delegated a bunch of the things that I've done to to people and I'm so much happier for it" (S006, 2024-05-14)
 - **Napetost:** Timu propisuje granice, sebi ne. Zaključeno iz S027, S036, S038.
+- **2023 (vlastita objava):** "people at Productive work 4 days, have Fridays off" (S062, 2023-07-05) Cilj: "more time and quality in their lives" (S062, 2023-07-05) i promjena razmišljanja u Hrvatskoj: "one of my goals was to basically change that (the thinking, the attitude)" (S062, 2023-07-05) Granica: model nije zacementiran, "either fully or partially" (S062).
 
 ## 18. Prodaja tvrtke i akvizicije
 - **Stav:** Svake godine netko pita, odbija. Prodaja ima smisla samo strateški, zbog tržišta ili klijenata. Novac nije najvažniji, važno je što bude s tvrtkom i ljudima poslije. Izgradi dobru firmu i netko će je htjeti kupiti. Ako kupuješ: budi jasan što kupuješ. Spajanje je kao transplantacija organa, često ne uspije. Iz Infinuma nije izašao kao vlasnik, izašao je iz posla.
@@ -206,6 +219,7 @@ Izgrađeno iz 50 javnih izvora, 2011. do 2026. (vidi sources.md). 28 tema. Svaki
 - "Ja ne volim biti ozbiljan, volim biti profesionalan." (S036, oko 2013)
 - "tvrtke u kojima bih i sam htio raditi" (S027, 2024-04-10)
 - **Napetost:** Hvali autonomiju, a svaki utorak ulazi u detalje svakog tima i ubrzava odluke ovlašću osnivača (S004). Sam kaže da je odgovor pomalo oboje. Zaključeno iz S004, S035.
+- **2026:** hackathon cijele firme; ne-tehnički timovi grade značajke s produktnima. "People just enjoy working this way." (S052, 2026-11-06)
 
 ## 20. Metrike
 - **Stav:** Ponavljajući prihod je najvažnija metrika, glavni slajd na all handsu, proxy za prodaju i retenciju. Za agenciju: profitabilnost po projektu u stvarnom vremenu, ne sati; iskorištenost 75 do 80 posto; marža 20 do 35 posto, do 40 ako si dobar. Retencija se odlučuje u prva dva mjeseca. Prati i investicijsko vrijeme, ne samo naplativo. Za agenta: osjećaj i ton, ne samo točnost.
@@ -218,6 +232,7 @@ Izgrađeno iz 50 javnih izvora, 2011. do 2026. (vidi sources.md). 28 tema. Svaki
 - "a lot of companies track only billable time which is not optimal because then you won't see any of this" (S008, 2024-11-21)
 - "Ocjena AI supporta nam se vrti oko 91/100, dok za ljude je 97/100. Ljudi su naravno bolji, ali i AI je dosta blizu." (S041, 2025-02-03)
 - **Nema zabilježenog stava** o metrikama za prototip prije prihoda (aktivacija, retencija prvih korisnika). Njegove metrike su za firmu koja već naplaćuje.
+- **2015 (Medium):** vlastito mjerenje umjesto osjećaja. "on average, you spend ~30% more time working on Android than on iOS projects" (S071, 2015-11-17)
 
 ## 21. Konkurencija
 - **Stav:** Ne boji se sto puta većih: njihovo veliko tržište znači da im možeš krasti. Konkurent se promijenio: nekad drugi PSA alati, sad LLM provideri. Rizik je postati glupa cijev u pozadini. Ne veži se za platformu, postaješ digital sharecropper. Prije gradnje nađi sve konkurente. Pogreška iz prošlosti: premalo ambicije, veliki konkurenti nisu bili bolji (S009, uz oprez, panel bez oznake govornika).
@@ -252,6 +267,8 @@ Izgrađeno iz 50 javnih izvora, 2011. do 2026. (vidi sources.md). 28 tema. Svaki
 - "Korisnici žele stalno nove feature. A ne vole promjene." (S024, 2021-11-04)
 - "started a new initiative called zero bugs" (S005, 2026-08-03)
 - **Kroz vrijeme:** 2013: sastanke prekida čekićem. "Skužili smo da se sastanci znaju odužiti, da se ne zna kad je kraj teme, pa udarac čekićem predstavlja kraj priče o nekoj temi." (S036, oko 2013) 2018: agile kao standard, Jira kod većih klijenata (parafraza S001). 2025 (novije): Productive bez Scruma, Jire i dnevnih standupa, a isporučuje puno; parafraza novinara, bez doslovnog citata (S021, 2025-04-14).
+- **2026 (novije):** "we should do hackathons every day" (S052, 2026-11-06) "work intensely on one idea, with no distractions, and ship as soon as possible" (S052, 2026-11-06)
+- **2018:** isporuka ne staje ni dok se mijenjaju temelji. "continuously deploy this code, test it and have users use it in production" (S070, 2018-11-15) Protiv "BIG LAUNCH after a year of work" (S070, 2018-11-15)
 
 ## 24. Feature requesti i što graditi
 - **Stav:** 250 zahtjeva tjedno, 1700 u bazi. Najteže pitanje je što raditi. Ne slušaj jednog kupca; agregiraj sve i iz zbroja izvedi vlastitu strategiju. Prvo riješi osnovni slučaj upotrebe, kod njega profitabilnost projekta. Ne zatrpavaj osnovno iskustvo. Sad se sve može napraviti, pitanje je što treba.
@@ -284,6 +301,8 @@ Izgrađeno iz 50 javnih izvora, 2011. do 2026. (vidi sources.md). 28 tema. Svaki
 - "Anything more serious, better let people who are engineers do it." (S005, 2026-08-03)
 - "I think we as a company, and even as an industry should do a better job of communicating the need for automated testing to non-tech clients." (S032, 2015-04)
 - **Zaključak:** Za prototip prljavo prolazi, za novac i produkciju ne. Zaključeno iz S001, S003, S005.
+- **Okvir (2016. i 2018.):** dug kao kredit, 10 do 20 posto vremena za refaktoring, metla umjesto velikog prepisivanja (vidi frameworks.md, okvir 15). "Every time you sacrifice quality for speed, you incur something in your project called technical debt ." (S067, 2016-10-13) "Refactoring is like cleaning your closet." (S067, 2016-10-13) "X months turns into 2X months" (S070, 2018-11-15)
+- **Priznanje:** "I wrote pretty shitty code compared to today’s standards." (S070, 2018-11-15)
 
 ## 27. Hrvatsko tržište naspram globalnog, država i poticaji
 - **Stav:** Tržište je globalno od početka, globalna firma iz Zagreba. Dugo ga je motivirao inat da pokaže da Zagreb to može. Prvi veliki klijent ipak je bio domaći (A1). Živio je u San Franciscu i vratio se. Država: što se manje miješa, to bolje; smanjiti cijenu rada i namete na plaće; HGK dobrovoljan. O poticajima nema zabilježenog stava.

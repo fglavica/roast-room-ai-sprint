@@ -1,6 +1,6 @@
 # Positions: Alan Sumina
 
-Izgrađeno iz 56 javnih izvora, 2014. do 2026., oko 75 tisuća riječi, novinski intervjui i članci; nema video transkripata. 24 teme. Svaki stav ima doslovan citat, oznaku izvora i datum izvora iz `sources.md`. Gdje je promijenio mišljenje, obje verzije stoje jedna uz drugu s datumima, a novija je označena. Teme bez dokaza kažu da nema zabilježenog stava. Redci koji su čitanje više izvora to i kažu.
+Izgrađeno iz 69 javnih izvora, 2014. do 2026., oko 88 tisuća riječi: novinski intervjui i članci, dvije LinkedIn objave i Facebook objave koje su mediji prenijeli; nema video transkripata. 26 tema. Svaki stav ima doslovan citat, oznaku izvora i datum izvora iz `sources.md`. Gdje je promijenio mišljenje, obje verzije stoje jedna uz drugu s datumima, a novija je označena. Teme bez dokaza kažu da nema zabilježenog stava. Redci koji su čitanje više izvora to i kažu.
 
 Atribucija: zajednički odgovori sa Zoranom Vučinićem, izjave samog Vučinića (dio S019, S055), Marka Črnea (S041) i novinarski tekst označeni su kao takvi i ne vrijede kao Sumine riječi.
 
@@ -12,6 +12,7 @@ Atribucija: zajednički odgovori sa Zoranom Vučinićem, izjave samog Vučinića
   - 2020-12-15 (novije): "Ako je vaša konkurencija besplatna, ne možete vi nešto naplaćivati. Tržište diktira cijenu." (S018) "Prodajemo dodatni sadržaj koji korisnici mogu, ako žele, konzumirati." (S018)
 - **Kontekst (novinar):** prelazak s plaćenih aplikacija na besplatno preuzimanje s naplatom razina, uz velika ulaganja u marketing, podigao je prihod s oko 50 na više od 200 milijuna kuna u dvije godine (prema S025, novinar, 2019-09-14). Neki igrači potroše i 10.000 dolara (prema S016, novinar, 2020-09-18). Android korisnici troše manje od iOS korisnika: "Prema podacima koje mi imamo, manja je potrošnja korisnika sa Android uređajima od onih sa iOS." (S053, 2015-03-18)
 - **Čitanje:** nema zabilježenog stava o popustima ni o B2B cijeni. Zaključeno iz S018, S026, S053: cijenu ne bira, nego je čita s tržišta, a maržu gradi na dodatnom sadržaju.
+- 2020-12-16: "Prodajemo dodatni sadržaj koji korisnici mogu, ako žele, konzumirati." (S066)
 
 ## 2. Oglašavanje i cijena akvizicije
 - **Stav:** Rast se kupuje na aukciji oglasa protiv cijelog svijeta. Tko se financira sam, ne može dugo gubiti na akviziciji, pa mora znati što ga korisnik košta prije nego poveća budžet.
@@ -30,7 +31,8 @@ Atribucija: zajednički odgovori sa Zoranom Vučinićem, izjave samog Vučinića
 - 2019-09-25: svaka izmjena se testira na podacima. "Rekao bih da većina tih modifikacija ne uspije podignuti kvalitetu proizvoda, ali one koje uspiju, one isplate sve pokušaje." (S003)
 - 2020-09-17: "Dokaz tome su desetci tisuća pozitivnih recenzija naših proizvoda te, naravno, financijski podaci." (S034)
 - **Prihod i dobit:** "U prošloj smo godini ostvarili 24 milijuna kuna prihoda i 12 milijuna dobiti, a ove godine očekujemo oko 44 milijuna kuna prihoda i dobit od oko 19 milijuna" (S050, 2015-06-18) Godina bez novih igara daje slabiji rast: "Uz sve to prihodi su nam rasli 20%-ak posto u odnosu na godinu ranije." (S033, 2016-12-07) "2019. godinu završavamo s prihodima od 220 milijuna kuna, rastom većim od 50% u odnosu na godinu ranije" (S006, 2020-01-10) "Nanobit je prošlu 2020. godinu završio sa 410 milijuna kuna prihoda čime smo zasigurno jedan od najvećih ICT izvoznika u Republici Hrvatskoj." (S031, 2021-06-02)
-- **Ograničenje:** u 56 izvora nema ni jedne brojke za DAU/MAU, LTV ili CAC. Prihod za 2020. razlikuje se po izvorima (410 milijuna u S031, 444 u S036).
+- **Usvajanje kao metrika (2021-04-02, Facebook):** u raspravi s FINA-om mjeri udio korištenja u ukupnom tržištu, ne postojanje sustava. "Ili da prevedemo - 90 posto poduzetnika i dalje ide po šalterima Fine" (S060)
+- **Ograničenje:** u 69 izvora (i nakon osvježenja 2026-12) nema ni jedne brojke za DAU/MAU, LTV ili CAC. Prihod za 2020. razlikuje se po izvorima (410 milijuna u S031, 444 u S036).
 
 ## 4. Prvi korisnici i nova platforma
 - **Stav:** Prve korisnike dovodi nova platforma i proizvod koji na njoj još nema konkurencije. Ciljaj odmah najveće tržište, ne domaće. Za distribuciju trebaš ljude na terenu.
@@ -49,6 +51,7 @@ Atribucija: zajednički odgovori sa Zoranom Vučinićem, izjave samog Vučinića
 - 2020-12-15: "Upravljanje vlastitom sudbinom bilo nam je bitno kad smo pokretali biznis." (S018) "Počeli smo se širiti tek kad smo zaradili dovoljno novaca" (S018)
 - 2025-04-14 (novije): klima je teža. "Stope rasta kojima smo svjedočili prije nekoliko godina više nisu realne" (S009)
 - **Gdje ne pristaje:** zaključeno iz S007, S026: model vrijedi za proizvod koji zarađuje od prvog dana. Za ideju koja prije prihoda treba godine razvoja nema zabilježenog recepta, osim priznanja da VC konkurenti trpe gubitak koji on ne može (S007).
+- 2020-12-16: "Upravljanje vlastitom sudbinom bilo nam je bitno kad smo pokretali biznis." (S066)
 
 ## 6. Dug i krediti
 - **Stav:** Nanobit nije imao dugova. Dug vidi kao uzrok pada drugih kad kamate porastu.
@@ -89,6 +92,7 @@ Atribucija: zajednički odgovori sa Zoranom Vučinićem, izjave samog Vučinića
   - 2020-12-15 i 2020-12-16: 25 do 45 (prema S018, novinar). Sumina: "U zapadnom svijetu žene su bolji potrošači na mobitelima." (S005) "Nije nama cilj raditi samo igre za žene, ali se ispostavilo da su nam to uspješniji proizvodi" (S018)
 - 2015-06-18, pravilo iza toga: "Igrice na mobitelima ne igraju većinom muškarci, kako se najčešće misli." (S050)
 - **Čitanje:** zaključeno iz S005, S018, S039, S050: konstanta je kupac s karticom i vlastiti podaci, ne dob. Rasponi se razlikuju jer govore o različitim igrama i godinama.
+- 2020-12-16: žene od 25 do 45 godina. "U zapadnom svijetu žene su bolji potrošači na mobitelima." (S066) Isti raspon i 2018. (prema S069, novinar).
 
 ## 11. Konkurencija 100 puta većih
 - **Stav:** Konkurencija je globalna i uvijek veća. Niski ulaz je dobar jer potiče male studije, ali svi se bore za iste korisnike i iste ljude.
@@ -98,6 +102,7 @@ Atribucija: zajednički odgovori sa Zoranom Vučinićem, izjave samog Vučinića
 - 2020-01-10: gotovo je nemoguće naći nišu bez konkurenata 100 puta većih s golemim budžetima (prema S006, novinar).
 - 2020-10-09: "Odnosno možete rasti ili padati. Ako ne ostvarimo rast, drugi nas prestižu." (S021)
 - **Čitanje:** zaključeno iz S006, S007, S020: protiv većih ne igra na budžet, nego na kategoriju, podatke i brzinu izmjena.
+- 2025 (novije): prati kineske konkurente koji već ugrađuju AI. "Već smo vidjeli to čime se bavimo kod nekih konkurenata iz Kine" (S063) "Svi sve kradu, ali nije ideja ono što je zaštićeno, nego realizacija." (S063)
 
 ## 12. Zapošljavanje i toksični zaposlenici
 - **Stav:** Uklapanje u kulturu ispred talenta. Zaposli samo uz plaću za godinu dana. Gledaj što su radili, ne diplomu.
@@ -107,13 +112,15 @@ Atribucija: zajednički odgovori sa Zoranom Vučinićem, izjave samog Vučinića
 - 2019-09-25 (toksični): "ako se netko ne uklapa, koliko god bio dobar inovator, više će štete napraviti timu nego koristi." (S003)
 - 2020-11-27: "Tko želi raditi u Nanobitu, treba biti spreman konstantno na promjene i dinamičnost posla" (S038)
 - **Ograničenje:** o samom otpuštanju nema zabilježenog stava. Najbliže je rečenica iz S003 o šteti koju radi onaj tko se ne uklapa.
+- 2025 (novije): prvo zapošljavanje tek s milijun kuna na računu, što danas zove preopreznim. "Mislim da smo prvu osobu zaposlili kad smo imali milijun kuna na računu" (S063) "Da smo bili pametniji, možda bismo se i brže širili i možda bi nam trebalo manje vremena za prodaju kompanije." (S063) Tržište rada: "trenutačno nema problema s nalaženjem kadra, IT industrija je u stagnaciji" (S063)
 
 ## 13. Udjeli za zaposlenike
 - **Stav:** Udjele daje da najzaslužniji dobiju veći paket kod prodaje ili burze. Pri prodaji je to i isplatio.
 - 2019-09-14: osnivači su zaposlenicima dali 5 posto tvrtke, svakome ostaje 47,5 posto (prema S025, novinar).
 - 2020-01-10: oko 15 ljudi ima udio, cilj je 30 do 40, da najzaslužniji dobiju značajniji paket kod burze ili prodaje (prema S006, novinar).
 - 2020-12-16: 50 milijuna kuna rezervirano za dvadesetak zaposlenika (prema S005, novinar, uz Suminu izjavu za HRT).
-- **Ograničenje:** nema doslovnog Suminina citata o udjelima, sve je novinarski prepričano. Nema zabilježenog stava o vestingu ni o udjelima za prve zaposlenike u ranoj fazi.
+- 2020-12-16 (doslovno, naslov intervjua u prvom licu): "50 milijuna kuna smo rezervirali za 20-ak zaposlenika" (S066) i "Imamo taj motiv da Nanobit raste." (S066)
+- **Ograničenje:** do osvježenja nije bilo doslovnog Suminina citata o udjelima; S066 daje jedan, ostalo je novinarski prepričano. Nema zabilježenog stava o vestingu ni o udjelima za prve zaposlenike u ranoj fazi.
 
 ## 14. Prodaja tvrtke i izbor kupca
 - **Stav:** Prodaj tek kad nađeš partnera kojem vjeruješ, koji zna akvirirati i koji se najmanje miješa. Novac nije presudan, komplementarnost i tajming jesu.
@@ -123,6 +130,8 @@ Atribucija: zajednički odgovori sa Zoranom Vučinićem, izjave samog Vučinića
 - 2022-09-23: "Najveća stvar kod prodaje je pitanje je li taj 'brak' komplementaran." (S002) "Kod prodaje firme morate imati dobar tajming. Možete raditi najbolji proizvod na svijetu, ali za dobru prodaju moraju se poklopiti zvijezde" (S002)
 - 2024-04-03 (novije): ugovorni rizik. "Odvjetnik iz Engleske nam je prije sklapanja dogovora rekao da u obzir trebamo uzeti bismo li njime bili zadovoljni čak i da dionice odu na nulu." (S007)
 - **Struktura (novinar):** 100 milijuna dolara za 78 posto, oko 30 milijuna u dionicama, ostatak do 148 milijuna ovisno o EBITDA-i 2021. i 2022. (prema S032 i S037, novinar, 2020-09).
+- 2020-09-17 (LinkedIn): "Now being part of much bigger company, with experience and know-how of 800+ people from 14 studios, I’m excited to see what our joint teams will do in the years to come!" (S058)
+- 2025-05-30 (novije): gubitak na Stillfrontovim dionicama. "Oko 15 milijuna eura." (S063) "Nije bilo dramatično. Sve je stvar početnih očekivanja." (S063)
 
 ## 15. Lifestyle biznis naspram exita
 - **Promjena stava:**
@@ -147,6 +156,8 @@ Atribucija: zajednički odgovori sa Zoranom Vučinićem, izjave samog Vučinića
 - 2020-01-10: "Osnovni problem su, dakako, previsoki porezi i davanja na plaću" (S006)
 - 2020-09-18: "Gledajte, ja sam uvijek govorio politika kao takva nam ne treba pomagati, samo da nam ne odmaže." (S004)
 - **Čitanje:** stav je isti 2015. do 2020. i nije se mijenjao. Sam priznaje da govori iz pozicije izvoznika bez dodira s domaćim gospodarstvom (S053, 2015-03-18).
+- **2021-04 (Facebook, novije):** stav prelazi u javnu kritiku birokracije. "Meni se čini da je prije 12 godina bilo jednostavnije otvaranje tvrtke nego danas." (S059) "Ovo je stvarno horor, pa mi ne da se nismo pomakli" (S059) Na demant FINA-e odgovara brojkama (S060). Na televiziji: "Nemam problem kada postoje procedure koje vas štite kao korisnika" (S062)
+- **2025 (najnovije):** rezignacija. "Prestao sam vjerovati da se nešto može promijeniti" (S063) "U privatnom sektoru odgovarate za to kako trošite resurse, a u državnom ne." (S064)
 
 ## 18. Obrazovanje i FER
 - **Stav:** Napustio je FER na trećoj godini zbog odgovornosti prema zaposlenima. Škola ne mora proizvoditi gotove stručnjake, tvrtka ih odgaja sama, a diploma nije uvjet.
@@ -162,6 +173,7 @@ Atribucija: zajednički odgovori sa Zoranom Vučinićem, izjave samog Vučinića
   - 2024-04-03: AI kao alat koji smanjuje tim i ubrzava grafiku. "Umjetna inteligencija neće napraviti igru, ali umjesto 10, možda je dosta imati 2-3 artista." (S007) "Treba paziti da se ne producira junk." (S007)
   - 2025-04-14 (novije): AI kao dio igre i razlog povratka. "pokušavamo ubaciti umjetnu inteligenciju, ne samo kao pomoć pri izradi igre, već kao sastavni dio igraćeg iskustva." (S009, S028) "Pogotovo sada kada smo na pragu nove revolucije, AI revolucije." (S028)
 - **Ograničenje:** 2025. kaže da je prerano reći kakve će igre biti i da tržište tek mora prihvatiti AI u igri (S028). Nema zabilježenog stava o AI-u izvan igara.
+- 2025-05-30 (najnovije): optimizam je u pola godine porastao. "Prije šest mjeseci ne bih bio toliko optimističan o primjeni umjetne inteligencije koliko sam sada optimističan." (S063) "Već može raditi cijele igre, ne takve da bi se njima moglo biti pretjerano zadovoljan, ali ih može napraviti." (S063) O programerima: "Za izvrsne programere uvijek će biti posla." (S063) Gotovog proizvoda još nema: "gotov proizvod nemamo, ali puno radimo" (S063)
 
 ## 20. Mentorstvo i anđeosko ulaganje
 - **Promjena stava:**
@@ -170,6 +182,7 @@ Atribucija: zajednički odgovori sa Zoranom Vučinićem, izjave samog Vučinića
   - 2024-04-03 (novije): "Ne da mi se uložiti u puno firmi. Probao sam, ali to nije za mene." (S007) "Zanimljivo mi je stvarati, paralelno investirati, moje veće zadovoljstvo je u stvaranju." (S007)
   - 2025-04-14 (najnovije): "nije da ulažem u gaming kompanije, ulažem isključivo u svoju tvrtku gdje sam okupio ljude s kojima sam radio prije i manje-više znam što mogu očekivati te sam operativno uključen u sve odluke." (S009, S028)
 - **Čitanje:** zaključeno iz S007, S009, S042: od širokog anđela do operativnog suosnivača. Savjet daje kroz odbore, novac ulaže gdje zna ljude i gdje sam odlučuje.
+- 2025: "Trimetu sam osnovao kao holding kompaniju koja je nositelj investicija." (S063)
 
 ## 21. Ideja naspram realizacije
 - **Stav:** Ideja ne garantira ništa. Realizacija je teži dio. Uz ideju treba monetizacija, pravo tržište i novac za prvi marketing.
@@ -185,6 +198,7 @@ Atribucija: zajednički odgovori sa Zoranom Vučinićem, izjave samog Vučinića
 - 2024-04-03: "I meni je teže krenuti s novom kompanijom, ali kad krenete otvara vam se cijeli spektar mogućnosti za koji niste imali ideju." (S007)
 - 2026-04-16 (novije): "Tout le parcours m'a appris que le temps a toujours un prix et que la procrastination est souvent la décision la plus coûteuse" (S040) Žali što neke teške odluke nije donio ranije i s više povjerenja u instinkt. Ne kaže koje (prema S040).
 - **Čitanje:** zaključeno iz S003, S040, S049: kratki horizont, brza iteracija, a odgodu smatra skupljom od pogreške.
+- 2018-01-31: "Nikad nije idealno vrijeme za pokretanje biznisa. Zato nemojte čekati." (S069) "Ako ćete stajati u mjestu, prešišat će vas" (S069)
 
 ## 23. Rad i sati
 - **Stav:** Ništa nije preko noći. Deset godina rada je cijena ekspertize. Radi ono što voliš, jer ćeš to raditi dugo.
@@ -192,7 +206,20 @@ Atribucija: zajednički odgovori sa Zoranom Vučinićem, izjave samog Vučinića
 - 2025-04-14: "Kažu da je potrebno 10 tisuća sati ili 10 godina rada u određenom području da postanete ekspert." (S028)
 - **Kontekst (novinar):** u ranim danima radio je do 16 sati dnevno (prema S016, novinar, 2020-09-18). Zadnjih dana pregovora radili su po 24 sata (S019, zajednički, 2020-09-18). Nanobit je trebao 12 godina, a o njemu se govori zadnjih četiri do pet (S004).
 - **Ograničenje:** nema zabilježenog stava o radnom tjednu zaposlenika ni o radu na daljinu.
+- 2018-01-31: "Pripremite se na to da nema uspjeha preko noći i uvijek tražite prostor za rast i napredak." (S069)
+- 2025-05-30: "Nanobitu je trebalo pet, gotovo šest godina da itko čuje za njega" (S063)
 
 ## 24. Burnout
 - **Nema zabilježenog stava.** Riječ ne koristi. Najbliže: nakon prodaje devet mjeseci nije radio ništa, "jer mi je vrlo brzo postalo dosadno" (S009, S028, 2025-04-14). Uspjeh definira kao slobodu i miran san: "je crois que le véritable succès se résume à la liberté et à un sommeil paisible" (S040, 2026-04-16)
 - **Čitanje:** zaključeno iz S007, S009, S040: odmor za njega nije oporavak nego praznina, a cilj mu je samostalnost, ne manje rada. "Nije mi cilj maksimizirati bogatstvo, ali mi jest cilj biti samostalan i ne ovisiti o drugima." (S007, 2024-04-03)
+
+## 25. Vlastiti novac nakon izlaska
+- **Stav:** Jednostavno i dosadno: indeksni fond, privatna banka po preporuci nekoga tko je to prošao, malo pojedinačnih dionica i nekretnina. Kripto ne. Rizik preuzima samo u svojoj niši i u svojoj tvrtki.
+- 2025-04-22: "Evo, pitao sam Emila Tedeschija, on mi je preporučio jednu privatnu banku i njima sam dao novac na upravljanje." (S064) "Nešto sam malo uložio i u Bitcoin da budem u trendu, ali nisam povjerovao još." (S064)
+- 2025-05-30: "povjeriti novac nekom indeksnom fondu, pustiti ga da tamo bude i da vrijednost raste te ne gledati stalno što se zbiva" (S063) O kriptu: "Nema nikakvog drugog temelja za njihovu vrijednost." (S063) O nekretninama u gradnji: "jer su svi u tome i izgleda mi kao neki balon" (S063)
+- **Čitanje:** za osnivače je ovo rubno; pokazuje koliko je oprezan izvan svoje niše. Zaključeno iz S007, S063, S064.
+
+## 26. Neuspjeh i rizik
+- **Stav:** U Hrvatskoj i Europi neuspjeh je sramota, u Americi normalan, pa se ovdje manje riskira. Sam je skrivao prvi posao.
+- 2020-12-16: "Prije 10 godina morao sam skrivati da sam pokrenuo biznis, tada je to bilo sumanuto." (S066)
+- 2025-05-30: "naučio sam da se neuspjeh doživljava tragično u Hrvatskoj i općenito u Europi, kao neka sramota" (S063) "Tako da mi se čini da se ljudi dosta manje upuštaju u rizik." (S063)

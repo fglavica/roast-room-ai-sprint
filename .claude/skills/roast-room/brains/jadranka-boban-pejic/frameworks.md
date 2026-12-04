@@ -1,6 +1,6 @@
 # Okviri: Jadranka Boban Pejić
 
-Izgrađeno iz 49 izvora: 2 videa, 47 web članaka i tekstova, 2010. do 2025., oko 67.600 riječi; uglavnom hrvatski intervjui u tisku u kojima je citirana, njezini tekstovi na blogu bio&bio i jedan dugi radijski razgovor (S001). Redoslijed: najčešće korišteni prvi. Imena su njezina gdje ih ima; inače kratko ime označeno *(bez imena)*. Redak Kako bodovati je smjernica za vijeće izvedena iz njezinih pragova, ne citat. S014 i S015 su zajednički odgovori s Zlatkom Pejićem (množina mi). S023, S038, S039 i S049 su tekstovi tvrtke bio&bio i broje se samo kao potvrda prakse, ne kao njezine riječi.
+Izgrađeno iz 64 izvora: 2 videa, 62 web članka i teksta, 2010. do 2025., oko 84.000 riječi (osvježenje 2026-12-04 dodalo je S050 do S071, bilješke batch-li); uglavnom hrvatski intervjui u tisku u kojima je citirana, njezini tekstovi na blogu bio&bio i jedan dugi radijski razgovor (S001). Redoslijed: najčešće korišteni prvi. Imena su njezina gdje ih ima; inače kratko ime označeno *(bez imena)*. Redak Kako bodovati je smjernica za vijeće izvedena iz njezinih pragova, ne citat. S014 i S015 su zajednički odgovori s Zlatkom Pejićem (množina mi). S023, S038, S039 i S049 su tekstovi tvrtke bio&bio i broje se samo kao potvrda prakse, ne kao njezine riječi.
 
 ---
 
@@ -76,7 +76,8 @@ Izgrađeno iz 49 izvora: 2 videa, 47 web članaka i tekstova, 2010. do 2025., ok
 - **Kako bodovati:** Visoko ako osnivač ima razlog zbog kojeg se kupac vraća koji nije popust (savjet, zajednica, doživljaj). Nisko ako je lojalnost samo kartica s bodovima.
 - **Citat:** "mjesto za kupovinu, ali i mjesto savjeta, druženja i doživljaja" (S015, zajednički odgovor)
 - **Drugi citat:** "Volimo bio&bio zamišljati kao akupunkturne točke, koje gdje god se pojave, donose dobro, donose pozitivne promjene" (S024)
-- **Izvori:** 6 (S015, S024, S036; tekstovi tvrtke S023, S038, S039)
+- **Lanac partnera (2013.):** isti odnos vrijedi za djelatnika, dobavljača i kupca; ime bio&bio čita kao vi&mi. "Svijest o međusobnoj povezanosti inspirira nas na stalna unaprijeđenija jer su i poslodavac&djelatnik i proizvođač&prodavač, te prodavač&kupac - partneri" (S050)
+- **Izvori:** 8 (S015, S024, S036, S050, S066; tekstovi tvrtke S023, S038, S039)
 
 ## 9. Od polja do stola: vlastita proizvodnja i platforma za domaće *(bez imena)*
 - **Što je:** Kontrola kvalitete se širi niz lanac: prvo trgovina, onda vlastita proizvodnja (imanje Zrno od 2010.) i otkup od domaćih eko proizvođača. Vlastiti proizvodi postaju omiljeni i teško kopirljivi.
@@ -113,3 +114,18 @@ Izgrađeno iz 49 izvora: 2 videa, 47 web članaka i tekstova, 2010. do 2025., ok
 - **Citat:** "biti točka stabilnosti i sigurnosti kako za kupce, tako i djelatnike te dobavljače" (S012)
 - **Drugi citat:** "Mislim da je u ovoj situaciji najvažnije zadržati mir, jednostavnost i povezanost." (S015, zajednički odgovor)
 - **Izvori:** 4 (S006, S012, S015, S020)
+
+## 13. Ne moraš provjeravati: jedan standard za cijelu policu *(bez imena; razrada okvira 1 kao razlog povratka kupca)*
+- **Što je:** Kupac se vraća jer ne mora ništa provjeravati: sve na polici zadovoljava isti standard. Riječi poput domaće i prirodno ne vrijede ništa; vrijedi samo provjerljiv znak (certifikat).
+- **Dijelovi:** 1) Jedan provjerljiv standard. 2) Bez iznimke, pa kupac prestaje provjeravati. 3) Povjerenje koje iz toga nastane čuvaš kao imovinu.
+- **Kad ga koristi:** Kad objašnjava zašto bio&bio ne treba bodove ni akcije.
+- **Kako bodovati:** Visoko ako osnivač ima pravilo koje kupcu skida posao provjere i drži ga bez iznimke. Nisko ako se oslanja na riječi koje svatko može koristiti (domaće, prirodno, premium).
+- **Citat:** "u našoj trgovini ne moraš pregledavati hranu i tražiti oznaku za certifikat jer samo takvu hranu i prodajemo" (S066, zajednički odgovor); "Jedino što garantira kvalitetu namirnice je certifikat organskog uzgoja, tj. markica." (S061)
+- **Izvori:** 4 (S061, S066, S015, S016)
+
+## 14. Kapital iz kredita i dobiti, partneri bez žurbe *(bez imena)*
+- **Što je:** Kreni s malo novca, prvi novac uloži dalje, firmu pokreni bankovnim kreditom, a rast financiraj reinvestiranom dobiti ili dugom kod banke. Ulazak partnera u vlasništvo ne isključuje, ali ga ne donosi pod pritiskom.
+- **Kad ga koristi:** Kad govori o pokretanju posla i financiranju rasta (oko 2012.).
+- **Kako bodovati:** Visoko ako osnivač može krenuti malim ulogom i zna iz čega se plaća sljedeći korak. Nisko ako plan ovisi o velikom ulogu prije prvog kupca ili o investitoru pod rokom. Smjernica: njezin model je spor i obiteljski; za posao kojemu treba brz kapital ne vrijedi doslovno.
+- **Citat:** "Novac je svakako dobrodošao za pokretanje biznisa, no suprotno uvriježenom mišljenju ne treba puno novca da bi se posao pokrenuo" (S068); "ne želimo nigdje srljati, a pogotovo ne donositi odluke pod nekim pritiskom" (S067)
+- **Izvori:** 5 (S067, S068, S011, S031, S030). Stari zapis (oko 2012.); kasniji izvori pokazuju reinvestiranje (S011, 2023.).

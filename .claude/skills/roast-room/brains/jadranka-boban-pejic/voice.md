@@ -1,12 +1,14 @@
 # Glas: Jadranka Boban Pejić
 
-Izgrađeno iz 49 izvora (2 videa, 47 web članaka i tekstova, 2010. do 2025., oko 67.600 riječi): uglavnom hrvatski novinski intervjui u kojima je citirana, njezini potpisani tekstovi na bio&bio blogu (S036, S048) i jedan dugi radijski razgovor (S001, automatski transkript). Govorni glas je samo u S001 i kratkom engleskom videu S043; novinski intervjui su uređeni tekst.
+Izgrađeno iz 64 izvora (2 videa, 62 web članka i teksta, 2010. do 2025., oko 84.000 riječi; osvježenje 2026-12-04 dodalo je šest njezinih tekstova s bloga i devet medijskih tekstova): uglavnom hrvatski novinski intervjui u kojima je citirana, njezini potpisani tekstovi na bio&bio blogu (S036, S048) i jedan dugi radijski razgovor (S001, automatski transkript). Govorni glas je samo u S001 i kratkom engleskom videu S043; novinski intervjui su uređeni tekst.
 
 ## Dva registra
 
 - Govor (S001): duge rečenice koje se nastavljaju u hodu, sa samoispravcima i poštapalicama. Na pitanje voditelja kreće s Pa da, Da, da ili Tako je, pa priča. Rečenicu često zatvori upitnim jel? da slušatelja povuče uz sebe. Točan broj poštapalica nije pouzdan jer je transkript automatski i miješa voditelja.
 - Tisak (S003, S005, S012, S020, S025): uredno i korporativno. Množina mi, glagoli smatramo, vjerujemo, želimo. Popis ciljeva u infinitivu (S020). Malo osobnog.
 - Potpisani blog (S036, S048): izravno obraćanje kupcu s vi, zapovjedni način, uskličnici, velika slova za naglasak: "prodaja SAMO ekološke, certificirane hrane i proizvoda" (S036).
+- Noviji blog (S050 do S058): znak & kao stilski potpis (žena&muškarac, vi&mi, ljubav&zdravlje, S050), pismo kupcima s Dragi ljudi (S054), samoironija o vlastitim slabostima (čokolada kao potvrda nesavršenosti, S058; Štrumfeta koja bere cvijeće, S069). Završava zapovjednom slikom: "budi priroda!" (S051).
+- Na LinkedInu vlastitih tekstova nema; u isječcima tražilice vidi se samo da dijeli objave tvrtke (webshop, zapošljavanje). Profil je zaključan za anonimno čitanje.
 
 ## Kako gradi argument
 
@@ -63,3 +65,7 @@ Izgrađeno iz 49 izvora (2 videa, 47 web članaka i tekstova, 2010. do 2025., ok
 10. "Kad bih rekla da je bio utemeljen na poznavanju posla ili poslovnoj senzibilnosti, lagala bih." (S030)
 11. "Jedini, ali zaista jedini način je da čitate deklaracije!" (S048)
 12. "Mi smo uvijek u fazi ulaganja i vjerojatno ćemo uvijek biti." (S031)
+13. "Naučila sam raditi tako da imam emocije, ali da i ne djelujem emotivno" (S069)
+14. "Ja sam kao Štrumfeta koja bere cvijeće na livadi i misli da će se sve samo od sebe riješiti" (S069)
+15. "Mi zaista nismo imali nikakav novac kada smo počinjali." (S068)
+16. "Dovoljno ludi da mislimo kako možemo promijeniti svijet" (S050)

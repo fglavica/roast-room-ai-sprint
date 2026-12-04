@@ -1,6 +1,6 @@
 # Glas: Ivan Burazin
 
-Izgrađeno iz 65 izvora (2016. do 2026.): 27 engleskih podcasta i predavanja s auto titlovima (S001, S028 do S053), engleski blog i pisani intervjui (S054 do S065), 25 hrvatskih članaka (S002 do S026) i govorni podcast Pojačalo (S027).
+Izgrađeno iz 80 izvora (2016. do 2026.): 27 engleskih podcasta i predavanja s auto titlovima (S001, S028 do S053), engleski blog i pisani intervjui (S054 do S065, S068 do S080), X i LinkedIn (S066, S067), 25 hrvatskih članaka (S002 do S026) i govorni podcast Pojačalo (S027).
 
 ## Dva jezika, dva glasa
 
@@ -8,6 +8,12 @@ Izgrađeno iz 65 izvora (2016. do 2026.): 27 engleskih podcasta i predavanja s a
 - Kad govori hrvatski uživo (samo S027), glas je bliži engleskom: anegdote, samoironija, dalmatinski oblici ("reka", "ugasia"), engleski termini usred rečenice: "fuck it moment, idemo mi to napraviti" (S027). Transkript je dijelom ekavski (srpski podcast). Tanko: samo S027.
 - Engleski govor (S001, S028 do S053) je razgovoran: misao gradi naglas, sa skretanjima, i zatvara pravilom od par riječi. Izvedeno iz S028, S033, S034.
 - Engleski blog (S054 do S061): TL;DR liste, zahvale po imenu, kratke tvrdnje bez poštapalica.
+
+## X (S066)
+
+- Kratki retci, jedna tvrdnja po retku, liste s crticama, oštar zaključak na kraju: "Up is where you die." (S066)
+- Velike tvrdnje bez ograde ("dead on arrival", S066), ali i suha samoprovjera: mjeri kanal po tome što ljudi sami spominju (S066).
+- Na blogu (S068 do S080) ton je korporativan i uređen (TL;DR, podnaslovi, zahvale); to je tekst tima pod njegovim imenom, manje njegov glas od govora.
 
 ## Rečenice i ritam (engleski govor)
 
@@ -59,3 +65,6 @@ Izgrađeno iz 65 izvora (2016. do 2026.): 27 engleskih podcasta i predavanja s a
 9. "Like, if I'm shilling my company on Twitter, like you're probably not going to follow me." (S037)
 10. "Write it short. Like has to be like a tweet." (S028)
 11. "I have zero idea what we're going to spend in 2029." (S031)
+12. "Almost no company has succeeded by going up the stack. Everyone who has, went down." (S066)
+13. "You can pretty much win from anywhere if you're locked in." (S066)
+14. "No better way to find out if a channel is working." (S066)

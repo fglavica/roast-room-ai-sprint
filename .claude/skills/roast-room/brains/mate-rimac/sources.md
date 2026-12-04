@@ -1,6 +1,6 @@
 # Sources: Mate Rimac
 
-43 sources (17 video, 26 web), 188,495 words. Video dates are upload dates. Every quote in this brain carries one of these ids.
+61 sources (17 video, 41 web, 3 local), 202,856 words. Video dates are upload dates. Every quote in this brain carries one of these ids.
 
 Format: id | title | url | date | words
 
@@ -47,3 +47,29 @@ Format: id | title | url | date | words
 - S041 | Rimac pokazao 60 prototipova Verne robotaksija | https://autonet.bug.hr/tehnologije/rimac-pokazao-60-prototipova-verne-robotaksija-55618 | 2025-11-28 | 1207
 - S042 | Rimac Rejected Volkswagen | https://www.autoguide.com/auto/manufacturers/bugatti/rimac-rejected-volkswagen-s-electric-bugatti-idea-for-a-v16-instead-44640802 | 2026-10-22 | 827
 - S043 | $4 Million EV Founder Declares Petrol Engines the 'Future of Supercars' / Man of Many | https://manofmany.com/auto/cars/mate-rimac-declares-petrol-engines-the-future | 2026-08-31 | 1152
+- S044 | Mate Rimac objavio pa obrisao post: Dobit od 114 milijuna eura i napad na FINA-u nestali preko noći - Teleskop | https://teleskop.hr/hrvatska/mate-rimac-objavio-pa-obrisao-post-dobit-od-114-milijuna-eura-i-napad-na-fina-u-nestali-preko-noci/ | 2026-04-25 | 751
+- S045 | Rimac: Podaci FINA-e nisu relevantni, Bugatti Rimac ostvario 114 mil. € dobiti | https://teleskop.hr/hrvatska/https-teleskop-hr-hrvatska-mate-rimac-reagirao-na-kritike-i-sumnje-da-bugatti-je-bio-gubitas-vise-nije/ | 2026-04-24 | 754
+- S046 | Preokret oko poreznog duga? Rimac ljutit: "Pa je*em te živote..." | https://dnevnik.hr/vijesti/hrvatska/oglasio-se-mate-rimac-nakon-sto-je-objavljeno-da-nije-platio-porez---1012125.html | 2026-11-04 | 1206
+- S047 | Obrat u slučaju poreznog duga Mate Rimca: "Da i tu zavrzlamu riješimo..." | https://dnevnik.hr/vijesti/hrvatska/carina-se-ispricala-rimcu-nakon-sto-je-zavrsio-na-listi-poreznih-duznika-da-i-ovu-zavrzlamu-rijesimo---1012408.html | 2026-11-05 | 1278
+- S048 | Mate Rimac objavio screenshot: Prevare izmiču kontroli, budite oprezni | https://www.index.hr/vijesti/clanak/mate-rimac-upozorio-na-prevaru-imaju-hrvatske-brojeve-izradjuju-lazne-glasovne-poruke/2846468.aspx | 2026-10-16 | 1275
+- S049 | Mate Rimac addresses Mat Armstrong and sets the record straight on why Bugatti is not involved in the Chiron Pur Sport repair | https://supercarblondie.com/mate-rimac-why-bugatti-not-involved-in-chiron-pur-sport-repair/ | 2026-01-16 | 821
+- S050 | Mate Rimac objavio: Evo kada bi robotaksiji trebali početi voziti zagrebačkim cestama | https://n1info.hr/vijesti/mate-rimac-objavio-evo-kada-bi-robotaksiji-trebali-poceti-voziti-zagrebackim-cestama/ | 2025-12-13 | 1544
+- S051 | ŠTO SE DOGODILO? Mate Rimac iznenadio objavom: "Pljujte i mrzite" | https://www.dalmacijadanas.hr/sto-se-dogodilo-mate-rimac-iznenadio-objavom-pljujte-i-mrzite/ | 2022-11-16 | 362
+- S052 | Rimac objavio oglas za posao pa ga pitali kako će zadržati te radnike: Njegov odgovor postao hit | https://direktno.hr/razvoj/rimac-objavio-oglas-za-posao-pa-ga-pitali-kako-ce-zadrzati-te-radnike-njegov-odgovor-postao-hit-329010/ | 2023-10-18 | 619
+- S053 | Mate Rimac: Ove godine planiramo zaposliti 750 ljudi | https://www.index.hr/vijesti/clanak/mate-rimac-prosle-godine-smo-zaposlili-450-ljudi-ove-planiramo-puno-vise/2337851.aspx | 2022-02-07 | 1169
+- S054 | LinkedIn pohvalio Matu Rimca, on upozorio na grešku: Nemamo toliko direktora | https://www.index.hr/magazin/clanak/linkedin-pohvalio-matu-rimca-on-upozorio-na-gresku-nemamo-toliko-direktora/2337893.aspx | 2022-02-07 | 1248
+- S055 | VIDEO / Mate Rimac zaposlenici priredio oproštaj kakav se pamti | https://bljesak.info/gospodarstvo/posao/video-rimac-zaposlenici-priredio-oprostaj-kakav-se-pamti/441770 | 2023-12-22 | 1117
+- S056 | OBJAVA NA INSTAGRAMU Mate Rimac našalio se na vlastiti račun | https://www.hercegovina.info/show/objava-na-instagramu-mate-rimac-nasalio-se-na-vlastiti-racun/226532/ | 2024-07-26 | 493
+- S057 | Mate Rimac (@MateRimac) on X | https://x.com/MateRimac | 2012-10 | 213
+- S058 | Rimac Nevera Production Ending Late 2026, Only 71 Electric Hypercars Sold | https://www.autoevolution.com/news/rimac-nevera-production-ends-only-71-electric-hypercars-built-278334.html | 2026-11-12 | 697
+- S059 | Mate Rimac na LinkedInu: Our journey has started 16 years ago (predaja CEO uloge u Rimac Technologyju) | https://www.linkedin.com/posts/mate-rimac-76886759_our-journey-has-started-16-years-ago-with-activity-7432802409396977664-tl_1 | 2026-02-26 | 421
+- S060 | Mate Rimac na LinkedInu: oproštaj od COO-a Franka Brunnera | https://www.linkedin.com/posts/mate-rimac-76886759_today-im-using-the-opportunity-to-thank-activity-7039233243102994432-o2Z5 | 2023-03-08 | 186
+- S061 | Mate Rimac na LinkedInu: We've done it in the auto industry (Rimac Energy, podatkovni centri) | https://www.linkedin.com/posts/mate-rimac-76886759_weve-done-it-in-the-auto-industry-now-we-activity-7524140693917757440-ke8B | 2026-11-05 | 207
+
+## LinkedIn i slični kanali prvog lica (dodano 2026-12-04)
+
+Izvori S044 do S061 dodani su naknadno iz kanala prvog lica. Bez prijave, bez slabljenja TLS-a.
+
+- **Radilo:** javna stranica LinkedIn profila (hr.linkedin.com/in/mate-rimac-76886759) dohvaćena s browser user agentom prikazuje zadnjih devet aktivnosti; javne stranice pojedinih objava (linkedin.com/posts/...) daju puni tekst objave. Tako su dodane S059 i S060 (tekst sa stranice objave) i S061 (stranica objave nije dala tekst, pa je preuzet s javne stranice profila). Facebook i Instagram objave preko medija koji ih prenose doslovno (S044 do S056, S058). Javni profil na X-u (S057) daje šest objava iz 2012. do 2016.
+- **Zid ili ništa:** og:description i meta description objava pokazuju samo "Mate Rimac posted on LinkedIn", bez teksta. Profil izvan devet zadnjih aktivnosti traži prijavu. Pulse članaka koje je on potpisao nema (jedini Pulse članak o njemu piše treća strana, nije dodan). Facebook (facebook.com/mate.rimac) i Instagram (@materimac) traže prijavu, pa su citirani preko medija. autoblog.com (Instagram objava o kilometraži) vraća HTTP 403. Medium, Substack, osobni blog i newsletter ne postoje. X je napušten nakon 2016.
+- **Napomena:** S054 je pretisak istog Facebook statusa kao S053. S051 donosi puni tekst statusa koji S033 samo sažima. Repostove tuđih LinkedIn objava (Pejković, Bajer, Kubala) nismo dodali jer nisu njegov tekst.

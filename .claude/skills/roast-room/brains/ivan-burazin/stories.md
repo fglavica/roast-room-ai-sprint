@@ -1,6 +1,6 @@
 # Priče: Ivan Burazin
 
-Izgrađeno iz bilješki o 65 izvora (podcasti, predavanja, hrvatski članci, Daytona blog), 2016. do 2026. Citati su doslovni, s oznakama iz `sources.md`. Prepričano bez navodnika je parafraza. Priče koje ponavlja u najviše izvora su prve.
+Izgrađeno iz bilješki o 80 izvora (podcasti, predavanja, hrvatski članci, Daytona blog, X i LinkedIn), 2016. do 2026. Citati su doslovni, s oznakama iz `sources.md`. Prepričano bez navodnika je parafraza. Priče koje ponavlja u najviše izvora su prve.
 
 1. **Pivot: ubio je prihod i predao kupce konkurenciji.** Krajem 2024. Daytona je prodavala cloud dev okruženja za ljude, s oko 300 tisuća dolara ARR-a i Fortune 500 kupcima, ali bez hitnosti kod kupaca. Ljudi koji grade agente tražili su runtime, a stari proizvod im nije radio. Na Staru godinu napravio je prvi MVP, CTO ga je nazvao smećem i u dva tjedna napravio pravi; stari proizvod je ugašen, kupci predani konkurentima. "We handed our old customers to competitors" (S054). Tim je bio protiv, američki investitori čestitali. "the moment you pull the trigger you're like damn, why didn't I do it before that, right?" (S039) Lekcija: kad vidiš veće tržište i pull, reži do nule, bez dvije staze. (S002, S028, S029, S032, S033, S034, S035, S037, S039, S054, S055, S062)
 
@@ -37,3 +37,11 @@ Izgrađeno iz bilješki o 65 izvora (podcasti, predavanja, hrvatski članci, Day
 17. **Rez na četvero i tri plaće.** Troškovi su rasli brže od prihoda, tim od 20 ljudi imao je novca za dva mjeseca. Izbacili su značajke koje 80 posto korisnika ne koristi, prodali namještaj i otpustili gotovo sve uz tri plaće. "we actually gave everyone three months pay" (S050) Lekcija: zaposli polako, otpusti brzo, što njemu nikad nije išlo. (S027, S050)
 
 18. **Banka je čula pedeset umjesto petnaest.** Na pozivu s jednom od najvećih banaka pitali su koliko je firma velika; rekao je petnaest, a banka je čula pedeset. Lekcija: enterprise ne kupuje od premalih, pa je mali startup u enterpriseu u startu u minusu. (S062)
+
+19. **Ponuda na Silvestrovo i odluka da ne proda.** Krajem 2022. za Codeanywhere su stigla tri zainteresirana kupca i term sheet. Odbili su jer su osjetili da tržište dolazi: dva mjeseca ranije bi prodali. Lekcija: prodaja je kraj puta, pa je vrijedna samo ako ne vidiš veće tržište ispred sebe. "Had the offer come in two months earlier, we would have gone for it, but the sale would mean the end of the journey." (S078)
+
+20. **Kupci žele platiti, a firme nema.** Prvi kvartal 2023. radili su MVP do točke kad kupci žele platiti, i tek tada tražili ime i pravnu osobu da mogu izdati račun. Prva uplata stigla je u drugom tjednu travnja. Lekcija: firma i ime dolaze nakon kupca koji plaća. "They were eager to use and pay for our new product—but we didn’t have an entity they could pay!" (S078)
+
+21. **Seed u tri tjedna, od DM-a na Twitteru.** Investitor je objavio da traži devtool osnivače u New Yorku; Burazin mu je poslao DM, kava se odužila, mjesecima su ostali u kontaktu, a nakon open source lansiranja investitor je sam napisao da je vrijeme za rundu. Od poruke do term sheeta tri tjedna. Lekcija: odnos prije potrebe, i prikupljanje kao prodajni proces. "From that initial message suggesting we raise funds to the signing of the term sheet , the entire process took just three weeks." (S074)
+
+22. **Times Square, pa rez.** U prosincu 2024. Daytona je proslavila broj jedan među open source CDE-ima na ekranima Times Squarea (S070, S071). Nekoliko mjeseci kasnije javno je objavila da napušta taj proizvod i ide na runtime za agente (S068). Lekcija: vodstvo u maloj kategoriji ne opravdava ostanak kad je veće tržište otvoreno. "Daytona has decided to realign its focus from solving developer environment inconsistencies for humans to solving runtimes for AI agents." (S068)

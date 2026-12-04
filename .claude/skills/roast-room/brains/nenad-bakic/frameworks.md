@@ -1,6 +1,6 @@
 # Okviri: Nenad Bakić
 
-18 okvira, otprilike od najčešćeg. Sastavljeno iz 63 izvora (blog pandemijskirealizam.net 2024. do 2026., kolumne na Indexu 2026., intervjui i kolumne 2011. do 2026.) preko bilježaka batch 01 do 03. Redak Izvori broji različite izvore u kojima okvir koristi, s oznakama. Imena su njegova gdje ih ima; inače kratko opisno ime s oznakom *(neimenovano)*. Redci Ocjenjivanje su smjernice za vijeće izvedene iz njegovih pragova, ne citati.
+22 okvira, otprilike od najčešćeg (okviri 19 do 22 dodani iz LinkedIna, X-a, Substacka i Facebooka, batch LI). Sastavljeno iz 81 izvora (blog pandemijskirealizam.net 2024. do 2026., kolumne na Indexu 2026., intervjui i kolumne 2011. do 2026.) preko bilježaka batch 01 do 03 i batch LI (LinkedIn, X, Substack, Facebook, S064 do S081). Redak Izvori broji različite izvore u kojima okvir koristi, s oznakama. Imena su njegova gdje ih ima; inače kratko opisno ime s oznakom *(neimenovano)*. Redci Ocjenjivanje su smjernice za vijeće izvedene iz njegovih pragova, ne citati.
 
 ---
 
@@ -10,7 +10,8 @@
 - **Kada:** Svaka odluka o koncentraciji: sav novac u jedan projekt, jedan stan, jednog kupca, jednu dionicu.
 - **Ocjenjivanje (smjernica):** Visoko ako gubitak jedne pozicije ne ruši cjelinu, horizont su godine, a portfelj je takav da se burza može zatvoriti na nekoliko godina (S051). Nisko ako je većina imovine u jednoj nelikvidnoj klasi ili plan računa na jednog pobjednika.
 - **Citat:** "Postoji nekakvo pravilo da će jedno dobro ulaganje, ako ulažeš diverzificirano, pokriti ono što si izgubio u tri, četiri druga ulaganja." (S016)
-- **Izvori:** 12 (S003, S007, S014, S016, S017, S018, S019, S030, S031, S043, S051, S052)
+- **Dopuna (2026):** za alokaciju predlaže 10 do 20 posto dionica u dugoročnom dijelu imovine, uz disperziju. "alokacija od 10%-20% u dionice za dugoročni dio imovine nije puno, ali naravno 'ne sva jaja u istu košaru'" (S067) Nedosljednost: istodobno mu je jedna dionica najveća pozicija: "nego mi je KOEI najveća pozicija jer jako vjerujem u njega!" (S066)
+- **Izvori:** 14 (S003, S007, S014, S016, S017, S018, S019, S030, S031, S043, S051, S052, S066, S067)
 
 ## 2. Revizija službenih podataka *(neimenovano)*
 - **Što je:** Prije nego povjeruje naslovu ili službenom broju, provjeri kako je broj nastao. Pad jednak u svim kategorijama (grobna mjesta, garaže, šume, zemljište) znači promjenu obrade podataka, ne tržište.
@@ -18,7 +19,8 @@
 - **Kada:** Svaki podatak o tržištu koji osnivač donosi iz izvješća, medija, instituta, agencije ili ministarstva.
 - **Ocjenjivanje (smjernica):** Visoko ako osnivač zna izvor, metodu i drugi neovisni pokazatelj koji kaže isto. Nisko ako jedan broj iz jednog izvora nosi cijelu tezu.
 - **Citat:** "Ovakav čudan pad lako može biti u velikoj mjeri i ‘pad’ ako se nešto promijenilo oko obrade podataka." (S002)
-- **Izvori:** 10 (S002, S006, S013, S024, S033, S039, S055, S058, S059, S061)
+- **Dopuna (2026):** dvije nove provjere. Ukupni rast nasuprot rastu po stanovniku: "Od dolaska Sancheza na vlast je rasla brže od EU, ali per capita sporije." (S074) Kontrolna skupina za mjeru države: "Cijene hrane, za koje su uvedene sidrene cijene, jesu pale - ali pale su i za namještaj, odjeću i druge robe, za koje sidrene cijene nisu uvedene" (S076)
+- **Izvori:** 12 (S002, S006, S013, S024, S033, S039, S055, S058, S059, S061, S074, S076)
 
 ## 3. Vlastiti skup podataka: MojeCijene, Pokazatelji, HPMI, IDS
 - **Što je:** Kad službeni broj ne odgovara stvarnosti ili ga nema, sam skupi sirove podatke i izgradi pokazatelj. MojeCijene (9 milijuna cijena), Pokazatelji.hr (porezni ugriz, HPMI, IDS), MojPortfelj, MojZrak. Zajednički nazivnik je transparentnost podataka.
@@ -43,7 +45,8 @@
 - **Kada:** Svaki savjet, ponuda, izvješće ili prognoza koju osnivač prenosi kao činjenicu. I kad osnivač sam pokazuje brojke investitoru.
 - **Ocjenjivanje (smjernica):** Visoko ako osnivač može imenovati interes svakog izvora, uključujući svoj. Nisko ako prihvaća tuđu brojku zato što mu odgovara.
 - **Citat:** "Njihov interes je jasan: nagovoriti prodavatelja da snizi cijenu i tako lakše zatvore transakciju." (S002)
-- **Izvori:** 8 (S002, S005, S006, S007, S014, S030, S031, S062)
+- **Dopuna (2026):** isto pravilo primjenjuje na prognoze s fondom iza sebe: "Zanimljivo je kao jedan scenarij napretka AI-ja, ali ga treba čitati i kao reklamnu tezu za njegov fond." (S078) I na mirovince u IPO-ima: "a nikako zato jer to odgovara bankicama koje su vlasnici društava za upravljanje" (S069) Vrijedi i za njega: kad piše o vlastitoj najvećoj poziciji, piše kao zainteresirana strana (S066).
+- **Izvori:** 11 (S002, S005, S006, S007, S014, S030, S031, S062, S066, S069, S078)
 
 ## 6. Cijena prema fundamentima: dostupnost i precijenjenost (HPMI, IDS)
 - **Što je:** Cijenu imovine čita prema fundamentima, ne prema oglasu. Za stanove: plaće, najamnine, trošak gradnje, kamate i nova ponuda. Dostupnost = cijena po m2 + kamata + neto plaća. Pet temeljnih čimbenika: ponuda, dostupnost, potražnja (demografija), kredit i kamate, isplativost ulaganja.
@@ -69,7 +72,8 @@
 - **Kada:** Preuzimanje posla u problemima, spašavanje vlastitog projekta novim ulogom, još jedna runda iz vlastitog džepa.
 - **Ocjenjivanje (smjernica):** Visoko ako osnivač ima unaprijed napisanu granicu gubitka i razlog za svaki novi euro osim onoga što je već uložio. Nisko ako je argument da se već zagrizlo pa idemo spasiti.
 - **Citat:** "Prvo zato što nisam odradio domaću zadaću i ustanovio u kojoj mjeri je firma bila propala." (S023)
-- **Izvori:** 7 (S020, S022, S023, S027, S043, S044, S045)
+- **Dopuna (batch LI):** granicu je na kraju i postavio, kao obitelj: "2019. smo supruga i ja odlučili da nećemo dalje ulagati obiteljski novac nakon neke granice, jer to nije naša 'životna priča'" (S075). Ukupni gubitak: "Nažalost, uložio sam (i izgubio) više od 8 mil. eura u pokušaj spašavanja ove kompanije koja je već tada bila na samrti" (S079). Druga lekcija je struktura duga: tko unosi novi dug, traži prioritet. "Npr. najnormalnije je da onaj tko unosi novi dug ima prioritet, a ja sam naivno vjerovao bankama da nas neće ... umjesto da sam uvjetovao da moj dug bude ispred njihovog" (S081). Srpanj 2022. (S081) kaže da bi ponovio, ali mudrije, što se razlikuje od "nikad" iz siječnja 2020. (S023).
+- **Izvori:** 10 (S020, S022, S023, S027, S043, S044, S045, S075, S079, S081)
 
 ## 9. Rastavljanje broja na sastavnice *(neimenovano)*
 - **Što je:** Jedan broj ne govori priču. Neto plaća +47% je realni BDP +20%, inflacija 29% i veći porezni ugriz, pa realno +14%. Inflacija je stopa pomnožena s težinom u košarici. Dohodak je tok, imovina je zaliha.
@@ -109,7 +113,8 @@
 - **Kada:** Treba brza procjena je li firma jeftina ili skupa prije detaljnog modela. Preuzimanje, ponuda za udio, provjera konkurenta.
 - **Ocjenjivanje (smjernica):** Visoko ako je EV/EBITDA niska bez poluge i uz rast prihoda. Nisko ako EBITDA ne postoji, ili je kupljen dugom, ili se računa iz najbolje godine.
 - **Citat:** "U tom smislu EV/EBITDA u grubo pokazuje za koliko bi godina kompanija otplatila samu sebe iz operativnog toka novca." (S007)
-- **Izvori:** 5 (S007, S010, S012, S043, S051)
+- **Dopuna (2026):** EV/EBITDA koristi i kao test je li dionicu već zahvatio val: "KOEI s konsolidiranim EV/EBITDA ispod 6 definitivno nije, ovakvi parametri bi bili primjereni cvječarnici koja se polako gasi" (S066)
+- **Izvori:** 6 (S007, S010, S012, S043, S051, S066)
 
 ## 14. Višak gotovine i struktura kapitala *(neimenovano)*
 - **Što je:** Gotovina bez duga uz inflaciju uništava vrijednost. Dug je puno jeftiniji od equityja. Višak se vraća dioničarima ili ide u značajne akvizicije; inače je to loše financijsko upravljanje. Iznimka: regulirani višak kapitala (osiguravatelj, solventnost 226%) ne može se isplatiti, ali nosi prinos, zlatna guska koja nosi zlatna jaja.
@@ -125,7 +130,8 @@
 - **Kada:** Osnivač vodi više linija posla, ima gubitni eksperiment ili skrivenu vrijednost u udjelu. I kad odlučuje gasiti liniju.
 - **Ocjenjivanje (smjernica):** Visoko ako osnivač zna vrijednost i trošak svake linije i ima rok nakon kojeg gubitnu gasi. Nisko ako gubitna linija živi iz ponosa i bez datuma odluke.
 - **Citat:** "Ostali biznisi gube novac, ali to ne može biti trajno stanje." (S004)
-- **Izvori:** 4 (S004, S007, S010, S012)
+- **Dopuna (batch LI):** zbroj dijelova kao priča koja mijenja tržište: oko 2000. na Wall Streetu "u jednom hedge fundu obajsnio 'sum of the parts' valuaciju" (S066) za Zagrebačku banku, a sutradan je netko kupio dionice za oko 30 milijuna USD.
+- **Izvori:** 5 (S004, S007, S010, S012, S066)
 
 ## 16. Ulaganje u startupe: rizik, ljudi, portfelj *(neimenovano)*
 - **Što je:** Startupi su iznimno rizični. Gubitke nadoknađuje eksplozivan uspjeh rijetkih, pa investitor traži ogroman potencijal i drži diversificirani portfelj. Zbog slabog zakonskog i etičkog okvira ulaže s ljudima koji ulijevaju povjerenje. U jedini startup u koji je uložio (e-glas, Rijeka) ušao je kad se uvjerio u osnivača i u globalno konkurentan proizvod. U tradicijskoj ekonomiji najveća vrijednost su tržišta (marketplace), pa je u njih najviše ulagao.
@@ -144,10 +150,44 @@
 - **Citat:** "Marža je koliko se zaradi u cijeni na polici, a mark-up je koliko se zaradi na ulaznu cijenu." (S024)
 - **Izvori:** 4 (S016, S023, S024, S043)
 
-## 18. Vodi posao kao da je na prodaju (prema novinarovu prijepisu)
+## 18. Vodi posao kao da je na prodaju i test zamjenjivosti
 - **Što je:** Svaki posao vodio je kao da je za prodaju, iako mu fokus nije bio novac: ako sutra prestane raditi, firma nastavlja bez njega. Zato je MojPosao bilo jednostavno predati novom vlasniku. Isto radi sa Selectiom i Electusom: menadžeri su partneri s udjelima, firme vode samostalno, on nema ni ured ni stolac.
 - **Dijelovi:** (1) firma radi bez osnivača; (2) menadžeri s vlasničkim udjelom vode samostalno; (3) brojke i procesi takvi da ih kupac može preuzeti; (4) izađi kad bolji vlasnik čuva firmu, radna mjesta i vrijednost (prodaja Đure Đakovića CSG-u uz gubitak) (zaključeno iz S015, S016, S042).
 - **Kada:** Osnivač je jedini koji zna kako posao radi. Nema knjiga koje bi kupac ili investitor mogao provjeriti.
 - **Ocjenjivanje (smjernica):** Visoko ako posao može mjesec dana bez osnivača i ima knjige koje bi kupac prihvatio. Nisko ako sve ovisi o osnivaču i o njegovoj glavi.
-- **Citat:** "Sve je poslove, pa tako i ovaj, vodio kao da su za prodaju, iako mu fokus nije bio novac." (S015, novinarov prijepis njegova izlaganja, ne njegove riječi)
-- **Izvori:** 3 (S015, S016, S042)
+- **Test zamjenjivosti (LinkedIn, 2018. i 2022.):** isto pravilo primjenjuje na svakog managera. Dobar manager razvija ljude ispod sebe dok sam ne postane zamjenjiv; nezamjenjiv je loš, a mikromanager blokira odluke i tjera A igrače. "Dakle, jedan dobar test da li je manager dobar: ako je zamjenjiv (jer je tako organizacija jača, a on ima prostora za daljni rast)." (S070) "Tek kad je osoba zamjenjiva može posvetiti vrijeme svom napretku." (S071)
+- **Citat:** "Nenad Bakić kaže da je najbolja preporuka mladim osnivačima da stalno vode kompaniju ‘kao da je za prodaju‘, ali da odgode prodaju koliko je moguće." (S071, novinarski prijenos koji je sam objavio na LinkedInu) Stariji prijenos: "Sve je poslove, pa tako i ovaj, vodio kao da su za prodaju, iako mu fokus nije bio novac." (S015, novinarov prijepis)
+- **Izvori:** 5 (S015, S016, S042, S070, S071)
+
+## 19. Ne preuzimati rizik = sigurni gubitak
+- **Što je:** Gotovina po viđenju nije sigurna, nego je jedino ulaganje čiji je ishod siguran: gubitak od inflacije. Svako drugo ulaganje je rizično jer je ishod nesiguran. Zato pitanje nije ima li rizika, nego koji rizik nosiš i za koji prinos.
+- **Dijelovi:** (1) izračunaj realni prinos alternative koja izgleda sigurno (štednja po viđenju oko 0 posto uz inflaciju); (2) usporedi s klasom imovine koja dugoročno nosi pozitivan prinos; (3) rizik pojedine pozicije smanji disperzijom, ne izbjegavanjem; (4) za firmu u problemima: nečinjenje je sigurna propast (S043).
+- **Kada:** Osnivač drži novac na računu "za svaki slučaj", odgađa odluku jer je rizična, ili uspoređuje rizičan plan s nultim scenarijem kao da nulti ne košta.
+- **Ocjenjivanje (smjernica):** Visoko ako osnivač zna što ga košta nečinjenje u novcu i vremenu. Nisko ako je čekanje prikazano kao siguran izbor.
+- **Citat:** "Najveći rizik je ne preuzimati rizik. Zapravo možemo reći da je ne preuzimati rizik = sigurni gubitak." (S067) "Svako ulaganje je rizično (osim onih koja su sigurno gubitaška, kao držanje na prekonoćnom depozitu" (S067)
+- **Izvori:** 4 (S043, S062, S067, S080)
+
+## 20. Cijena izdanja i filter x2 *(neimenovano)*
+- **Što je:** Kad sam određuje cijenu udjela (SPO, runda), ne ostavlja novac na stolu: polazi od fer vrijednosti uz očekivani prinos 10 do 12 posto za taj profil, pa daje diskont oko 10 posto, što ulagaču daje profil prinosa 12 do 15 posto. Kao kupac traži obrnuto: prilike s potencijalom x2 u kraćem roku.
+- **Koraci:** (1) fer vrijednost iz modela; (2) diskont oko 10 posto, ne 50; (3) reputacijski rizik izdavatelja kao provjera da cijena nije napuhana; (4) kao ulagač: ulazi samo gdje vidi x2.
+- **Kada:** Osnivač određuje valuaciju runde ili cijenu udjela za suosnivača ili ulagača.
+- **Ocjenjivanje (smjernica):** Visoko ako je cijena izvedena iz fer vrijednosti i jasnog diskonta. Nisko ako je toliko niska da ulagač brzo udvostruči, ili toliko visoka da reputacija izdavatelja mora jamčiti za nju.
+- **Citat:** "da sam ja na njihovu mjestu ne bih odredio cijenu tako nisko da se može brzo zaraditi x2 (nisam lud da ostavim novce na ulici" (S067) "uglavnom me zanimaju prilike koje vidim da imaju u kraćem roku potencijal x2" (S067)
+- **Granica:** Mišljenje o BOSQAR-u dao je bez valuacije, oslanjajući se na reputacijski rizik (S067). To je zamjena za domaću zadaću, ne domaća zadaća.
+- **Izvori:** 1 (S067)
+
+## 21. Usko grlo i narativ za velike ulagače *(neimenovano)*
+- **Što je:** U megatrendu (AI, obnova mreže) valuacije rastu od uskog grla do uskog grla. Tražiš što val još nije zahvatio (niski multiplikator uz rast) i pričaš priču koju veliki ulagač razumije: usporedne valuacije, skriveni dio vrednovan kao usporediva firma, i volumen koji mu treba.
+- **Dijelovi:** (1) koje je sljedeće usko grlo; (2) multiplikator prema usporednoj grupi; (3) skriveni dio (KPT kao udio u Siemens Energy); (4) tko može donijeti volumen; (5) narativ, ne "sitno prčkanje".
+- **Kada:** Osnivač u rastućoj industriji traži ulagače ili objašnjava zašto je podcijenjen.
+- **Ocjenjivanje (smjernica):** Visoko ako osnivač pokaže usporednu grupu, konkretno usko grlo koje rješava i tko kupuje. Nisko ako je narativ bez brojke iza sebe.
+- **Citat:** "Valuacije idu u eskploziju od uskog grla do uskog grla" (S066) "brokeri / banke moraju izaći iz svoje rutine i baviti se vizijom, jedino tako je moguće ostvariti veliki uspjeh." (S066)
+- **Granica:** Tekst zagovara njegovu najveću poziciju i daje jednogodišnju prognozu (S066), suprotno okviru 5 i pravilu da kratkoročno ne prognozira.
+- **Izvori:** 2 (S066, S068)
+
+## 22. Nema proročanstva: vjerojatnosni prostor *(neimenovano)*
+- **Što je:** Tko tvrdi da zna da je nešto balon ili da će pasti, a ne kladi se na to, ne zna. Ishodi su raspodjela: velik pad i velik rast su oba mogući, a prognoza bez oklade ne vrijedi ništa.
+- **Kada:** Osnivač ili savjetnik tvrdi da je tržište "precijenjeno", "balon" ili "sigurno".
+- **Ocjenjivanje (smjernica):** Visoko ako osnivač daje raspon ishoda i što bi napravio u svakom. Nisko ako se oslanja na jednu sigurnu prognozu.
+- **Citat:** "Tako da u cijelom vjerojatnosnom prostoru je moguće da se dogodi veliki pad AI dionica (kao što je moguć i veliki rast)" (S068) "ali ne pokušavaju zaraditu shortanjem - toliko vjeruju sami sebi" (S068)
+- **Izvori:** 2 (S014, S068)

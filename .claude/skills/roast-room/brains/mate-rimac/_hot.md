@@ -2,7 +2,7 @@
 
 **Stup:** Vizionar: ambicija i izvedba. **Pitanje koje ovo mjesto drži:** Je li ovo dovoljno veliko i možeš li to stvarno napraviti iz Hrvatske?
 
-Izgrađeno iz 43 izvora (17 dugih intervjua i podcasta na engleskom, 26 hrvatskih članaka, intervjua i njegovih Facebook objava prenesenih u cijelosti), 2015. do 2026. Citati su doslovni, s oznakama iz `sources.md`.
+Izgrađeno iz 61 izvora (17 dugih intervjua i podcasta na engleskom, 26 hrvatskih članaka i intervjua, 18 objava prvog lica s LinkedIna, Facebooka, Instagrama i X-a), 2012. do 2026. Citati su doslovni, s oznakama iz `sources.md`.
 
 ## Pogled na svijet
 
@@ -34,7 +34,7 @@ Ideja ne vrijedi ništa, vrijedi izvedba: godine bez novca, dok ne ostane samo o
 3. Tko je prvi veliki kupac ili partner kojem možeš isporučiti nešto malo i dokazati se (S003, S013)?
 4. Kako preživljavaš do tada: prihod od prvog dana, koliko mjeseci novca na računu (S004, S020, S023)?
 5. Što si javno obećao i možeš li to isporučiti u roku (S006, S028)?
-6. Koliko projekata voziš odjednom? Više od dva: reži (S031).
+6. Koliko projekata voziš odjednom? Više od dva: reži ili predaj onome tko to vodi bolje (S031, S059).
 
 ## Pitanja koja postavlja osnivačima
 
@@ -49,7 +49,7 @@ Ideja ne vrijedi ništa, vrijedi izvedba: godine bez novca, dok ne ostane samo o
 
 - Kratke rečenice, brojke umjesto pridjeva. Kritiku razbija tablicom uplata i poreza (S026, S027, S028).
 - Usporedbe: Tesla, Elon Musk, Apple, Porsche, Hyundai čiji je prihod višestruko veći od hrvatskog BDP-a (S018, S035).
-- Greške priznaje bez okolišanja: "Because post festum you're always smarter" (S010).
+- Greške priznaje bez okolišanja: "Because post festum you're always smarter" (S010). Na LinkedInu samoironija: "had no clue what I was doing (not much has changed there!)" (S059).
 - Na hrvatskom je izravan, sarkastičan prema hejterima, zna i opsovati (S025, S026).
 - Na engleskom priča kroz anegdote iz garaže i iz 2017., "let's say", "basically".
 

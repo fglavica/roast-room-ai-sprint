@@ -1,6 +1,6 @@
 # Sources: Nenad Bakić
 
-63 sources (63 web), 118,980 words. Video dates are upload dates. Every quote in this brain carries one of these ids.
+81 sources (66 web, 4 linkedin-pulse, 7 linkedin-post, 1 x-post, 3 substack), 130,391 words. Video dates are upload dates. Every quote in this brain carries one of these ids.
 
 Format: id | title | url | date | words
 
@@ -67,3 +67,39 @@ Format: id | title | url | date | words
 - S061 | Pogledajte grafove, promijenila se slika hrvatske inflacije. Sada divlja nešto drugo | https://www.index.hr/vijesti/clanak/inflacija-je-ubrzala-na-49-ali-taj-broj-krije-i-jednu-dobru-vijest/2805184.aspx | 2026-06-21 | 2031
 - S062 | Financijski nepismeni Hrvati štede na najgori mogući način i tako utječu na inflaciju | https://www.index.hr/vijesti/clanak/financijska-nepismenost-gradjana-znacajno-utjece-na-inflaciju/2802239.aspx | 2026-06-13 | 1659
 - S063 | Koliko je danas teško kupiti stan? | https://www.index.hr/vijesti/clanak/koliko-je-danas-tesko-kupiti-stan/2795054.aspx | 2026-05-22 | 1892
+- S064 | 11 teza o razvoju Hrvatske (LinkedIn Pulse) | https://www.linkedin.com/pulse/11-teza-o-razvoju-hrvatske-nenad-bakic-cfa | 2023-04-01 | 1016
+- S065 | EY Poduzetnik godine (LinkedIn Pulse) | https://www.linkedin.com/pulse/ey-poduzetnik-godine-nenad-bakic-cfa-euijf | 2026-10-10 | 1325
+- S066 | Kako vidim hrvatsko tržište kapitala u idućih godinu dana? (LinkedIn Pulse) | https://www.linkedin.com/pulse/kako-vidim-hrvatsko-tr%C5%BEi%C5%A1te-kapitala-u-idu%C4%87ih-godinu-dana-bakic-cfa-hrvne | 2026-05-11 | 1119
+- S067 | Osnove ulaganja (261): BOSQAR - sigurni gubitak ili rizik? (LinkedIn Pulse) | https://www.linkedin.com/pulse/osnove-ulaganja-261-bosqar-sigurni-gubitak-ili-rizik-bakic-cfa-7uxge | 2026-06-08 | 1151
+- S068 | AI balon (LinkedIn objava) | https://www.linkedin.com/posts/nenad-bakic-cfa-2428912_ai-balon-kad-vidite-da-netko-pri%C4%8Da-o-ai-activity-7531451186999324672-eM-b | 2026-11-25 | 166
+- S069 | Bijedne mirovine / potop mirovinskih fondova (LinkedIn objava) | https://www.linkedin.com/posts/nenad-bakic-cfa-2428912_bijedne-mirovine-potop-mirovinskih-fondova-activity-7530641160634195968-o2L5 | 2026-11-23 | 182
+- S070 | Jedan test za dobre managere (LinkedIn objava) | https://www.linkedin.com/posts/nenad-bakic-cfa-2428912_jedan-test-za-dobre-managere-ako-se-pod-activity-6443750492051906560-lyxT | 2018-09-07 | 150
+- S071 | Čar poduzetništva je stvaranje: exit i zamjenjivost (LinkedIn objava, prenosi intervju) | https://www.linkedin.com/posts/nenad-bakic-cfa-2428912_pojavili-se-prvi-ipo-i-na-zse-u-i-nyse-u-activity-6966995894550298624-OsZq | 2022-08-21 | 271
+- S072 | Artemis Grow i priuštivi luksuz (LinkedIn objava) | https://www.linkedin.com/posts/nenad-bakic-cfa-2428912_sastavljamo-ozbiljne-ure%C4%91aje-za-hidroponski-activity-7054039157441986560-m_TA | 2023-04-18 | 123
+- S073 | Politika i inovacije: Povjerenica EK za startupe (LinkedIn objava) | https://www.linkedin.com/posts/nenad-bakic-cfa-2428912_zbilja-imam-susramlje-ali-sam-i-zabrinut-activity-7534494258112851970-XluC | 2026-12-04 | 88
+- S074 | Kakve su ovo tvrdnje?! Španjolska i rast po stanovniku (LinkedIn objava) | https://www.linkedin.com/posts/nenad-bakic-cfa-2428912_kakve-su-ovo-tvrdnje-nije-se-dogodilo-i-activity-7533795896988360705-MgOS | 2026-12-02 | 116
+- S075 | Varteks: ne možeš potopiti nešto što si spasio (X nit) | https://x.com/nbakic/status/1811108559012384971 | 2024-07-10 | 677
+- S076 | Analize Nenada Bakića: Mirovinski fondovi, sidrene cijene, nekretnine (Substack) | https://nenadbakic.substack.com/p/analize-nenada-bakica-mirovinski | 2026-10-17 | 683
+- S077 | Analize: Jako smanjen rast plaća, struja, BDP (Substack) | https://nenadbakic.substack.com/p/1-jako-smanjen-rast-placa-2-hrvatska | 2026-11-25 | 488
+- S078 | Nenadov tjedni AI newsletter: urednički uvod (Substack) | https://nenadbakic.substack.com/p/nenadov-tjedni-ai-newsletter-s-primjerima-b6f | 2026-11-29 | 938
+- S079 | BAKIĆ: Evo zašto je propao Varteks i koliko sam milijuna izgubio u toj avanturi - JUGinfo.hr | https://juginfo.hr/domovina/2025/08/19/bakic-evo-zasto-je-propao-varteks-i-koliko-sam-milijuna-izgubio-u-toj-avanturi/ | 2025-08-19 | 280
+- S080 | Nenad Bakić: Jedno od najgorih gaslightanja su vam napravili s inflacijom | https://kamenjar.com/nenad-bakic-jedno-od-najgorih-gaslightanja-su-vam-napravili-s-inflacijom/ | 2024-05-17 | 241
+- S081 | Ima li Varteks ikakve šanse da preživi? | https://www.index.hr/vijesti/clanak/hoce-li-varteks-propasti-unatoc-bakicevim-milijunima/2379442.aspx | 2022-07-12 | 2397
+
+## Kanali u prvoj osobi (osvježenje 2026-12-04, S064 do S081)
+
+Vrste: 4 LinkedIn Pulse članka (S064 do S067), 7 LinkedIn objava (S068 do S074), 1 X nit (S075), 3 Substack broja (S076 do S078), 3 Facebook statusa koje su prenijeli mediji (S079 do S081). Dodano oko 11.400 riječi.
+
+Što je radilo:
+- **LinkedIn Pulse:** javne stranice linkedin.com/pulse/... s browser user agentom daju cijeli tekst (article-main__content). S065 je pola govor Emila Tedeschija; Bakićev je samo uvod.
+- **LinkedIn objave:** javne stranice linkedin.com/posts/... s browser user agentom; tekst je u JSON-LD (articleBody) i u og:description. Popis zadnjih objava i Pulse članaka dolazi s javne stranice profila.
+- **X:** x.com ne daje tekst bez prijave; tekst niti preuzet preko javnog api.fxtwitter.com.
+- **Substack:** nenadbakic.substack.com, javni RSS i /api/v1/posts. AI newsletter je pretežno pregled vijesti (vjerojatno uz AI), pa je uzet samo urednički uvod (S078).
+- **Facebook:** stranice profila nisu dohvatljive bez prijave; korišteni su mediji koji status prenose u cijelosti (JUGinfo S079, Kamenjar S080, Index S081).
+
+Što je bilo zatvoreno ili prekratko:
+- linkedin.com/in/.../recent-activity/ (HTTP 999, zid za prijavu); linkedin.com/today/author/ preusmjerava na profil.
+- Pulse "Zašto podržati VARTEKS" nije pronađen kao URL.
+- Objave ispod 60 riječi preskočene (električna energija, Njemačka u krizi, Samoodrživa Hrvatska, rast cijena nekretnina 2023, žiri EY 2023, Croatian Makers 5 godina).
+- X statusi "2/2" i "2/3" sadrže samo link, bez teksta.
+- Facebook profil izravno: zatvoren.

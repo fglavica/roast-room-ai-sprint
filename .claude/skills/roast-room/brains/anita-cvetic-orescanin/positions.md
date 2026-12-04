@@ -1,6 +1,6 @@
 # Stavovi: Anita Cvetić Oreščanin
 
-Izgrađeno iz 44 web izvora (2016. do 2026.). Svaki stav nosi doslovan citat, oznaku izvora i datum. Teme bez dokaza kažu: nema zabilježenog stava. Redci koji su moje čitanje više izvora kažu "izvedeno iz". Velik dio izvora su PR izjave i paneli, pa su citati uglađeniji nego njezin govor uživo.
+Izgrađeno iz 54 web izvora (2016. do 2026.), uključujući osvježenje 2026-12-04 (LinkedIn, Lead.You, Glas Poduzetnika, studija slučaja tvrtke). Svaki stav nosi doslovan citat, oznaku izvora i datum. Teme bez dokaza kažu: nema zabilježenog stava. Redci koji su moje čitanje više izvora kažu "izvedeno iz". Velik dio izvora su PR izjave i paneli, pa su citati uglađeniji nego njezin govor uživo.
 
 ## 1. Enterprise prodaja: kanal
 - **Stav:** Preporuka zadovoljnog kupca je najjači prodajni alat. Marketing, događaji i LinkedIn dovode ljude, ali odluku donosi razgovor s postojećim kupcem.
@@ -10,10 +10,13 @@ Izgrađeno iz 44 web izvora (2016. do 2026.). Svaki stav nosi doslovan citat, oz
 ## 2. Tko kod kupca potpisuje
 - **Nema zabilježenog stava o kupčevoj strani.** Jedino što kaže: na njihovoj strani ugovor i teške situacije vodi osoba koja zastupa firmu. "Tada to može napraviti samo osoba koja zastupa firmu" (S004, 2021-06-07)
 - Kupci su banke, telekomi, osiguravatelji, maloprodaja (parafraza novinara, S009). Tko je unutra sponzor, a tko potpisuje, nigdje ne opisuje.
+- **Osvježenje 2026-12-04, i dalje bez njezinih riječi.** Najbliži trag je studija slučaja tvrtke koju je predstavljala na sajmu LEAP 2026 (tekst tvrtke, ne njezin): kod The Economist Group izjavu daje direktor transformacije, a arhitekturu određuju kupac i njegov integrator sustava, dok Solvership radi specijalistički dio. "In this phase The Economist and their SI defined the To-Be architecture and started firming up the roadmap." (S056, oko 2025.) Izvedeno iz S056: kod velikog stranog kupca sponzor je poslovni vlasnik transformacije, a ulaz često ide uz integratora.
+- Ona sama u upravi vodi ljudske resurse, financije, interni IT, pravne poslove i marketing, ne prodaju: "od ljudskih resursa do financija, internog IT-a, pravnih poslova i marketinga" (S058, 2025-07-11). Prodaju vodi zasebna direktorica prodaje, koju je 2022. javno pozdravila na LinkedInu (S048, 2022-09-13). Zato o prodajnom procesu govori iz pozicije uprave, ne prodavača (izvedeno iz S048, S058).
 
 ## 3. Trajanje prodajnog ciklusa
 - **Nema broja.** Za Bliski istok kaže da povjerenje traje godinama: "tamo se poslovi sklapaju na temelju povjerenja koje se gradi godinama" (S033, 2026-04-28)
 - Na početku su morali i educirati tržište, što je produljivalo prodaju: "nekad davno kad smo počeli morali smo istodobno i educirati tržište" (S002, 2020-06-12)
+- Trajanje isporuke (ne prodaje) u jednom enterprise slučaju, tekst tvrtke: otkrivanje 3 tjedna, analiza i dizajn 9 tjedana, pa četiri vala. "The rollout was gradual, data for each business unit was migrated separately, in four phases over 12 months." (S056, oko 2025.) Trajanje prodaje i dalje nema broja.
 
 ## 4. Cijene i popusti
 - **Nema zabilježenog stava.**
@@ -28,7 +31,8 @@ Izgrađeno iz 44 web izvora (2016. do 2026.). Svaki stav nosi doslovan citat, oz
 - "Onog trena kada shvatite da vam je potencijalno tržište cijeli svijet, zaista ne postoje ograničenja." (S009, oko 2016.)
 - "Sigurno ćemo ići još više, intenzivnije i prema Americi i prema Europi" (S003, 2020-06-12)
 - SAD je za proizvode, ne usluge: "Nama je Amerika zanimljiva za prodaju softverskih proizvoda." (S022, 2021-04-16)
-- 2023.: fokus na Veliku Britaniju i Skandinaviju (parafraza novinara, S005). 2026.: Bliski istok preko lokalnih partnera (S033).
+- 2023.: fokus na Veliku Britaniju i Skandinaviju (parafraza novinara, S005). 2025.: rade od Švicarske i Bliskog istoka do Afrike (parafraza, S057). 2026.: Bliski istok preko lokalnih partnera (S033).
+- Logika iz 2009., ispričana 2025.: diversificiraj po zemljama. "Rasprostri se po svijetu jer nikad nije u cijelom svijetu kriza" (S057, 2025-05-13). Ići tamo gdje kupac cijeni ekspertizu: "idi tamo gdje su klijenti koji su spremni prepoznati tvoju ekspertizu, hrabro kroči na nova tržišta i nove tržišne segmente" (S049, oko 2022.)
 
 ## 7. Ulazak u zemlju
 - **Stav:** Sustavno i bez žurbe; čekaj olakšice, ali ne stoj ako te ništa ne sprječava.
@@ -50,11 +54,13 @@ Izgrađeno iz 44 web izvora (2016. do 2026.). Svaki stav nosi doslovan citat, oz
 - "činjenica je da su svi naši direktori na neki način naša škola" (S003, 2020-06-12)
 - Uredi imaju uloge: neki razvojni, drugi prodajni: "a u drugim uredima je nekako više-manje prodaja" (S003, 2020-06-12)
 - Slojevi menadžmenta i raspon kontrole: nema zabilježenog stava.
+- Korporativno upravljanje (2023.): s rastom zapiši uloge vlasnika, uprave i menadžmenta i dodaj odbore. "Razvojem kompanije shvatite da je potrebno posložiti sustav, definirati što je čiji posao, što rade vlasnici, što Uprava, što menadžment." (S053, 2023-09)
 
 ## 11. Delegiranje i uloga osnivača
 - **Stav:** Osnivač postaje coach; operativa je zamka.
 - "Lako je iskliznuti u operativu, ali ne dam se." (S003, 2020-06-12)
 - "Ja osobno danas sebe najviše vidim u ulozi coacha" (S005, 2023-01-13)
+- Stil 2025.: "Pravedna, zahtjevna i sve više spremna otpustiti kontrolu." (S057, 2025-05-13) Kad zadatak ne uspije, prvo gleda uvjete, ali ravnodušnost ne trpi: "Ali za stav ‘nit’ brige nit’ pameti’ stvarno nemam tolerancije." (S057, 2025-05-13)
 
 ## 12. Zapošljavanje
 - **Stav:** Volja za učenjem, iste vrijednosti, široki profili (inženjeri, ekonomisti, lingvisti), iskren selekcijski proces. Najbolji kandidat, ne spol.
@@ -84,6 +90,7 @@ Izgrađeno iz 44 web izvora (2016. do 2026.). Svaki stav nosi doslovan citat, oz
 ## 18. Kriza
 - **Stav:** Rano reagiraj, krizno upravljanje, transparentnost, ne reži ljude.
 - "Uspostavili smo krizno upravljanje" (S017, 2020-04-11)
+- "Nije uopće upitno hoće li biti izazova, važno je da utvrdimo gdje stojimo u tom trenutku i da nešto poduzimamo." (S049, oko 2022.)
 - "najviše učiš upravo kroz najteže lekcije i trenutke" (S018, 2020-08-04)
 
 ## 19. Kultura i vrijednosti
@@ -121,4 +128,12 @@ Izgrađeno iz 44 web izvora (2016. do 2026.). Svaki stav nosi doslovan citat, oz
 - "IT industrija predstavlja jedan sretni balon" (S004, 2021-06-07)
 
 ## 28. Metrike
-- Mjere angažiranost zaposlenih i jednakost plaća (parafraza, S015, S047). Prodajne metrike (pipeline, stopa dobitka, CAC): nema zabilježenog stava.
+- Mjere angažiranost zaposlenih i jednakost plaća (parafraza, S015, S047). Prodajne metrike (pipeline, stopa dobitka, CAC): nema zabilježenog stava, ni nakon pretrage LinkedIna 2026-12-04.
+
+## 29. Uvođenje promjene i tehnologije
+- **Stav:** Tehnologija dolazi zadnja; prvo ljudi moraju vidjeti što dobivaju.
+- "Promjena se ne uvodi, promjenu moraš pripremiti u glavama ljudi. Inspirirati, komunicirati i osigurati da vide vrijednost za sebe u tome. Tek onda dolazi tehnologija." (S057, 2025-05-13)
+
+## 30. Neuspjeh i javna priča o njemu
+- **Stav:** O neuspjesima treba govoriti naglas; šutnja stvara iskrivljenu sliku i ljudi odustaju na prvoj prepreci.
+- "Kao što treba slaviti uspjehe, tako treba slaviti i lekcije koje smo savladali kroz izazove, probleme i neuspjehe." (S049, oko 2022.)

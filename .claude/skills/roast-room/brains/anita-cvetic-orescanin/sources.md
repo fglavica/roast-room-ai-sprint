@@ -1,6 +1,6 @@
 # Sources: Anita Cvetić Oreščanin
 
-44 sources (44 web), 62,010 words. Video dates are upload dates. Every quote in this brain carries one of these ids.
+54 sources (53 web, 1 local), 72,661 words. Video dates are upload dates. Every quote in this brain carries one of these ids.
 
 Format: id | title | url | date | words
 
@@ -48,3 +48,28 @@ Format: id | title | url | date | words
 - S045 | Poduzetnik postaje partner Bird Incubatora | https://poduzetnik.biz/produktivnost/poduzetnik-postaje-partner-bird-incubatora/ | 2022-03-07 | 355
 - S046 | Vodič kroz predavačice za IT teme i konferencije - Netokracija | https://www.netokracija.com/projekti/predavacice-na-konferencijama | 2023-02-20 | 208
 - S047 | Poslovna inteligencija - MAMFORCE | https://mamforce.com/tvrtke/poslovna-inteligencija/ | 2021-04-11 | 406
+- S048 | Gabi, dobro nam došla! / Anita Cvetić Oreščanin | https://www.linkedin.com/posts/anita-cveti%C4%87-ore%C5%A1%C4%8Danin-6388606_gabrijela-gega-balun-nova-je-direktorica-activity-6975544154541953024-JkD1 | 2022-09-13 | 298
+- S049 | Glas Poduzetnika - Uspješne poduzetničke priče - Poslovna inteligencija | https://www.glaspoduzetnika.hr/uspjesne-poduzetnicke-price/uspjesne-poduzetnicke-price-poslovna-inteligencija | undated | 869
+- S050 | ORGANIZACIJA IZ ISKUSTVA USPJEŠNIH ŽENA - Slagalica Organiziranje | https://slagalicaorganiziranje.hr/organizacija-iz-iskustva-uspjesnih-zena-2/ | 2026-08-01 | 2349
+- S051 | Kako (brzo) upoznati najbolju mentoricu? | https://www.netokracija.com/kako-odabrati-mentoricu-girls-own-stem-bioteka-217349 | 2023-11-10 | 1747
+- S053 | Vodeći hrvatski poduzetnici i stručnjaci raspravljali o važnosti korporativnog upravljanja | https://www.ey.com/hr_hr/newsroom/2023/09/vodeci-hrvatski-poduzetnici-i-strucnjaci-raspravljali-o-vaznosti-korporativnog-upravljanja | 2023-09-14 | 1670
+- S054 | Lekcije o vodstvu i suradnji naučene kroz biciklizam i sport | https://dbusinessleadershipgroup.com/kroz-biciklizam-sam-naucio-ne-pobjedivati/ | 2025-03-21 | 810
+- S056 | The Economist Group unifies multiple B2B businesses into one CRM to unlock cross-sell growth | https://www.solvership.com/resources/stories/the-economist-group-unifies-b2b-and-b2c-on-one-crm-to-unlock-cross-sell-growth/ | undated | 1295
+- S057 | Lead.You Doručak s Anitom Cvetić Oreščanin: 'Promjene se ne događaju s odlukom, već sa stalnom prilagodbom' / LEAD.YOU | https://leadyou.hr/lead-you-dorucak-s-anitom-cvetic-orescanin-promjene-se-ne-dogadaju-s-odlukom-vec-sa-stalnom-prilagodbom/ | 2025-05-13 | 900
+- S058 | Upoznajte Lead.You mentoricu Anitu Cvetić Oreščanin: Svaka žena ima pravo biti svoja i to je njezina snaga / LEAD.YOU | https://leadyou.hr/upoznajte-lead-you-mentoricu-anitu-cvetic-orescanin-svaka-zena-ima-pravo-biti-svoja-i-to-je-njezina-snaga/ | 2025-07-11 | 551
+- S059 | LinkedIn objava: Brick by brick (isječak iz tražilice) | https://www.linkedin.com/in/anita-cveti%C4%87-ore%C5%A1%C4%8Danin-6388606/ | 2026-11-13 | 162
+
+## Osvježenje 2026-12-04: LinkedIn i kanali u prvom licu
+
+Dodano S048 do S059 (S052 i S055 izbačeni: spominju je, ali nemaju njezinih riječi). S056 je tekst tvrtke (studija slučaja koju je predstavljala na LEAP 2026), nikad njezin citat. S050 je objavljen 2026., ali intervju je iz 2020.
+
+Što je radilo:
+- Javna stranica LinkedIn objave (linkedin.com/posts/...) s preglednikovim user agentom: tekst objave u og:description i u stranici (S048).
+- Kratka poveznica iz njezine Lead.You objave na LinkedInu (lnkd.in) vodi na leadyou.hr, odakle su S057 i S058; Lead.You WordPress pretraga je javna.
+- Isječci iz tražilice za objavu "Brick by brick" (S059): samo doslovni redci iz isječka, ostatak objave nije u korpusu.
+
+Što je bilo zaključano ili nije nađeno:
+- LinkedIn profil (www i hr. poddomena): HTTP 999 za anonimno čitanje; nema popisa objava ni URL-ova aktivnosti.
+- Objave "Brick by brick", MDM zapošljavanje, "From Chaos to Control" i Solvership objave o LEAP 2026: vidljive samo kao isječci, bez URL-a objave.
+- LinkedIn Pulse članci: nijedan nije nađen.
+- X/Twitter, Medium, Substack, osobni blog: nema traga. Facebook i Instagram (Solvership): nisu pokušani jer traže prijavu. Solvership nema blog (solvership.com/blog 404).

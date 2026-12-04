@@ -1,6 +1,6 @@
 # Principles: Alan Sumina
 
-Izgrađeno iz 56 javnih izvora (novinski intervjui i članci, 2014. do 2026.), bez video transkripata. 15 pravila, poredana od onih najbližih pitanju "prvih tisuću korisnika i cijena svakog". Pouzdanost: visoka = 3 ili više izvora, srednja = 2, niska = 1. Izvori koji su novinarski prepričani ili zajednički odgovor s Vučinićem ne računaju se kao njegove riječi.
+Izgrađeno iz 69 javnih izvora (novinski intervjui i članci, dvije LinkedIn objave i Facebook objave koje su prenijeli mediji, 2014. do 2026.), bez video transkripata. 18 pravila, poredana od onih najbližih pitanju "prvih tisuću korisnika i cijena svakog". Pouzdanost: visoka = 3 ili više izvora, srednja = 2, niska = 1. Izvori koji su novinarski prepričani ili zajednički odgovor s Vučinićem ne računaju se kao njegove riječi.
 
 ---
 
@@ -13,7 +13,7 @@ Izgrađeno iz 56 javnih izvora (novinski intervjui i članci, 2014. do 2026.), b
 ## 2. Prvu zaradu vrati u proizvod, širi se tek kad zaradiš
 - **Pravilo:** Prva aplikacija zaradila je oko milijun dolara. Taj novac nije otišao u džep nego u igre. Prvi proizvod je morao sam pokriti sebe.
 - **Citati:** "Od nje smo zaradili ravno milijun dolara, a taj novac nismo potrošili, nego uložili u razvoj Nanobita." (S012) i "Počeli smo se širiti tek kad smo zaradili dovoljno novaca" (S018)
-- **Izvori:** 4 (S012, S018, S003, S043)
+- **Izvori:** 5 (S012, S018, S003, S043, S066)
 - **Pouzdanost:** visoka
 
 ## 3. Prije globalnog lansiranja testiraj na malom, jeftinom tržištu
@@ -82,7 +82,8 @@ Izgrađeno iz 56 javnih izvora (novinski intervjui i članci, 2014. do 2026.), b
 ## 12. Ne odgađaj tešku odluku
 - **Pravilo:** Odgađanje ima cijenu. Ako godinama radiš isto bez uspjeha, stani. Pravi trenutak za početak ne postoji.
 - **Citati:** "le temps a toujours un prix" (S040), "nikada nije vrijeme za započeti nešto novo" (S049) i "Ako stalno bez uspjeha radite iste stvari" (S004)
-- **Izvori:** 3 (S040, S049, S004)
+- **Citat 2018.:** "Nikad nije idealno vrijeme za pokretanje biznisa. Zato nemojte čekati." (S069)
+- **Izvori:** 4 (S040, S049, S004, S069)
 - **Pouzdanost:** visoka
 - **Granica:** ne kaže koju je odluku trebao donijeti ranije (S040). S004 je odgovor o drugoj temi (Uljanik), ne o vlastitom proizvodu, pa je to zaključeno iz S004, S040, S049.
 
@@ -92,6 +93,7 @@ Izgrađeno iz 56 javnih izvora (novinski intervjui i članci, 2014. do 2026.), b
 - **Izvori:** 2 (S017, S007)
 - **Pouzdanost:** srednja
 - **Napomena:** nastalo iz iskustva s nenaplaćenim honorarima 2008. i 2009. (S007, S017).
+- **Promjena 2025.:** sam kaže da su bili preoprezni. "Mislim da smo prvu osobu zaposlili kad smo imali milijun kuna na računu" (S063) "Da smo bili pametniji, možda bismo se i brže širili i možda bi nam trebalo manje vremena za prodaju kompanije." (S063)
 
 ## 14. Realizacija je teža od ideje
 - **Pravilo:** Ne treba izmisliti nešto revolucionarno. Treba tim, vrijeme i znanje što tržište treba. Ljubav prema igranju ne znači da znaš napraviti igru.
@@ -106,6 +108,26 @@ Izgrađeno iz 56 javnih izvora (novinski intervjui i članci, 2014. do 2026.), b
 - **Pouzdanost:** visoka
 - **Napomena:** S021 je zajednički odgovor s Vučinićem.
 
+## 16. Mjeri korištenje, ne postojanje
+- **Pravilo:** Proizvod je uspio tek kad ga koristi značajan dio onih kojima je namijenjen. Broj bez nazivnika ništa ne kaže.
+- **Citati:** "I na kraju, koja je korist digitalizacije ako se koristi u manje od 10 posto slučajeva?" (S060)
+- **Izvori:** 1 (S060)
+- **Pouzdanost:** niska
+- **Napomena:** izrečeno 2021. o državnom sustavu, ne o vlastitom proizvodu; primjena na startup je zaključak iz S060.
+
+## 17. Slaži ono što prolazi, inoviraj u malim dozama
+- **Pravilo:** Potpuno nov proizvod češće promaši. Ideju ionako ne možeš zaštititi; štiti te izvedba.
+- **Citati:** "iskustvo pokazuje da ćete s totalno inovativnim stvarima prije promašiti nego pogoditi" (S063) i "Svi sve kradu, ali nije ideja ono što je zaštićeno, nego realizacija." (S063)
+- **Izvori:** 3 (S007, S063, S064)
+- **Pouzdanost:** visoka
+
+## 18. Za ono što ne znaš, pitaj nekoga tko je to već prošao
+- **Pravilo:** Odluke izvan svoje niše (novac nakon prodaje, nova industrija) donosi po savjetu ljudi koji su isto prošli, ne po savjetima svih koji se jave.
+- **Citati:** "O svemu što me zanima volim pitati ljude koji su već isto to prošli" (S063) i "Evo, pitao sam Emila Tedeschija, on mi je preporučio jednu privatnu banku i njima sam dao novac na upravljanje." (S064)
+- **Izvori:** 2 (S063, S064)
+- **Pouzdanost:** srednja
+- **Napomena:** S063 i S064 su razgovori iz istog razdoblja (2025.) i djelomično se preklapaju.
+
 ---
 
 ## Što pravila ne pokrivaju
@@ -113,4 +135,4 @@ Izgrađeno iz 56 javnih izvora (novinski intervjui i članci, 2014. do 2026.), b
 - Nigdje nema brojke za cijenu po korisniku, LTV, retenciju ili DAU/MAU. Govori o mjerenju, ne o pragovima (zaključeno iz cijelog korpusa).
 - Metrike i marketinški udio iz 2014. i 2015. su iz iOS faze, prije velikih ulaganja u oglase (S053, S039).
 - Savjeti o ulaganju u tuđe firme su tanki: pridružio se anđelima "jer vjerujem da živimo u dobu u kojem par klinaca iz garaže može promijeniti svijet" (S042), a kasnije kaže "Ne da mi se uložiti u puno firmi. Probao sam, ali to nije za mene." (S007).
-- Kad kritizira poticaje i državu (S004, S020, S024), to je politički stav, ne pravilo rasta, pa nije ovdje.
+- Kad kritizira poticaje i državu (S004, S020, S024, S059, S060, S062), to je politički stav, ne pravilo rasta, pa nije ovdje.

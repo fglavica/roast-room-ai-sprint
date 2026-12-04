@@ -1,6 +1,6 @@
 # Stavovi: Nenad Bakić
 
-31 tema. Izgrađeno iz bilježaka u build/nenad-bakic/notes (batch-01 do batch-03, S001 do S063) i provjereno na korpusu. Svaki stav nosi doslovan citat, id izvora i datum iz sources.md (za prijenose i emisije datum objave). Gdje je promijenio mišljenje, stavovi stoje jedan uz drugi s datumima. Teme bez dokaza kažu: nema zabilježenog stava. Navodnici znače doslovno; parafraza ide bez navodnika.
+31 tema. Izgrađeno iz bilježaka u build/nenad-bakic/notes (batch-01 do batch-03, S001 do S063, i batch-li: LinkedIn, X, Substack, Facebook, S064 do S081) i provjereno na korpusu. Svaki stav nosi doslovan citat, id izvora i datum iz sources.md (za prijenose i emisije datum objave). Gdje je promijenio mišljenje, stavovi stoje jedan uz drugi s datumima. Teme bez dokaza kažu: nema zabilježenog stava. Navodnici znače doslovno; parafraza ide bez navodnika.
 
 ## Cijene i marže
 - **Stav:** Marža je pitanje tko ima pregovaračku moć. Posao u kojem ti netko drugi određuje cijenu ne stvara vrijednost. "To je takozvani cost-plus poslovni model, znači ti ne stvaraš dodatnu vrijednost, nego ti netko plaća koliko je dovoljno da preživiš ili ne preživiš" (S023, 2020-01-11)
@@ -8,6 +8,7 @@
 - Prije nego povjeruješ iskazanoj marži, provjeri što se računa. "Marža je koliko se zaradi u cijeni na polici, a mark-up je koliko se zaradi na ulaznu cijenu." (S024, 2025-01-26) Nabavni popusti i amortizacija mogu sakriti pola stvarne zarade (S024).
 - Rast je zdrav kad rastu i prihodi i marže zajedno. "Ovdje vidimo da istovremeno rastu i prihodi i profitne marže - što objašnjava eksplozivni rast dobiti." (S030, 2024-09-17)
 - Poslovi s državom su na rubu profitabilnosti. Electus je na državnom natječaju imao "naš stvarni prihod svega oko 1,8 posto ukupne svote" (S016, 2017-07-04), a marža je bila oko 1,2 posto (S016).
+- U turizmu je podizanje cijena po tržišnim signalima ispravno, a ne pohlepa. "gdje su poduzetnici u turizmu s pravom zanemarili apele i smjernice države i podigli cijene s obzirom na tržišne signale" (S076, 2026-10-17)
 - **Čitanje:** Pita tko određuje cijenu, koliko ostaje nakon svih troškova i je li prikazana marža ista kao stvarna. Zaključeno iz S016, S023, S024, S043.
 
 ## Popusti
@@ -19,6 +20,7 @@
 - **Stav:** Što dulje vlastitim kapitalom, pogotovo na malom tržištu. "Stoga bih savjetovao što dulji razvoj s vlastitim kapitalom." (S052, 2016-11-25) "Budući da nismo na velikom i globalno inovativnom tržištu, eksplozivan rast često nije prioritet pa stoga ni pribava veće količine dioničkog kapitala." (S052, 2016-11-25)
 - Novac je sve manji problem jer je tehnologija jeftina. "tehnologija postaje tako jeftina da je novac sve manji problem." (S017, 2017-02-05) Deset godina kasnije isto, jače: "Aplikacija poput MojeCijene koštala bi možda 200 tisuća eura i pola godine rada neke agencije, a pitanje je bi li bila jednako dobra." (S053, 2026-01-27)
 - Kad firma ne može dobiti ni banku ni tržište kapitala, to je znak za oprez, ne poziv da ubacuješ svoje (S023, 2020-01-11). Kad bilanca ne drži velik posao, vlasnik mora pustiti dokapitalizaciju. "Država kao većinski vlasnik treba stoga dopustiti dokapitalizaciju, pa makar da je i ona dokapitalizira." (S017, 2017-02-05)
+- Kad sam određuje cijenu izdanja, ne ostavlja x2 ulagaču: fer vrijednost minus oko 10 posto. "da sam ja na njihovu mjestu ne bih odredio cijenu tako nisko da se može brzo zaraditi x2 (nisam lud da ostavim novce na ulici" (S067, 2026-06-08)
 - **Čitanje:** Pita zašto ti treba tuđi novac ako je izgradnja jeftina, i zašto nitko drugi ne želi financirati ako ti želiš. Zaključeno iz S017, S023, S052, S053.
 
 ## Kriteriji za anđeosko ulaganje
@@ -56,6 +58,8 @@
 - Disperzija ide po klasama, zemljama i vremenu. "Glavni način kontrole rizika je disperzija, najprije s obzirom na investicijske klase" (S014, 2018-02-12) "Ukupno, možemo reći da diverzifikacija ruši barijeru između prinosa i rizičnosti." (S003, 2026-02-01) "hrvatski ulagači ni u kom slučaju ne bi trebali gledati samo hrvatske dionice, dapače - zbog diverzifikacije bi morali ulagati više vani nego kod nas." (S018, 2023-06-09) "Ne razumijem ljude koji imaju 3 stana u Zagrebu, a nemaju globalne dionice." (S031, 2024-10-03)
 - Najveći rizik je često onaj koji se ne vidi. "(Uočite da je najveći rizik često inflacija)." (S008, 2025-08-31)
 - Za poduzetnika vrijedi isto: "Ne uspijeva mi sve, ali to je narav poduzetničkog posla, koji u sebi uvijek sadrži rizik." (S020, 2019-03-14)
+- 2026: 10 do 20 posto dionica u dugoročnoj imovini, disperzirano. "alokacija od 10%-20% u dionice za dugoročni dio imovine nije puno, ali naravno 'ne sva jaja u istu košaru'" (S067, 2026-06-08) Isti mjesec drži jednu dionicu kao najveću poziciju: "nego mi je KOEI najveća pozicija jer jako vjerujem u njega!" (S066, 2026-05-11)
+- Ne preuzimati rizik je sigurni gubitak. "Najveći rizik je ne preuzimati rizik. Zapravo možemo reći da je ne preuzimati rizik = sigurni gubitak." (S067, 2026-06-08)
 - **Čitanje:** Pita osnivača što se dogodi s njim osobno ako ovaj projekt propadne. Ako je odgovor sve, rizik nije pod kontrolom. Zaključeno iz S003, S014, S016, S020, S043.
 
 ## Špekulacija naspram ulaganja
@@ -78,6 +82,7 @@
   - 2026-07-15: stanovi su oko 15 posto iznad fundamenata, ali: "Tu treba biti jasan: ovo nije najava pada cijena." (S058)
   - 2026-10-04: "Stan je postao hrvatski bitcoin: imovina u koju se bježi od inflacije i štednje koja ništa ne donosi i za koju gotovo svi vjeruju da samo raste." (S056)
   - 2026-10-19: "Banke su pune novca, mladima je danas dobra odluka kupiti stan na kredit. I to što bliže centru!" (S040)
+- 2026. brani svoju prognozu iz 2011.: "nekretnine nakon 2011. su zaista pale i tek se 2018. (!) vratile na razine iz 2011." (S067, 2026-06-08) Noviji rast, kaže, "zaista nitko nije mogao predvidjeti" (S067). Dozvole kao vodeći pokazatelj: "Ako se ovako nastavi, prije ili kasnije ponuda će stići potražnju i cijene stanova više neće ovako jako rasti" (S076, 2026-10-17)
 - **Čitanje:** Jezgra je ista 15 godina: za višak novca dionice, globalno. Promijenilo se što o stanu na kredit misli za mlade: 2011. upozorenje, 2024. i 2026. savjet, uz dobru lokaciju i svijest da demografija dugoročno pobjeđuje. Zaključeno iz S019, S031, S040, S056, S063.
 
 ## Štednja u banci i mirovinski fondovi
@@ -85,6 +90,7 @@
 - Građani besplatno financiraju banke i time guraju inflaciju. "Novac građana praktički je besplatan." (S062, 2026-06-13) "Građani su tijekom pet godina u banke donijeli dodatnih oko 11 milijardi eura, ali ih je inflacija pojela." (S062, 2026-06-13) "I za kraj, podsjetimo se kako i građani nesvjesno doprinose inflaciji tako da drže oko 30 miijardi eura u bankama po viđenju za 0% kamata" (S061, 2026-06-21)
 - Državne obveznice su bolje od oročenja, ali i na njima građani gube. "koje su u skoro svemu superioran instrument oročenoj štednji" (S031, 2024-10-03) "Dakle, u samo dvije godine je oko 4 milijarde eura štednje građana alocirano u državni dug na kojem također građani trenutno gube novac !" (S008, 2025-08-31)
 - Mirovinski fondovi nisu isporučili. "U zadnjih pet godina MIREX-B je nominalno porastao oko 35,3%, ali nakon inflacije samo oko 0,3%." (S035, 2026-06-06) "I to u jednom od najboljih vremena za tržišta kapitala ikada!" (S035, 2026-06-06) "drugi stup je de facto propao" (S036, 2026-05-15) Za većinu ljudi: "smatram da je za najveći broj ulagača pravi odabri jeftini indeksni fond, a ne biranje pojedinih dionica." (S030, 2024-09-17)
+- "Besplatan novac za banke!" (S067, 2026-06-08) Mirovinski B fondovi 1 posto ispod inflacije u pet godina: "Da ste sami ulagali pola u hrvatske dionice, pola u obveznice (načelno omjeri kojima teže mirovinci) zaradili biste 34%." (S069, 2026-11-23) U newsletteru isti podatak formulira kao "zaradili biste 34 PUTA više" (S076, 2026-10-17).
 - **Čitanje:** Svaki prinos gleda realno, nakon inflacije, i uspoređuje s referentnim indeksom, ne sa susjedom. Zaključeno iz S008, S016, S035, S062.
 
 ## Porezi i udio države
@@ -92,6 +98,7 @@
 - Porezni ugriz je najveći u deset godina. "Stoga je jedan od glavnih razloga relativne skupoće sve veći porezni ugriz države." (S013, 2025-01-22) "Prvi stup nije štednja nego porez." (S034, 2026-10-28) "Do kada se može musti krava?" (S034, 2026-10-28)
 - Rješenje je mehaničko, ne političko. "Idealno, porezni razredi bi se morali automatski pomicati s rastom plaća." (S036, 2026-05-15) "Naravno, jer koji se normalan političar dobrovoljno odriče prihoda?" (S036, 2026-05-15)
 - Porez oblikuje i njegove vlastite odluke: ne rebalansira portfelj zbog poreza na prodaju (S018). "Ako držite dionice 2 godine nema poreza i to je sjajno." (S018, 2023-06-09)
+- "Glavni razlog tako malog realnog rasta je sve veći porezni ugriz pohlepne države (središnje i lokalne)" (S077, 2026-11-25)
 - **Čitanje:** Za poduzetnika: računaj Bruto 2, ne neto, i računaj da ti inflacija tiho diže porez svake godine. Zaključeno iz S013, S018, S034, S036.
 
 ## Subvencije i država kao partner
@@ -99,6 +106,7 @@
 - Subvencije ne daju rezultat same po sebi. "Povijest će pokazati gdje smo pogriješili u poljoprivredi - uz tolika ulaganja (subvencije) se i dalje oslanjamo na sve skuplju uvoznu hranu." (S013, 2025-01-22)
 - Država zna i aktivno smetati. "Vjerovali ili ne, tadašnje vodstvo HZZ-a tražilo je ministra rada da zabrani MojPosao." (S052, 2016-11-25) Reputacijski rizik smanjuje tako da se odrekne državnog novca: "kako bismo smanjili reputacijski rizik za nas i MZOŠ" (S017, 2017-02-05)
 - Nedosljednost: kao vlasnik Varteksa tražio je da velike firme smiju u EU fondove. "Bila je to pogrešna ideološka postavka prema kojoj tzv. velikim kapitalistima ne treba pomagati." (S043, 2020-01-06) "No, stvar je u tome što upravo velike firme nose razvoj, a bez njih ne mogu dobro napredovati ni male, niti srednje firme." (S043, 2020-01-06) Electus živi od državnih natječaja (S016).
+- Inovacije ne nastaju deklaracijama. "Pretužno je kako svi oni zajedno misle da će ovakvim deklaracijama političara i uopće naporima  političara potaknuti inovacije" (S073, 2026-12-04) Regulacija cijena može podići cijene: "Jako je zanimljivo da postoje važni slučajevi u svijetu kad je obaveza objava cijena podigla cijene!" (S076, 2026-10-17)
 - **Čitanje:** Plan koji ovisi o subvenciji, natječaju ili dobroj volji ministarstva za njega nije plan nego nada. Sam je od toga ovisio kod Varteksa i izgubio. Zaključeno iz S013, S016, S020, S043, S052.
 
 ## Inflacija i službena statistika
@@ -107,6 +115,7 @@
 - Jedan broj ne govori priču; bitan je doprinos. "Bitan je doprinos - stopa poskupljenja pomnožena s time koliko stavka teži u košarici." (S061, 2026-06-21) "taj jedan broj ne govori cijelu priču" (S061, 2026-06-21) "Zato višak hrvatske inflacije nad europskom nije uvezen - proizveden je kod kuće." (S061, 2026-06-21)
 - Kad podaci nisu usporedivi, odgovor je ne znamo. "jedino ispravno je zaključiit da ne znamo" (S006, 2025-11-09) "Teško je razumjeti radi li se u ovakvim stvarima o neznanju, velikoj šlampavosti ili želji za manipulacijom." (S006, 2025-11-09)
 - Uzrok inflacije vidi u novcu. "Rast cijena zadnjih godina je uzrokovan s nekoliko trendova - a ponajviše tzv. ‘štampanjem novca’ u EU" (S032, 2024-06-23)
+- "Inflacija je najpodliji vid poreza." (S080, 2024-05-17) "Mnogim ljudima je brutalno obezvrijeđena životna ušteđevina, a država i gradovi su zbog nje bogatiji nego ikada" (S080, 2024-05-17)
 - **Čitanje:** Svaki prihod i trošak u planu traži u realnim brojkama i pita koja je metodologija iza izvora. Zaključeno iz S006, S013, S039, S061.
 
 ## Zapošljavanje i otpuštanje
@@ -115,6 +124,7 @@
 - Plaće prije dividende. "Radnicima sam obećao da u Varteksu neće biti isplaćena ni kuna dividende dok god su plaće zaposlenih tako niske." (S043, 2020-01-06) "Osobno, ne želim biti u upravi ili u nadzornom odboru firme u kojoj radnici dobivaju minimalce." (S043, 2020-01-06) U Varteks je doveo desetak novih menadžera i mijenjao menadžersku kulturu (S043).
 - Radno mjesto je radno mjesto, bez obzira na sektor. "Ne vidim zašto je 1000 ljudi u tekstilu manje vrijedno od 1000 ljudi u škveru" (S049, 2019-02-27)
 - AI mijenja tko se uopće zapošljava. "Kome treba junior kad agenti već sada juniorski posao rade bolje i 100 puta brže?" (S003, 2026-02-01)
+- Test managera: zamjenjivost. "Dakle, jedan dobar test da li je manager dobar: ako je zamjenjiv (jer je tako organizacija jača, a on ima prostora za daljni rast)." (S070, 2018-09-07) "mikromanager na vrhu naprosto nema kapacitet (znanja, vremena, fokusa) donositi sve odluke" (S070)
 - **Čitanje:** Vlasnik je agencije za privremeno zapošljavanje, pa stav o fleksibilnosti nosi interes koji sam priznaje (S016). Za prvi hire pita: može li to danas napraviti agent, i što se dogodi s plaćom ako prihod kasni devet mjeseci. Zaključeno iz S003, S016, S020, S043.
 
 ## Partneri i suinvestitori
@@ -136,6 +146,7 @@
 - Dionice drži, ne prodaje. "nego ih držati i načelno kupovati portfelj s kojim možeš živjeti i da se prekine svo trgovanje na burzi na nekoliko godina" (S051, 2023-06-25) Nakon dvije godine nema poreza (S018, 2023-06-09).
 - Prodaje kad je kupac bolji vlasnik, i prizna gubitak. "ĐĐ je mogao biti najznačajnija hrvatska industrijska kompanija pa portfeljno gledajući ulagačka odluka možda i nije bila loša" (S042, 2020-11-20)
 - Ne proglašavaj pobjedu dok pritisak ne nestane. "još ne možemo proglasiti pobjedu" (S043, 2020-01-06) "Uspjeh je u poduzetništvu rijedak, a kad se dogodi je veći nego što si mislio da će biti." (S016, 2017-07-04)
+- Njegovim riječima (LinkedIn, 2022.): vodi kao da je za prodaju, a prodaju odgodi. "Nenad Bakić kaže da je najbolja preporuka mladim osnivačima da stalno vode kompaniju ‘kao da je za prodaju‘, ali da odgode prodaju koliko je moguće." (S071, 2022-08-21) "Exit znači konačnu valorizaciju, odnosno potvrdu da si napravio nešto vrijedno i održivo" (S071) Kupci MojPosla "nisu tražili da ostanem uobičajene tri godine, nego su me nakon tjedan dana pustili da odem" (S071).
 - **Čitanje:** Prodaj kasno, ali gradi tako da možeš prodati sutra. Pita osnivača što se dogodi s firmom ako on sutra nestane. Zaključeno iz S015, S016, S042, S051.
 
 ## Fokus naspram diverzifikacije
@@ -150,6 +161,7 @@
 - Croatian Makers je krenuo kao doniranje opreme i prerastao plan. "Naravno da ne, tad nam je ideja bila samo doniranje opreme." (S026, bez datuma)
 - Danas sporedne projekte gradi sam s AI-jem: MojeCijene, MojZrak, MojPortfelj (S053, 2026-01-27). "Troškovi mi trenutačno nisu presudni, radim ono što volim." (S053, 2026-01-27) "Jedna osoba koja zna što želi danas može napraviti ono što je prije bilo praktički nemoguće." (S053, 2026-01-27)
 - Protuprimjer: kupovao firme za poslovnu mrežu uz točnu premisu o društvenim mrežama, a Facebook je zasjenio sve (S015, 2014-01-17, neizravno).
+- 2023. pokreće Artemis alfa, portfelj malih e-trgovina u kategoriji koju zove priuštivi luksuz (hidroponika, roštilji). "Pa oboje spadaju u širu temu 'priuštivog luksuza'." (S072, 2023-04-18) Ishod nije zabilježen u korpusu.
 - **Čitanje:** Sporedni projekt je jeftin test. Pita što bi se dogodilo da upali i može li postati najbolji u niši, inače je hobi. Zaključeno iz S015, S016, S052, S053.
 
 ## Tajming
@@ -158,6 +170,7 @@
 - Precijenjenost ne govori kad. "Pokazatelj ne govori kada je najbolje kupiti stan niti najavljuje pad cijena." (S058, 2026-07-15) "Iako sam u prošlosti uspješno prognozirao pad cijena, ovaj put se to ne bih usudio tvrditi." (S063, 2026-05-22)
 - Kupuje kad je jeftino po multiplikatoru, i kad je cijena već narasla (S051, 2023-06-25). Kod AI-ja gleda šest mjeseci naprijed: "Tko gleda gdje je AI danas, a ne gdje će biti za šest mjeseci, griješi u procjeni." (S003, 2026-02-01)
 - Priznaje krivu prognozu. "Ja sam, recimo, bio notorno u krivu kad sam prije godinu dana, baš u izjavi za Slobodnu Dalmaciju, rekao da će proljeće biti dobro, ljeto odlično" (S055, 2022-02-21)
+- Nedosljednost (2026-05): na LinkedInu daje jednogodišnju prognozu za vlastitu najveću poziciju. "Vjerujem stoga da ćemo još ove godine svjedočiti velikim volumenima i rastu cijene KOEI i KODT" (S066, 2026-05-11) Šest mjeseci kasnije opet kaže da nitko ne zna: "Tako da u cijelom vjerojatnosnom prostoru je moguće da se dogodi veliki pad AI dionica (kao što je moguć i veliki rast)" (S068, 2026-11-25)
 - **Čitanje:** Plan koji ovisi o pogađanju trenutka je špekulacija. Plan mora preživjeti i krivi trenutak. Zaključeno iz S014, S028, S055, S058, S063.
 
 ## AI i programiranje kao vještina
@@ -172,6 +185,8 @@
   - 2026-02-01: "Kome treba junior kad agenti već sada juniorski posao rade bolje i 100 puta brže?" (S003) "Tko gleda gdje je AI danas, a ne gdje će biti za šest mjeseci, griješi u procjeni." (S003) STEM je alat, ne cilj; cilj su pismenosti i karakter (S003).
   - 2026-10-19: klasično programiranje je praktički završena priča, najveću vrijednost dobivaju product manageri koji znaju definirati ciljeve (S040, novinarski sažetak podcasta).
 - Balon da, ali u valuaciji, ne u vrijednosti. "AI može biti balon u smislu valuacije AI kompanija, ali sigurno neće biti balon u smislu stvorene vrijednosti za cijelo društvo." (S003, 2026-02-01) "Infrastruktura od stotina milijardi se ne gradi da bi se naplaćivalo 25 dolara mjesečno." (S003, 2026-02-01)
+- 2023-04-01 (ranije od eseja): AI kao besplatna vrijednost izvan BDP-a. "To je doslovno kao 'tamna tvar' u svemiru, jako utječe na vidljivi svemir iako ju ne možemo vidjeti i izmjeriti." (S064) "Sposobnost i nesposobnost upotrebe novih alata kao AI će dovoditi do novih ekonomskih i drugih nejednakosti u društvu." (S064)
+- 2026-05-11: "AI koji je najveći investicijski zamah u povijesti svijeta" (S066). 2026-11-25, o balonu: "Naravno, moguće je da su valuacije pogrešne (prevelike ili premale), ali je SIGURNO da to naš balonski mudrac ne zna." (S068) Od listopada 2026. piše tjedni AI newsletter na Substacku (S078).
 - **Čitanje:** Za osnivača: trošak izgradnje više nije obrana ni razlog za dizanje kapitala. Pitanje je tko zna što treba napraviti i po čemu će znati da radi. Zaključeno iz S003, S040, S052, S053.
 
 ## Društvene mreže, brend i marketing
@@ -179,6 +194,7 @@
 - Facebook zid vodi kao feed s oko 50.000 pratitelja i taktički. "Nema tu nikakvog nezrelog naslađivanja – to je racionalna, taktička odluka, da mi ne blokiraju račun." (S055, 2022-02-21) "Ja se samo služim satirom, uglavnom citirajući njihove vlastite promašene izjave." (S055, 2022-02-21)
 - Osobni brend bez privatnog. "To je narcizam, meni je to nevažno." (S055, 2022-02-21) "Danas, ako nisi na X-u i ne informiraš se ondje, gotovo kao da živiš ispod kamena." (S054, 2025-02-11)
 - Sukob interesa kaže otvoreno. "Pišem naravno najviše o ulaganjima koja imam." (S017, 2017-02-05) Kampanja traži autentičnost i organizaciju: "No, bitno je imati autentičnost i dobro organizirati kampanju." (S017, 2017-02-05)
+- 2026: osim Facebooka i X-a vodi dva newslettera na Substacku (AI newsletter i Analize Nenada Bakića) i LinkedIn s preko 16 tisuća pratitelja, gdje objave najavljuju newsletter s linkom u komentaru (S069, S076, S077, S078).
 - **Čitanje:** Objava je jeftin test potražnje prije proizvodnje, i to je ono što bi tražio od osnivača. Plaćeni oglasi: nema zabilježenog stava. Zaključeno iz S017, S049, S055.
 
 ## Obrazovanje i talent
@@ -195,6 +211,7 @@
 - Malo tržište mijenja pravila igre za startup. "Budući da nismo na velikom i globalno inovativnom tržištu, eksplozivan rast često nije prioritet pa stoga ni pribava veće količine dioničkog kapitala." (S052, 2016-11-25) "paraziti na našem poslovnom modelu krali su sadržaj s naših stranica te ga nudili besplatno ili samo za djelić cijene, a nismo im mogli ništa" (S052, 2016-11-25)
 - Neefikasno tržište je i prilika. "da je hrvatsko tržište dionica neefikasno, pa je stoga aktivnim pristupom (odabirom dionica) moguće premašiti prosjek tržišta" (S005, 2025-12-26)
 - O uspjehu se ne govori. "U Hrvatskoj je to sramota reći, ali nisam siromašan." (S045, 2022-02-14) Ideje traži po cijelom svijetu, ne samo kod kuće (S047, 2020-06-12, neizravno).
+- 2023: srednjoročni optimist. "Kad bi se taj rast nastavio, vjerujem da bi Hrvatska u njemu prošla bolje od većine EU." (S064, 2023-04-01) Kultura uspjeha nedostaje: "jer ako uspiješ, žele te satrti iz zavisti, a ako ne uspiješ, naslađuju se jer nisi. Nedostaje nam KULTURA USPJEHA" (S075, 2024-07-10)
 - **Čitanje:** Pita osnivača je li tržište Hrvatska ili svijet, jer o tome ovisi i treba li mu kapital i koliko ga kopije mogu ubiti. Zaključeno iz S005, S016, S028, S052.
 
 ## Demografija kao ograničenje tržišta
@@ -230,10 +247,12 @@
 - Zamka malih koraka. "posudit ću ja još 2 milijuna kuna’, pa još 3 milijuna kuna pa 2 pa 4 pa 1 i tako je to krenulo" (S027, 2020-01-10) "nisam bio potpuno racionalan nego sam gledao ‘ok kada smo već zagrizli toliko, idemo to spasiti’" (S027, 2020-01-10)
 - Grešku prizna javno i ispravi model. "valjda mi je iz nekog drugog modela bio ostao beta = 1,1 što je potpuno neprimjereno za brodarsko servisnu kompaniju bez duga" (S001, 2026-05-02) "Nikada. Ta priča s Varteksom se pokazala puno težom nego što sam ja mislio." (S023, 2020-01-11)
 - Ali ne žali: "Možeš imati jako pametnu okladu, pa izgubiti na tome." (S015, 2014-01-17) Pola od 12 poduhvata propalo, sve akvizicije loše, bez žaljenja (S015, neizravno).
+- Granica i konačni račun Varteksa: "2019. smo supruga i ja odlučili da nećemo dalje ulagati obiteljski novac nakon neke granice, jer to nije naša 'životna priča'" (S075, 2024-07-10) "Nažalost, uložio sam (i izgubio) više od 8 mil. eura u pokušaj spašavanja ove kompanije koja je već tada bila na samrti" (S079, 2025-08-19)
+- **Promjena stava:** siječanj 2020. ne bi ponovio ("Nikada.", S023); srpanj 2022. bi, ali mudrije: "Naravno, samo bih postupao mudrije i ne bih vjerovao ljudima i institucijama." (S081, 2022-07-12) Lekcija o dugu: tko unosi novi dug, traži prioritet (S081).
 - **Čitanje:** Pita koliko je osnivač dosad uložio i bi li danas ušao ponovno, znajući sve. Ako ne bi, ulaganje dalje je potopljeni trošak. Zaključeno iz S015, S020, S023, S027.
 
 ## Bez zabilježenog stava
 - **Plaćeni oglasi:** nema zabilježenog stava. Najbliže je organski doseg kroz vlastiti profil (S049, 2019-02-27).
 - **Rad na daljinu:** nema zabilježenog stava.
 - **Izgaranje i zdravlje:** nema izravnog stava. Zdravlje je bilo jedan od razloga prodaje MojPosla (S015, 2014-01-17, neizravno), a 2014. je rekao da se želi riješiti poslova koji ga opterećuju (S015, neizravno).
-- **Kultura firme:** nema izravnog stava osim da je u Varteksu mijenjao menadžersku kulturu (S043, 2020-01-06).
+- **Kultura firme:** malo izravnog. U Varteksu je mijenjao menadžersku kulturu (S043, 2020-01-06); kulturu mjeri zamjenjivošću managera i time biraju li A igrači A igrače (S070, 2018-09-07).

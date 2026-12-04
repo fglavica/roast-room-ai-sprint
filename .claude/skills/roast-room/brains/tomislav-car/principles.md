@@ -1,6 +1,6 @@
 # Principles: Tomislav Car
 
-Izgrađeno iz 50 javnih izvora (2011. do 2026.), najviše iz govora S001 do S006, intervjua S023 do S036 i vlastitih tekstova S046, S050. Broj izvora je broj različitih izvora koji podupiru pravilo. Pouzdanost: visoka = 3 i više izvora, srednja = 2, niska = 1. Navodnici znače doslovni citat.
+Izgrađeno iz 72 javna izvora (2011. do 2026.), najviše iz govora S001 do S006, intervjua S023 do S036, vlastitih tekstova S046, S050, S066 do S072 i LinkedIn objava S051 do S065. Broj izvora je broj različitih izvora koji podupiru pravilo. Pouzdanost: visoka = 3 i više izvora, srednja = 2, niska = 1. Navodnici znače doslovni citat.
 
 ---
 
@@ -96,7 +96,7 @@ Izgrađeno iz 50 javnih izvora (2011. do 2026.), najviše iz govora S001 do S006
 - **Pravilo:** Gradi AI za dosadan posao koji ljudi ne žele raditi. Ne puštaj ga sam među klijente, a agent koji nije dobar je gori od nikakvog.
 - **Citat:** "What they want is for AI to take the operational load." (S016)
 - **Citat:** "the problem with agents is they need to be really good because if they're not good that people don't want" (S003)
-- **Izvori:** 5 (S003, S016, S022, S037, S041). **Pouzdanost:** visoka.
+- **Izvori:** 7 (S003, S016, S022, S037, S041, S051, S055). **Pouzdanost:** visoka.
 - **Napomena:** u S005 kaže da ne zna hoće li otvaranje prema vanjskim agentima (MCP) biti dobro ili loše.
 
 ## 15. Očekuj 2x od AI-ja, ne 8x, i ne radi vibe coding
@@ -105,3 +105,29 @@ Izgrađeno iz 50 javnih izvora (2011. do 2026.), najviše iz govora S001 do S006
 - **Citat:** "Vibe coding, kako ja gledam, je kodiranje bez da gledaš kod. Mi to ne radimo." (S022)
 - **Izvori:** 3 (S003, S005, S022). **Pouzdanost:** visoka.
 - **Napomena:** priznaje da je AI rano i da "nobody really knows" (S005), pa je to pravilo vezano uz 2026.
+
+## 16. Tehnički dug uzimaj svjesno i vraćaj ga u hodu, bez velikog prepisivanja
+- **Pravilo:** Dug smiješ uzeti kad moraš, ali ga planirano otplaćuješ dijelom vremena svaki mjesec, a stari sustav mijenjaš dio po dio dok isporuka teče.
+- **Citat:** "include 10–20% of time for refactoring each month" (S067)
+- **Citat:** "We weren’t stuck in rewrite hell, and we were shipping to production all the time." (S070)
+- **Izvori:** 4 (S001, S005, S067, S070). **Pouzdanost:** visoka.
+- **Napomena:** veliko prepisivanje odbija i zato što ga posao neće platiti: "chances are very slim that you’ll ever get the budget and time to do the BIG REWRITE" (S070)
+
+## 17. Ne naplaćuj prije nego korisnici steknu naviku
+- **Pravilo:** Kod nove značajke prvo gledaj kako je ljudi koriste i pomozi im da je koriste svaki dan, pa tek onda uvedi naplatu.
+- **Citat:** "Jump into it too soon and you’re basically gatekeeping something that’s not fully developed yet." (S058)
+- **Izvori:** 1 (S058). **Pouzdanost:** niska.
+- **Napomena:** vrijedi za nove značajke na proizvodu koji već naplaćuje (AI u Productiveu 2026.). Za prvi proizvod vrijedi pravilo 12, rasti iz prihoda. Zaključeno iz S024, S058.
+
+## 18. Kad svi imaju mišljenje, skupi vlastite podatke
+- **Pravilo:** Ne prepiri se oko mišljenja; izmjeri na svojim projektima ili pitaj kupce, i broj ugradi u procjenu, cijenu ili stav.
+- **Citat:** "So we decided to find out for ourselves." (S053)
+- **Citat:** "instead of solely trusting our gut feeling, we’ve decided to pull out some real stats" (S071)
+- **Izvori:** 3 (S053, S056, S071). **Pouzdanost:** visoka.
+- **Napomena:** uzorci su mali i njegovi (šest projekata 2015., oko 180 agencija 2025.), pa ih ne treba čitati kao istraživanje industrije. Zaključeno iz S053, S071.
+
+## 19. Počni od pitanja što kupcu sada možeš dati, ne od alata
+- **Pravilo:** Kod nove tehnologije polazište je što možeš za kupca napraviti, a prije nisi mogao. Gradi samo ono što pristaje proizvodu i isporuči odmah.
+- **Citat:** "The starting point wasn’t a tool or a technology." (S052)
+- **Citat:** "Where does AI actually make work better, and where does it just get in the way?" (S051)
+- **Izvori:** 3 (S022, S051, S052). **Pouzdanost:** visoka.

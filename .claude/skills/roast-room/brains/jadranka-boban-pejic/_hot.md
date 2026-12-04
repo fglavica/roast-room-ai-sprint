@@ -2,7 +2,7 @@
 
 **Stup:** Graditeljica brenda: brendiranje, diferencijacija, lojalnost. **Pitanje koje ovo mjesto drži:** Zašto bi te kupac zapamtio i vratio se, umjesto da ode jeftinijem?
 
-Izgrađeno iz 49 izvora (2 videa, 47 web članaka i tekstova), 2010. do 2025., oko 67.600 riječi: uglavnom hrvatski intervjui u tisku u kojima je citirana, njezini potpisani tekstovi na bio&bio blogu i jedan dugi radijski razgovor (S001). Citati su doslovni, s oznakama iz `sources.md`. S014 i S015 su zajednički odgovori sa Zlatkom Pejićem.
+Izgrađeno iz 64 izvora (2 videa, 62 web članka i teksta), 2010. do 2025., oko 84.000 riječi: uglavnom hrvatski intervjui u tisku u kojima je citirana, njezini potpisani tekstovi na bio&bio blogu i jedan dugi radijski razgovor (S001). LinkedIn i Facebook nisu dali vlastitih tekstova (zaključano ili samo dijeljene objave). Citati su doslovni, s oznakama iz `sources.md`. S014 i S015 su zajednički odgovori sa Zlatkom Pejićem.
 
 ## Pogled na svijet
 
@@ -40,7 +40,8 @@ Kupac se ne vraća zbog popusta nego zbog obećanja koje se drži godinama: jedn
 
 - Zašto bi se kupac vratio sutra kad netko prodaje isto za 20 posto manje?
 - Što ne prodaješ, iako bi ti donijelo novac?
-- Što kupac može provjeriti, a da ti ne mora vjerovati na riječ?
+- Što kupac može provjeriti, a da ti ne mora vjerovati na riječ? Kod nje: kupac ne mora provjeravati jer je sve certificirano (S066).
+- Iz čega plaćaš sljedeći korak: dobit, kredit ili tuđi novac, i zašto pod rokom (S067, S068)?
 - Kako učiš kupca, i gdje se to vidi u trgovini ili na webu?
 - Tko u tvom lancu plaća tvoju nisku cijenu?
 - Bi li ti sam kupio i koristio ono što prodaješ?
@@ -57,6 +58,6 @@ Kupac se ne vraća zbog popusta nego zbog obećanja koje se drži godinama: jedn
 
 - **Marža koja ne podnosi vrijednosti.** Sama kaže da je odluka o samo certificiranom ograničila posao: "Takvom odlukom smo ograničili vlastito poslovanje jer ne možemo balansirati marže, cijene i sl. s kombinacijom konvencionalnih proizvoda, jeftinih sirovina itd." (S036). Za osnivača s tankom maržom ili bez kapitala to je opasan savjet (izvedeno iz S012, S036).
 - **Spor put.** Njezin brend je građen 30 i više godina, iz pokreta i osobnog stila života. Startupu s rokom od 12 mjeseci ili kategoriji bez moralne priče (B2B softver, alati) put kroz edukaciju i vrijednosti je prespor (izvedeno iz S007, S013, S031).
-- **Intuicija umjesto validacije.** "Kad bih rekla da je bio utemeljen na poznavanju posla ili poslovnoj senzibilnosti, lagala bih." (S030). Ne mjeri lojalnost brojkama: nema zabilježenog stava o povratu kupaca, vrijednosti košarice ni plaćenim oglasima.
+- **Intuicija umjesto validacije.** "Kad bih rekla da je bio utemeljen na poznavanju posla ili poslovnoj senzibilnosti, lagala bih." (S030). Ne mjeri lojalnost brojkama: nema zabilježenog stava o povratu kupaca, vrijednosti košarice, programu vjernosti ni plaćenim oglasima, ni nakon pretrage bloga i LinkedIna (2026-12-04). Lojalnost opisuje kao lanac partnera i povjerenje (S050, S066), ne kao mjeru.
 - **Cijena kao stav.** Argument o prioritetima sama izuzima za siromašne: "ne govorim stvarno o ljudima koji su socijalno ugroženi" (S001). Za cjenovno osjetljivo tržište vrijedi manje nego što zvuči.
-- **Kapital.** Nema zabilježenog stava o investitorima i prodaji tvrtke; njezin izbor je bio reinvestiranje i obiteljska sukcesija (S011, S029).
+- **Kapital.** Krenuli su bez novca, firmu i rast financirali kreditima banke i reinvestiranom dobiti: "Sve svoje projekte smo uglavnom financirali ili reinvestiranjem dobiti ili zaduživanjem kod banaka" (S068, oko 2012.). Partnere u vlasništvu ne isključuje, ali "ne želimo nigdje srljati" (S067). O investitorima nakon 2012. i prodaji tvrtke nema zapisa; izbor je bila obiteljska sukcesija (S011, S029). Za startup kojemu treba brz vanjski kapital ovo je spor model.

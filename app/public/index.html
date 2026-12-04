@@ -40,9 +40,16 @@
         <li data-step="light"><b>6</b><span><strong>Semafor</strong><small>Što je još neprovjereno</small></span></li>
       </ol>
       <p class="loop-back" aria-hidden="true">↺ sljedeća najrizičnija pretpostavka</p>
-      <div class="rail-note">
+      <div class="house" role="note" aria-label="Pravilo kuće">
         <b>Pravilo kuće</b>
-        AI nikad nije dokaz potražnje. Zeleno svjetlo pale samo stvarni ljudi.
+        <p class="house-rule">AI nije dokaz.<br>Kupac je.</p>
+        <ul class="house-list">
+          <li class="no">Mama kaže da je super</li>
+          <li class="no">ChatGPT kaže da je super</li>
+          <li class="no">Panel kaže da je super</li>
+          <li class="yes">Kupac je platio</li>
+        </ul>
+        <small>Zeleno svjetlo pale samo stvarni ljudi.</small>
       </div>
     </nav>
 
@@ -53,18 +60,15 @@
       <article class="view" id="v-idea">
         <header class="vh">
           <span class="eyebrow">Korak 1 od 6</span>
-          <h1>Koju ideju pečemo?</h1>
-          <p>Napiši je kao da objašnjavaš prijatelju: tko ima problem, kako ga danas rješava, što ti nudiš i tko bi to platio. Ne mora biti uredno.</p>
+          <h1 id="ideaH1">Panel je u uredu.</h1>
+          <p id="ideaP">Savjetnici brbljaju o tuđim idejama. Kad si spreman, utihnu i slušaju samo tebe.</p>
         </header>
-        <section class="roster" id="roster" aria-label="Savjetnici koji mogu sjesti za stol" hidden>
-          <div class="roster-head">
-            <div class="roster-groups" id="rosterFaces"></div>
-            <p class="roster-text"><b id="rosterCount"></b> savjetnika može sjesti za stol. Nakon što pošalješ ideju, Voditelj predlaže panel, a ti ga mijenjaš.</p>
-            <button class="ghost small" type="button" id="rosterToggle" aria-expanded="false" aria-controls="rosterGrid">Pogledaj sve</button>
+        <section class="office" id="office" aria-label="Ured: savjetnici koji mogu sjesti za stol" hidden>
+          <div class="office-cta" id="officeCta">
+            <button class="primary big" type="button" id="readyBtn">Spreman sam podijeliti svoju ideju</button>
           </div>
-          <div class="roster-grid" id="rosterGrid" hidden></div>
         </section>
-        <form id="ideaForm" class="idea-form">
+        <form id="ideaForm" class="idea-form" hidden>
           <textarea id="ideaText" rows="7" minlength="20" required placeholder="Npr. Studenti u Zagrebu koji žive u podstanarstvu teško nalaze cimera kojem vjeruju. Danas pitaju po grupama na Facebooku. Ja bih napravio..."></textarea>
           <div class="samples" id="samples" aria-label="Primjeri ideja"></div>
           <div class="form-row">
@@ -72,6 +76,11 @@
             <button class="primary" type="submit" id="ideaGo">Pošalji ideju panelu</button>
           </div>
         </form>
+        <div class="roster-line" id="rosterLine" hidden>
+          <span><b id="rosterCount"></b> savjetnika može sjesti za stol. Klikni na nekoga u uredu da vidiš što ga zanima.</span>
+          <button class="ghost small" type="button" id="rosterToggle" aria-expanded="false" aria-controls="rosterGrid">Svi savjetnici</button>
+        </div>
+        <div class="roster-grid" id="rosterGrid" hidden></div>
       </article>
 
       <!-- 1¼ the board: who sits at the table -->
@@ -244,18 +253,18 @@
     </section>
 
     <!-- side panel -->
-    <aside class="panel" aria-label="Panel, semafor i dnevnik dokaza">
-      <section class="pbox">
+    <aside class="panel" id="panel" aria-label="Panel, semafor i dnevnik dokaza" hidden>
+      <section class="pbox" id="pbTakes" hidden>
         <div class="ph"><b>Što je panel rekao</b><span id="pTakesCount"></span></div>
-        <ul class="ptakes" id="pTakes"><li class="empty">Panel progovori nakon što predaš ideju.</li></ul>
+        <ul class="ptakes" id="pTakes"></ul>
       </section>
-      <section class="pbox">
+      <section class="pbox" id="pbLights" hidden>
         <div class="ph"><b>Semafor</b><span id="pCount"></span></div>
-        <ul class="plist" id="pLights"><li class="empty">Pretpostavke se pojave nakon 2. koraka.</li></ul>
+        <ul class="plist" id="pLights"></ul>
       </section>
-      <section class="pbox">
+      <section class="pbox" id="pbLog" hidden>
         <div class="ph"><b>Dnevnik dokaza</b><span id="pLogCount"></span></div>
-        <ul class="plog" id="pLog"><li class="empty">Svaki predani dokaz ostaje zapisan ovdje: tko, što, koliko jak.</li></ul>
+        <ul class="plog" id="pLog"></ul>
       </section>
       <section class="pbox legend">
         <div class="ph"><b>Oznake</b></div>
@@ -269,7 +278,7 @@
   </main>
 
   <dialog id="savedDialog" class="dlg">
-    <h3>Spremljene ideje</h3>
+    <h2>Spremljene ideje</h2>
     <p class="muted">Svaka ideja i njezin dnevnik dokaza spremaju se na ovom računalu.</p>
     <ul class="saved" id="savedList"></ul>
     <form method="dialog"><button class="ghost">Zatvori</button></form>

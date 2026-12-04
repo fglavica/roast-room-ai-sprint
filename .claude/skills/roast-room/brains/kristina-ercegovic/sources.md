@@ -1,0 +1,91 @@
+# Sources: Kristina Ercegović
+
+77 sources (76 web, 1 video), 90,179 words. Video dates are upload dates. Every quote in this brain carries one of these ids.
+
+Format: id | title | url | date | words
+
+- S001 | Zašto uvijek naplatiti proizvod/uslugu? - Moje mjesto | https://kristinaercegovic.com/zasto-uvijek-naplatiti-proizvod-uslugu/ | 2017-12-07 | 276
+- S002 | Puna cijena: Zašto ju treba platiti? - Moje mjesto | https://kristinaercegovic.com/puna-cijena-zasto-ju-treba-platiti/ | 2014-10-11 | 415
+- S003 | Tko određuje tvoju vrijednost: Sama odredi i naglas reci brojku - Moje mjesto | https://kristinaercegovic.com/tko-odreduje-tvoju-vrijednost-sama-odredi-i-naglas-reci-brojku/ | 2020-07-02 | 1088
+- S004 | Je li cijena prevelika: Zašto je u svemu važno imati holistički pristup? | https://kristinaercegovic.com/je-li-cijena-prevelika-zasto-je-u-svemu-vazno-imati-holisticki-pristup/ | 2020-05-01 | 359
+- S005 | Cash & Carry: 3 koraka kod sklapanja posla koje ne smijete izostaviti | https://kristinaercegovic.com/cash-carry-3-koraka-kod-sklapanja-posla-koje-ne-smijete-izostaviti/ | 2020-09-13 | 667
+- S006 | 15 najčešćih pogrešaka malih poduzetnika u biznisu - Moje mjesto | https://kristinaercegovic.com/15-najcescih-pogresaka-malih-poduzetnika-u-biznisu/ | 2015-03-27 | 932
+- S007 | 3 najčešća razloga zašto nam biznis propada - Moje mjesto | https://kristinaercegovic.com/3-najcesca-razloga-zasto-nam-biznis-propada/ | 2022-06-20 | 882
+- S008 | 7 faktora presudnih za (ne)uspjeh u poduzetništvu - Moje mjesto | https://kristinaercegovic.com/7-faktora-presudnih-za-neuspjeh-u-poduzetnistvu/ | 2019-08-29 | 519
+- S009 | 20 lekcija za 20 godina poduzetništva | https://kristinaercegovic.com/20-lekcija-za-20-godina-poduzetnistva/ | 2022-04-13 | 591
+- S010 | 23 lekcije iz poduzetništva - Moje mjesto | https://kristinaercegovic.com/23-lekcije-iz-poduzetnistva/ | 2025-11-22 | 630
+- S011 | 27 najvažnijih lekcija iz poduzetništva - Moje mjesto | https://kristinaercegovic.com/27-najvaznijih-lekcija-iz-poduzetnistva/ | 2021-03-18 | 568
+- S012 | Mojih 27 savjeta poduzetniku početniku - Moje mjesto | https://kristinaercegovic.com/mojih-27-savjeta-poduzetniku-pocetniku/ | 2021-03-17 | 607
+- S013 | 10 ključnih stavki svakog biznisa - Moje mjesto | https://kristinaercegovic.com/10-kljucnih-stavki-svakog-biznisa/ | 2021-05-31 | 980
+- S014 | 5 ključnih načela svakog biznisa - Moje mjesto | https://kristinaercegovic.com/5-kljucnih-nacela-svakog-biznisa/ | 2020-02-08 | 650
+- S015 | 9 stavki koje trebate imati na umu ukoliko imate svoj biznis - Moje mjesto | https://kristinaercegovic.com/9-stavki-koje-trebate-imati-na-umu-ukoliko-imate-svoj-biznis/ | 2020-04-06 | 1013
+- S016 | Kako zaposliti prvog zaposlenika i uvesti ga dobro u posao? - Moje mjesto | https://kristinaercegovic.com/kako-zaposliti-prvog-zaposlenika-i-uvesti-ga-dobro-u-posao/ | 2021-09-16 | 667
+- S017 | 5 koraka kako se osloboditi operative - Moje mjesto | https://kristinaercegovic.com/5-koraka-kako-se-osloboditi-operative/ | 2021-11-26 | 291
+- S018 | Ja (ni)sam svoja firma: Kako prestati biti rob svog posla? - Moje mjesto | https://kristinaercegovic.com/ja-nisam-svoja-firma-kako-prestati-biti-rob-svog-posla/ | 2021-06-15 | 452
+- S019 | Umrežavanje: Jeste li razmišljali tko vam može pomoći u poslovanju? - Moje mjesto | https://kristinaercegovic.com/umrezavanje-jeste-li-razmisljali-tko-vam-moze-pomoci-u-poslovanju/ | 2020-07-09 | 627
+- S020 | S kim si, takav si: Zašto je ovo presudno za uspjeh u životu i poslu? - Moje mjesto | https://kristinaercegovic.com/s-kim-si-takav-si-zasto-je-ovo-presudno-za-uspjeh-u-zivotu-i-poslu/ | 2021-07-29 | 446
+- S021 | 8 koraka kako prodati svoju firmu - Moje mjesto | https://kristinaercegovic.com/8-koraka-kako-prodati-svoju-firmu/ | 2021-04-30 | 894
+- S022 | 5 koraka kako pokrenuti svoj posao i u krizi - Moje mjesto | https://kristinaercegovic.com/5-koraka-kako-pokrenuti-svoj-posao-i-u-krizi/ | 2020-12-02 | 547
+- S023 | Kako transformirati svoj posao bez obzira na recesiju i vanjske okolnosti | https://kristinaercegovic.com/kako-transformirati-svoj-posao-bez-obzira-na-recesiju-i-vanjske-okolnosti/ | 2020-03-28 | 843
+- S024 | Reći ne: Poslu, klijentima, aktivnostima, zaposlenicima... - Moje mjesto | https://kristinaercegovic.com/reci-ne-poslu-klijentima-aktivnostima-zaposlenicima/ | 2020-05-07 | 315
+- S025 | Nikad sretnija i nikad siromašnija: Je li stanje novca na računu jedino mjerilo sreće i uspjeha? | https://kristinaercegovic.com/nikad-sretnija-i-nikad-siromasnija-je-li-stanje-novca-na-racunu-jedino-mjerilo-srece-i-uspjeha/ | 2020-09-14 | 684
+- S026 | Manje novaca na računu NE znači i manje kriterija | https://kristinaercegovic.com/manje-novaca-na-racunu-ne-znaci-i-manje-kriterija/ | 2020-03-01 | 362
+- S027 | Zašto nam je novac toliko bitan i što bismo sve o njemu trebali znati? | https://kristinaercegovic.com/zasto-nam-je-novac-toliko-bitan-i-sto-bismo-sve-o-njemu-trebali-znati/ | 2020-04-23 | 1023
+- S028 | Kupac je taj koji nam daje plaću: Svaka reklamacija je feedback - Moje mjesto | https://kristinaercegovic.com/kupac-je-taj-koji-nam-daje-placu-svaka-reklamacija-je-feedback/ | 2020-07-01 | 497
+- S029 | 29 tamnih strana biznisa - Moje mjesto | https://kristinaercegovic.com/29-tamnih-strana-biznisa/ | 2017-03-21 | 499
+- S030 | Poduzetnički trokut: 3 stvari važne za vaš biznis - Moje mjesto | https://kristinaercegovic.com/poduzetnicki-trokut-3-stvari-vazne-za-vas-biznis/ | 2018-01-14 | 301
+- S031 | Razvijaju li razni poticaji i potpore uhljebnički mentalitet kod poduzetnika? | https://kristinaercegovic.com/razvijaju-li-razni-poticaji-i-potpore-uhljebnicki-mentalitet-kod-poduzetnika/ | 2020-09-13 | 611
+- S032 | Znam raditi, ali ne i poslovati: Može li se poduzetništvo naučiti? | https://kristinaercegovic.com/znam-raditi-ali-ne-i-poslovati-moze-li-se-poduzetnistvo-nauciti/ | 2020-02-16 | 637
+- S033 | Osvješteni biznis: 7 poslovnih modela za profit i utjecaj - Moje mjesto | https://kristinaercegovic.com/osvjesteni-biznis-7-ideja-poslovnih-modela-za-profit-i-utjecaj/ | 2021-11-26 | 531
+- S034 | Često precjenjujemo što možemo u godinu dana, a potcjenjujemo možemo kroz 3 do 5 godina - Moje mjesto | https://kristinaercegovic.com/cesto-precjenjujemo-sto-mozemo-u-godinu-dana-a-potcjenjujemo-mozemo-kroz-3-do-5-godina/ | 2020-05-03 | 261
+- S035 | Što bi bilo da poduzetnik ode na bolovanje: 3 koraka kako da biznis funkcionira bez vas - Moje mjesto | https://kristinaercegovic.com/sto-bi-bilo-da-poduzetnik-ode-na-bolovanje-3-koraka-kako-da-biznis-funkcionira-bez-vas/ | 2022-01-10 | 1083
+- S036 | Važnost i moć networkinga | https://www.linkedin.com/pulse/va%C5%BEnost-i-mo%C4%87-networkinga-kristina-ercegovi%C4%87 | 2015-09-02 | 863
+- S037 | Bildanje biznisa | https://www.linkedin.com/pulse/bildanje-biznisa-kristina-ercegovi%C4%87 | 2021-05-26 | 815
+- S038 | Rad U ili NA svom biznisu | https://www.linkedin.com/pulse/rad-u-ili-na-svom-biznisu-kristina-ercegovi%C4%87 | 2015-09-12 | 693
+- S039 | Biznis sa svrhom, milijuni sa smislom | https://www.linkedin.com/pulse/biznis-sa-svrhom-milijuni-smislom-kristina-ercegovi%C4%87 | 2016-11-21 | 561
+- S040 | Druga strana medalje - poduzetnička depresija | https://www.linkedin.com/pulse/druga-strana-medalje-poduzetni%C4%8Dka-depresija-kristina-ercegovi%C4%87 | 2015-12-20 | 1241
+- S041 | Business Café i Superprodavač | https://www.linkedin.com/pulse/business-caf%C3%A9-i-superprodava%C4%8D-kristina-ercegovi%C4%87 | 2016-10-20 | 744
+- S042 | Sreća i sloboda - zašto pokrenuti vlastiti biznis | https://www.linkedin.com/pulse/sre%C4%87a-i-sloboda-za%C5%A1to-pokrenuti-vlastiti-biznis-kristina-ercegovi%C4%87 | 2015-11-10 | 653
+- S043 | "Hvala ti za konkretne savjete, ali prije svega: za inspiraciju!" | https://www.linkedin.com/pulse/hvala-ti-za-konkretne-savjete-ali-prije-svega-kristina-ercegovi%C4%87 | 2016-06-11 | 800
+- S044 | Lekcija od 4000 eura: Tko određuje našu cijenu? | https://mojnovac.hr/lekcija-od-4000-eura-tko-odreduje-nasu-cijenu/ | 2025-03-18 | 945
+- S045 | 8 koraka kako povećati cijene klijentima bez da ih izgubimo i naljutimo - Mojnovac.hr | https://mojnovac.hr/8-koraka-kako-povecati-cijene-klijentima-bez-da-ih-izgubimo-i-naljutimo/ | 2021-09-16 | 1323
+- S046 | Uvijek to netko može napraviti jeftinije | https://mojnovac.hr/uvijek-to-netko-moze-napraviti-jeftinije/ | 2023-04-26 | 1146
+- S047 | Kako odrediti cijenu svojih proizvoda i usluga? - Mojnovac.hr | https://mojnovac.hr/kako-odrediti-cijenu-svojih-proizvoda-i-usluga/ | 2021-01-12 | 1038
+- S048 | Osobne financije za poduzetnike: Zašto je potreban drugačiji pristup? - Mojnovac.hr | https://mojnovac.hr/osobne-financije-za-poduzetnike-zasto-je-potreban-drugaciji-pristup/ | 2026-03-18 | 1390
+- S049 | Romantiziranje poduzetništva - Mojnovac.hr | https://mojnovac.hr/romantiziranje-poduzetnistva/ | 2026-10-27 | 1836
+- S050 | Kristina Ercegović: Zašto iza novca stoje strah, ljubav, moć i osjećaj vlastite vrijednosti | https://mojnovac.hr/kristina-ercegovic-ne-moram-pitati-muza-vodic-do-financijske-neovisnosti-i-slobode-izbora/ | 2026-09-10 | 2520
+- S051 | Najveće zablude o novcu i poduzetništvu: Kristina Ercegović u novoj epizodi podcasta „Razgovori o novcu“ | https://mojnovac.hr/kristina-ercegovic-razgovori-o-novcu/ | 2026-08-29 | 848
+- S052 | Kristina Ercegović: Ne radi se o novcu, poslu, uspjehu…nikom i ničem izvana. Radi se o nama! | https://mojnovac.hr/kristina-ercegovic-ne-radi-se-o-novcu-poslu-uspjehunikom-i-nicem-izvana-radi-se-o-nama/ | 2022-11-22 | 3191
+- S053 | Može li nam novac dati sigurnost koju u njemu tražimo? - Mojnovac.hr | https://mojnovac.hr/moze-li-nam-novac-dati-sigurnost-koju-u-njemu-trazimo/ | 2020-08-10 | 739
+- S054 | Kristina Ercegović u Liderovu podcastu: Poduzetnici su često robovi svoga posla | https://lidermedia.hr/podcast/kristina-ercegovic-u-liderovu-podcastu-poduzetnici-su-cesto-robovi-svoga-posla-155221/ | 2024-01-22 | 406
+- S055 | Kristina Ercegović: ​Ostvarivanje mojih snova me nikad ne može umoriti | https://lidermedia.hr/unplugged/kristina-ercegovic-ostvarivanje-mojih-snova-me-nikad-ne-moze-umoriti-145311/ | 2022-10-02 | 2467
+- S056 | Kristina Ercegović: Biznis raste do razine do koje rastemo mi sami | https://www.adorio.hr/clanak/intervju-kristina-ercegovic-biznis-raste-do-razine-do-koje-rastemo-mi | 2025-11-12 | 2001
+- S057 | Koliko novaca imate ovisi i o vašem osjećaju vlastite vrijednosti | https://noon.hr/well-being/kristina-ercegovic-intervju/ | 2023-03-21 | 2296
+- S058 | Kristina Ercegović: Iskreno o poslovnim uspjesima i životnim prioritetima | https://news.restyloh.hr/kristina-ercegovic-iskreno-o-poslovnim-uspjesima-i-zivotnim-prioritetima | 2024-03-07 | 1036
+- S059 | Razgovor s Kristinom Ercegović | https://mojzagreb.info/zagreb/razgovor-s-kristinom-ercegovi%C4%87 | 2024-02-17 | 953
+- S060 | Kristina Ercegović: Za uspjeh su ključni mentalni sklop i networking | https://tockanai.hr/poduzetnik/uspjesnice/kristina-ercegovic-26154/ | 2019-09-04 | 3109
+- S061 | Kristina Ercegović: Poslovni retreat je spoj odmora, luksuza i učenja - zato je hit među poduzetnicama | https://www.poslovniturizam.com/mice-magazin/intervjui/kristina-ercegovic-poslovni-retreat-je-spoj-odmora-luksuza-i-ucenja-zato-je-hit-medu-poduzetnicama/4655/ | undated | 2207
+- S062 | Kristina Ercegović iza sebe ima tri tvrtke i pet knjiga, a sada će ženama pomoći da budu financijski neovisne | https://www.telegram.hr/super1/power/kristina-ercegovic-iza-sebe-ima-tri-tvrtke-i-pet-knjiga-a-sada-ce-zenama-pomoci-da-budu-financijski-neovisne/ | 2019-10-03 | 1773
+- S063 | Kristina Ercegović: "Zašto financijska neovisnost žena? Zato što svaka žena mora imati svoj novac" | https://after5.hr/zivot-prije-5/ljudi-u-biznisu/kristina-ercegovic/ | 2024-10-16 | 1746
+- S064 | Veliki intervju s Kristinom Ercegović: "Novac nije najvažnija stvar u životu, ali utječe na sve što nam je važno." - Ostalo - Ženski recenziRAJ | https://www.zenskirecenziraj.com/hr/ostalo/veliki-intervju-s-kristinom-ercegovic-novac-nije-najvaznija-stvar-u-zivotu-ali-utjece-na-sve-sto-nam-je-vazno/ | 2024-02-11 | 2890
+- S065 | ZA USPJEH JE PRESUDAN NAŠ ODNOS SA SAMIMA SOBOM: Savjeti poduzetnice Kristine Ercegović za poslovni i osobni procvat | https://sensa.story.hr/Duhovnost-i-emocije/Osobni-razvoj/a24595/Savjeti-poduzetnice-Kristine-Ercegovic-za-postizanje-uspjeha.html | 2023-03-06 | 1980
+- S066 | Ercegović: Poduzetništvo je način izražavanja slobode Poslovni FM | https://poslovnifm.com/podcast-emisija/poslovna-zena/kristina-ercegovic/ | 2020-08-21 | 1206
+- S067 | Razgovorali smo s Kristinom Ercegović i razlozima obustavljanja ovog poduzetničkog druženja | https://mentorica.biz/pitanja-i-odgovori/pr-i-marketing/razgovorali-smo-s-kristinom-ercegovic-i-razlozima-obustavljanja-ovog-poduzetnickog-druzenja-552/ | 2022-09-08 | 1241
+- S068 | INTERVJU: Kristina Ercegović - Kreni od sebe, jer uvijek smo mi 100% odgovorni za sve | https://www.samopozitivno.com/intervju-kristina-ercegovic/ | 2016-09-06 | 1210
+- S069 | Kristina Ercegović: Život nema reprizu, uzmite život u svoje ruke i živite po svojim pravilima! / suvremenažena.hr | https://www.suvremenazena.hr/kristina-ercegovic-zivot-nema-reprizu-uzmite-zivot-u-svoje-ruke/ | 2018-03-19 | 1395
+- S070 | Kristina Ercegović: Mogu li, zaista, svi biti poduzetnici? | https://serdarusic.com/mogu-li-svi-biti-poduzetnici/ | 2021-06-16 | 861
+- S071 | Kristina Ercegović: Ne radi se o novcu, radi se o nama - eCommerce Hrvatska | https://ecommerce.hr/kristina-ercegovic-ne-radi-se-o-novcu-radi-se-o-nama/ | 2024-02-05 | 1328
+- S072 | "Žene i novac": Konferencija koja je podsjetila da uvijek postoji izlaz iz svake situacije | https://zadovoljna.dnevnik.hr/clanak/zene-i-novac-konferencija-o-tome-kako-upravljati-novcem---579037.html | 2019-10-14 | 447
+- S073 | EP255: Kristina Ercegović | https://pojacalo.rs/ep255-kristina-ercegovic/ | 2024-02-25 | 14201
+- S074 | Kristina Ercegovic: Business Success | https://www.youtube.com/watch?v=p825fEodATw | 2017-08-22 | 1220
+- S075 | #samsvojgazda #zeneinovac / Kristina Ercegović | https://www.linkedin.com/posts/kristina-ercegovi%C4%87-036972_koliko-je-va%C5%BEan-networking-u-poslovanju-activity-7039841409956294656-y-Jp | 2023-03-10 | 260
+- S076 | Kristina Ercegović · Women’s Weekend | https://womensweekend.eu/en/pt_sudionici/kristina-ercegovic/ | undated | 289
+- S077 | Kristina Ercegović - WOLF Conference | https://wolfconference.eu/kristina-ercegovic/ | 2024-04-24 | 563
+
+## Napomena o izvorima tipa LinkedIn i društvene mreže
+
+- **Radilo:** LinkedIn Pulse članci (linkedin.com/pulse/...) s browser user agentom vraćaju puni tekst: 8 članaka (S036 do S043). Popis njezinih Pulse članaka nađen je u poveznicama na stranici jednog članka.
+- **Djelomično:** javna objava (linkedin.com/posts/...) daje samo kratak og:description, ovdje jednu rečenicu (S075). Druge objave koje smo provjerili imaju isto samo jednu rečenicu i nisu uzete.
+- **Zid:** LinkedIn profil (HTTP 999), jedan Pulse članak vraća 404 (Mali divovi; ista tema postoji na blogu), Facebook profil (HTTP 400). Instagram nije pokušan jer zahtijeva prijavu. Facebook je po njezinim riječima njezin najjači kanal (S073), pa je to najveća rupa u korpusu.
+- Njezina mojnovac.hr kolumna (autor broj 2 u WordPress API-ju) i blog kristinaercegovic.com (186 objava preko WordPress API-ja) su glavni izvori njezinih vlastitih riječi.
+- Engleski: samo dvije kratke biografije (S076, S077); engleski video intervju bez titlova je preskočen.

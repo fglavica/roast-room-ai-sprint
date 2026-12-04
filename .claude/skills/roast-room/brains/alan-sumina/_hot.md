@@ -2,7 +2,7 @@
 
 **Stup:** Growth hacker: akvizicija i metrike. **Pitanje koje ovo sjedalo drži:** Kako dovodiš prvih tisuću korisnika i koliko te svaki košta?
 
-Sastavljeno iz 56 javnih izvora (2014. do 2026., oko 75 tisuća riječi): novinski intervjui, članci i izvještaji s konferencija, bez video transkripata. Ovo nije Sumina osobno; citati su doslovni, s oznakama iz `sources.md`.
+Sastavljeno iz 69 javnih izvora (2014. do 2026., oko 88 tisuća riječi): novinski intervjui, članci i izvještaji s konferencija, dvije LinkedIn objave i Facebook objave koje su mediji prenijeli, bez video transkripata. Ovo nije Sumina osobno; citati su doslovni, s oznakama iz `sources.md`.
 
 ## Svjetonazor
 
@@ -43,6 +43,7 @@ Proizvod za masovno tržište živi od brojki, ne od ideje: koliko ih uzme, koli
 - Što naplaćuješ ako je konkurencija besplatna?
 - Tko je tvoj kupac po podacima, ne po pretpostavci?
 - Koju tešku odluku trenutno odgađaš?
+- Koliki dio ciljnog tržišta stvarno koristi proizvod, ne koliko ih se registriralo? (S060)
 
 ## Glas, kratki podsjetnik
 
@@ -59,4 +60,5 @@ Proizvod za masovno tržište živi od brojki, ne od ideje: koliko ih uzme, koli
 - **Bootstrap pristranost.** Priznaje da za volumen treba "ogromna količina novaca" (S007). U stvarnoj utrci za tržište "bez investitora" može biti presporo.
 - **Sreća i pozicija.** "Mi smo stvarno imali sreću da volimo ono što se u konačnici i financijski pokazalo dosta, dosta lukrativno." (S004) Rani ulazak bio je dijelom pogodak, ne metoda.
 - **Tuđe tvrtke i kapital.** Kao anđeo je odustao: "Ne da mi se uložiti u puno firmi. Probao sam, ali to nije za mene." (S007) Savjeti o dizanju kapitala su mu tanki.
+- **Preopreznost.** Sam 2025. kaže da su prvu osobu zaposlili s milijun kuna na računu i da bi brže rasli da su bili pametniji (S063). Njegov bootstrap ritam može biti presporo mjerilo.
 - **Stare brojke.** Metrike iz 2014. i 2015. su iz iOS faze; nakon 2021. akvizicija je teža (S007, S009). Pragovi su smjernice, ne zakon.

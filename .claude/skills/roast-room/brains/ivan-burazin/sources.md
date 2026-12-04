@@ -1,8 +1,7 @@
 # Sources: Ivan Burazin
 
-65 sources (27 video, 38 web), 325,718 words. Video dates are upload dates. Every quote in this brain carries one of these ids.
-Jezik: 26 izvora na hrvatskom (S002 do S027: članci i intervjui; S027 je transkript srpskog podcasta Pojačalo u kojem Burazin govori hrvatski), 39 na engleskom (S001, S028 do S065: podcasti, predavanja, Daytona blog, pisani intervjui). Hrvatski video intervjui (Bug, Netokracija podcast, TV Jadran, Poduzetnički mindset) nemaju titlove pa nisu ušli. S016 i S020 ne sadrže Burazinove izjave. Datumi blog objava S055, S059, S060 i S061 nisu poznati.
-
+80 sources (27 video, 51 web, 1 x-post, 1 linkedin-post), 340,169 words. Video dates are upload dates. Every quote in this brain carries one of these ids.
+Jezik: 26 izvora na hrvatskom (S002 do S027: članci i intervjui; S027 je transkript srpskog podcasta Pojačalo u kojem Burazin govori hrvatski), 54 na engleskom (S001, S028 do S080: podcasti, predavanja, Daytona blog, pisani intervjui, X, LinkedIn). Hrvatski video intervjui (Bug, Netokracija podcast, TV Jadran, Poduzetnički mindset) nemaju titlove pa nisu ušli. S016 i S020 ne sadrže Burazinove izjave. Datumi blog objava S055, S059, S060 i S061 nisu poznati.
 
 Format: id | title | url | date | words
 
@@ -71,3 +70,34 @@ Format: id | title | url | date | words
 - S063 | Composable computers for agents: A conversation with Daytona CEO Ivan Burazin: WorkOS | https://workos.com/blog/composable-computers-for-agents-daytona-ivan-burazin | 2026 | 791
 - S064 | Interview with Ivan Burazin, founder of the SHIFT conference - Neuralab | https://www.neuralab.net/interview-ivan-burazin-founder-shift-conference/ | 2017-05-25 | 1655
 - S065 | Ivan Burazin: “Every crisis leads to change and leaves space for tremendous growth” - KONGRES: Europe Events and Meetings Industry Magazine | https://kongres-magazine.eu/2021/05/ivan-burazin-every-crisis-leads-to-change-and-leaves-space-for-tremendous-growth/ | 2021-05-07 | 1221
+- S066 | Ivan Burazin na X-u: izbor objava 2026. | https://x.com/ivanburazin | 2026-10-28 | 658
+- S067 | Cloud Development Environments i Codespaces (LinkedIn objava) | https://www.linkedin.com/posts/ivanburazin_enterprise-grade-alternative-to-github-codespaces-activity-7118585914418692096---GE | 2023-10-13 | 89
+- S068 | From Dev Environments to AI Runtimes | https://www.daytona.io/dotfiles/from-dev-environments-to-ai-runtimes | 2025-04-17 | 1184
+- S069 | Daytona: Redefining Agent Experience | https://www.daytona.io/dotfiles/daytona-redefining-agent-experience | 2025-04-29 | 741
+- S070 | Daytona Lights Up Times Square | https://www.daytona.io/dotfiles/daytona-lights-up-times-square | 2024-12-31 | 587
+- S071 | Daytona Becomes World's Leading Open-Source CDE in 2024 | https://www.daytona.io/dotfiles/daytona-becomes-world-s-leading-open-source-cde-in-2024 | 2024-12-30 | 922
+- S072 | The Infrastructure Backbone of AI-Driven Development | https://www.daytona.io/dotfiles/the-infrastructure-backbone-of-ai-driven-development | 2024-10-10 | 1111
+- S073 | The Open Run Manifesto for Dev Environments that Always Run | https://www.daytona.io/dotfiles/the-code-liberation-for-frictionless-dev-environments | 2024-09-27 | 1078
+- S074 | Behind the Deal with Upfront Ventures | https://www.daytona.io/dotfiles/behind-the-deal-with-upfront-ventures | 2024-07-01 | 1773
+- S075 | Daytona Goes Open Source: Embarking on a Bold New Journey | https://www.daytona.io/dotfiles/daytona-goes-open-source | 2024-03-05 | 936
+- S076 | Embracing Open-Source Alignment | https://www.daytona.io/dotfiles/embracing-open-source-alignment | 2024-01-23 | 991
+- S077 | 2024: The Year CDEs Go Mainstream | https://www.daytona.io/dotfiles/2024-the-year-cdes-go-mainstream | 2024-01-16 | 1088
+- S078 | The 2023 Journey of Daytona: A Year-in-Review | https://www.daytona.io/dotfiles/the-2023-journey-of-daytona-a-year-in-review | 2023-12-21 | 1435
+- S079 | Daytona Raises $2M in Pre-Seed | https://www.daytona.io/dotfiles/daytona-raises-2m-in-pre-seed | 2023-11-06 | 1183
+- S080 | Crystal Ball: Envisioning Software Development in 2030 | https://www.daytona.io/dotfiles/crystal-ball-envisioning-software-development-in-2030 | 2023-09-08 | 675
+
+## Kanali u prvoj osobi (osvježenje 2026-12-04, S066 do S080)
+
+Vrste: 13 objava na Daytona blogu potpisanih njegovim imenom koje nisu bile u korpusu (S068 do S080, 2023-09 do 2025-04), 1 izvor s devet X objava iz 2026. (S066), 1 LinkedIn objava (S067). Dodano oko 14.450 riječi.
+
+Što je radilo:
+- **Daytona blog:** autorska stranica daytona.io/dotfiles/author/ivan-burazin i sitemap-dotfiles.xml; autorstvo provjereno po poveznici na autora na svakoj stranici. Objave drugih autora (Nikola Balić, Luke Bryant, Hunain Ahmed, Marijan Čipčić) nisu uzete.
+- **X:** x.com ne daje tekst bez prijave; tekst devet objava preuzet preko javnog api.fxtwitter.com, s URL-om i datumom svake objave u S066.
+- **LinkedIn objava:** javna stranica linkedin.com/posts/... s browser user agentom, tekst iz JSON-LD (S067).
+
+Što je bilo zatvoreno ili prekratko:
+- linkedin.com/in/ivanburazin i linkedin.com/today/author/ivanburazin: HTTP 999 (zid za prijavu), pa popis objava i Pulse članaka nije dostupan. Pulse članci na profilu su iz 2016. i 2017. (oglas za posao u Codeanywhereu), nisu dohvaćeni.
+- Ostale pronađene LinkedIn objave (Reflections on 2021, Epic news, Back after being locked out, Aleph Zero, Shift Miami) imaju manje od 20 riječi teksta.
+- Forbes Technology Council članak koji spominje na LinkedInu i njegov članak "The Real AI Coding Race" nisu pronađeni kao URL.
+- Medium ili Substack pod njegovim imenom nisu pronađeni.
+- Pretraživanje je prekinuto kad je potrošen dnevni limit web pretraga, pa X objave nisu sustavno pokrivene (samo devet koje je pretraga vratila).

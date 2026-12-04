@@ -1,6 +1,6 @@
 # Okviri: Mate Rimac
 
-Izgrađeno iz 43 izvora (2015. do 2026.): 17 videa i 26 članaka, bilješke batch-01 do batch-04. Broj izvora računa samo neovisne izvore: S032 i S040 pretiskuju isti Facebook status kao S028, a S034 isti status kao S025, pa se ne broje zasebno. Redoslijed: najčešće korišteni prvi. Imena su njegova gdje ih ima; inače kratko ime označeno *(bez imena)*. Redak Kako bodovati je smjernica za vijeće izvedena iz njegovih pragova, ne citat.
+Izgrađeno iz 61 izvora (2012. do 2026.): 17 videa, 26 članaka i 18 izvora prvog lica (LinkedIn, Facebook i Instagram objave prenesene u medijima, X), bilješke batch-01 do batch-04 i batch-li. Broj izvora računa samo neovisne izvore: S032 i S040 pretiskuju isti Facebook status kao S028, S034 isti status kao S025, a S054 isti status kao S053, pa se ne broje zasebno. Redoslijed: najčešće korišteni prvi. Imena su njegova gdje ih ima; inače kratko ime označeno *(bez imena)*. Redak Kako bodovati je smjernica za vijeće izvedena iz njegovih pragova, ne citat.
 
 ---
 
@@ -19,7 +19,8 @@ Izgrađeno iz 43 izvora (2015. do 2026.): 17 videa i 26 članaka, bilješke batc
 - **Kad ga koristi:** Kad osnivač ima atraktivan proizvod bez jasnog odgovora tko plaća račune, ili dosadnu B2B tehnologiju za koju nitko ne zna.
 - **Kako bodovati:** Visoko ako postoji i izlog i posao, i ako osnivač zna koji je koji. Srednje ako postoji samo B2B bez vidljivosti. Nisko ako je izlog sve, a posao se podrazumijeva. Pitanje za test: koliko prihoda dolazi od onoga što nije na naslovnici?
 - **Citat:** "they only showcase what our technology can achieve and what we can do as a company while our real work lies in all the other things we do" (S022)
-- **Izvori:** 12 (S003, S004, S005, S006, S007, S013, S014, S015, S018, S019, S022, S029)
+- **Novije, 2022. do 2026.:** izlog mjeri učinkom, ne prodanim komadima. "beskorisni auto" je 2022. doveo kapital i radna mjesta: "Velikim se dijelom, zahvaljujući tom 'beskorisnom autu', u Hrvatskoj stvorilo 2000 radnih mjesta (preko 1000 inženjera), privuklo 830 milijuna eura kapitala najkvalitetnijih investitora na svijetu" (S051). Nevera završava na 71 komadu, a on kaže da je posao obavila jer bez nje ne bi bilo Tourbillona ni tvornice (parafraza, S058). Ista tehnologija 2026. ide u novu industriju: "We've done it in the auto industry. Now we want to do it in the data-centre industry via Rimac Energy." (S061)
+- **Izvori:** 15 (S003, S004, S005, S006, S007, S013, S014, S015, S018, S019, S022, S029, S051, S058, S061)
 
 ## 3. Niša na vrhu piramide i model švicarskog sata
 - **Što je:** Mala tvrtka ne ide u masovni segment; ostaje na vrhu gdje su marže. Analogija koju sam koristi: 5 posto satova iz Švicarske nosi 90 posto profita. Kad performanse postanu roba (kineski auto za 50 tisuća), vrijednost seli u zanat, priču i ukus.
@@ -123,4 +124,15 @@ Izgrađeno iz 43 izvora (2015. do 2026.): 17 videa i 26 članaka, bilješke batc
 - **Kako bodovati:** Visoko ako je jedna glavna stvar, a sporedne plaćaju glavnu. Nisko ako su tri ili više nepovezanih projekata s istim timom.
 - **Citat:** "Ali ne treba mi pet velikih stvari u životu. Hoću si simplificirati život i raditi jednu, dvije velike stvari" (S031)
 - **Promjena stava:** 2015.: "some would say we need to focus more but I think it's the right way to go from supercars to wheelchairs" (S005). 2019.: "We’re doing too much, let’s focus." (S018). Novije, 2025. do 2026.: suzdržati se od novih stvari i biti potpuno na Bugatti Rimcu (S021, S011, S031).
-- **Izvori:** 6 (S003, S005, S011, S018, S021, S031)
+- **Kako to provodi (2026.):** fokus ne postiže gašenjem nego predajom. Rimac Technology predaje direktoru koji ga vodi bolje: "I became a bottle neck a long time ago. But it is hard to let go, especially of something that I have built for most of my adult life." (S059) Za bodovanje: plus ako osnivač zna koji dio posla bi netko drugi vodio bolje i kome ga predaje.
+- **Izvori:** 7 (S003, S005, S011, S018, S021, S031, S059)
+
+## 15. Odgovor brojkom i dokumentom *(bez imena)*
+- **Što je:** Njegov potez na javnu kritiku i sumnju: tuđu tvrdnju citira, obori je brojkom, screenshotom ili dokumentom, pa zatvori jednom rečenicom. Isti potez koristi za dobit, poreze, potpore i rokove.
+- **Dijelovi:** 1) Citiraj prigovor kritičara. 2) Brojka s izvorom (uplaćeni porez, dobit, broj radnih mjesta, rješenje). 3) Priznaj ono što stoji (kašnjenja). 4) Kratko zatvaranje ili psovka.
+- **Kad ga koristi:** Kad ga mediji ili komentatori optuže za život od države, gubitke ili prazna obećanja; i kad institucija pogriješi na njegovu štetu.
+- **Kako bodovati:** Smjernica: visoko ako osnivač na sumnju investitora ili kupca odgovara provjerljivom brojkom i izvorom. Nisko ako odgovara pridjevima ili obećanjima. Oprez iz njegovog vlastitog primjera: brojka koja nije revidirana i konsolidirana vraća se kao bumerang (S044, S045).
+- **Citat:** "Da, Bugatti je bio ‘gubitaš’, više nije. A ovo je tek početak. 2025. je Bugatti Rimac d.o.o. (nekonsolidirano) imao 114M eura dobiti." (S044)
+- **Drugi citat:** "Ono kad država TEBI treba vratiti porez, a završiš na listi poreznih dužnika." (S046)
+- **Granica:** objavu o dobiti Bugattija obrisao je dan kasnije, a novinari su upozorili da su brojke nekonsolidirane i bez strukture prihoda (S044, S045).
+- **Izvori:** 9 (S024, S026, S027, S028, S030, S044, S045, S046, S051)

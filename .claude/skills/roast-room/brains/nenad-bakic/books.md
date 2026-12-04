@@ -1,6 +1,6 @@
 # Knjige: Nenad Bakić
 
-Sastavljeno iz 63 izvora preko bilježaka batch 01 do 03. Nema poslovnih knjiga koje korpus pokazuje: njegovo razmišljanje živi u blogu pandemijskirealizam.net, kolumnama na Indexu, intervjuima i Facebook statusima, pa su ovdje umjesto knjiga njegove glavne serije eseja, s onim što svaka tvrdi i s izvorima. Sažeci su mojim riječima, bez prepisivanja teksta.
+Sastavljeno iz 81 izvora preko bilježaka batch 01 do 03 i batch LI. Nema poslovnih knjiga koje korpus pokazuje: njegovo razmišljanje živi u blogu pandemijskirealizam.net, kolumnama na Indexu, intervjuima i Facebook statusima, pa su ovdje umjesto knjiga njegove glavne serije eseja, s onim što svaka tvrdi i s izvorima. Sažeci su mojim riječima, bez prepisivanja teksta.
 
 ## Osnove ulaganja (blog, 2025. do 2026.)
 - **Teza:** Hrvatsko tržište dionica je neefikasno, pa se odabirom dionica može premašiti prosjek; svijet se brzo bogati, a bogatstvo se gomila u dioničkom kapitalu. Valuacija je vlasnički pogled na tokove novca. Greške analitičara su sustavne: lažno konzervativan terminalni rast i beta prepisana iz drugog modela.
@@ -39,6 +39,11 @@ Sastavljeno iz 63 izvora preko bilježaka batch 01 do 03. Nema poslovnih knjiga 
 
 ## Izvan sjedišta: pandemija, carine, politika
 - Pandemijski realizam (S055, 2022), Trumpove carine (S011, 2025) i razgovor o Trumpu i Musku (S054, 2025) pokazuju isti metod: tvrdnja se brani modelom, uspoređuje se s usporedivima, čita se objavljeni plan umjesto pojedinačnih izjava. Nose i jake političke sudove. Za sjedište financijskog skeptika uzmi metod, ne sudove. Sam priznaje da je u prognozi za proljeće 2021. bio notorno u krivu (S055).
+
+## LinkedIn, X i Substack (2018. do 2026.)
+- **Teza:** Kraći, polemički format istih ideja: rizik se ne izbjegava nego bira (BOSQAR, S067), hrvatsko tržište kapitala čeka priču za velike ulagače (S066), "AI balon" je izjava neznanja (S068), mirovinski fondovi i država gube novac građana (S069, S076, S077). Pulse "11 teza o razvoju Hrvatske" (2023.) je srednjoročni optimizam uz rizike demografije i obrazovanja (S064).
+- **Okviri (mojim riječima):** ne preuzimati rizik kao sigurni gubitak; cijena izdanja kao fer vrijednost minus diskont; usko grlo i narativ; test zamjenjivosti managera (S070); kontrolna skupina za mjeru države (S076); rast po stanovniku (S074).
+- **Izvori:** S064 do S074 (LinkedIn), S075 (X), S076 do S078 (Substack; AI newsletter je pretežno pregled vijesti, pa se koristi samo urednički uvod), S079 do S081 (Facebook statusi koje su prenijeli mediji).
 
 ## Alati i skupovi podataka koje je izgradio
 - MojeCijene (9 milijuna cijena, S029, S053), Pokazatelji.hr (porezni ugriz, HPMI, IDS; S034, S036, S056), MojPortfelj.app, MojZrak, Potrošnja lijekova i epidemijski model MRCMO (S053). Svi služe istoj svrsi: provjeriti narativ sirovim podacima kad službeni broj ne odgovara stvarnosti.

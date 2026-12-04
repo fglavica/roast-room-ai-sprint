@@ -1,6 +1,6 @@
 # Stavovi: Jadranka Boban Pejić
 
-Izgrađeno iz 49 izvora (2 videa, 47 web članaka i tekstova), 2010. do 2025., oko 67.600 riječi; većinom hrvatski novinski intervjui u kojima je citirana, njezini tekstovi na blogu bio&bio i jedan dugi radijski razgovor (S001). 26 tema. Svaki stav nosi doslovan citat, oznaku izvora i datum (vidi `sources.md`). S014, S015 i S040 su zajednički odgovori s Zlatkom Pejićem, pisani u množini; tako su i označeni. Riječi Zlatka i Davida Pejića, novinara i tekstova tvrtke nisu njezine i stoje samo kao činjenice. Gdje se stav mijenjao, obje verzije stoje s datumima, a novija je označena. Teme bez dokaza kažu: nema zabilježenog stava. Redci koji su moje čitanje više izvora kažu "izvedeno iz".
+Izgrađeno iz 64 izvora (2 videa, 62 web članka i teksta), 2010. do 2025., oko 84.000 riječi, uključujući osvježenje 2026-12-04 (još šest njezinih tekstova s bio&bio bloga i devet medijskih tekstova o kapitalu, konkurenciji i brendu); većinom hrvatski novinski intervjui u kojima je citirana, njezini tekstovi na blogu bio&bio i jedan dugi radijski razgovor (S001). 26 tema. Svaki stav nosi doslovan citat, oznaku izvora i datum (vidi `sources.md`). S014, S015 i S040 su zajednički odgovori s Zlatkom Pejićem, pisani u množini; tako su i označeni. Riječi Zlatka i Davida Pejića, novinara i tekstova tvrtke nisu njezine i stoje samo kao činjenice. Gdje se stav mijenjao, obje verzije stoje s datumima, a novija je označena. Teme bez dokaza kažu: nema zabilježenog stava. Redci koji su moje čitanje više izvora kažu "izvedeno iz".
 
 ## 1. Cijena naspram jeftinijeg konkurenta
 - **Stav:** Ne spušta cijenu da bi pobijedila jeftinijeg. Jeftino netko uvijek plati, kupac kvalitetom, radnik plaćom, proizvođač zemljom. Višu cijenu brani računicom i poštenjem, ne snižavanjem.
@@ -76,7 +76,10 @@ Izgrađeno iz 49 izvora (2 videa, 47 web članaka i tekstova), 2010. do 2025., o
 - "Naši kupci imaju vrlo visoka očekivanja od nas i drago nam je da im i s ovim projektom pokazujemo da smo dostojni njihovog povjerenja koje nam već godinama pokazuju." (S012, 2021-01-07)
 - "Svjesni smo ogromne odgovornosti koju imamo prema vama i želimo opravdati vaše povjerenje jer vas doživljavamo kao partnere i aktiviste" (S036, 2015-12-14)
 - U lockdownu: "je kupcima bila bitna kvaliteta proizvoda, sigurnost koju smo im ulijevali držanjem ekoloških standarda kao i visokih higijenskih standarda" (S020, 2020-10-14)
-- Nema zabilježenog stava o programima vjernosti, karticama ni bodovima. Izvedeno iz S012, S014, S015, S020, S036.
+- Jedan standard za cijelu policu oslobađa kupca provjere, i to je razlog povratka: "u našoj trgovini ne moraš pregledavati hranu i tražiti oznaku za certifikat jer samo takvu hranu i prodajemo" (S066, 2020-09-15, zajednički odgovor)
+- Lojalnost kao lanac partnera, čak i u imenu (vi&mi): "su i poslodavac&djelatnik i proizvođač&prodavač, te prodavač&kupac - partneri" (S050, 2013-05-06). Doživljaj nose djelatnici: "brižnost&iskustvo prenosimo na naše djelatnike kako bi kupovina bila pozitivni doživljaj" (S050)
+- Isti proizvodi i isti dobavljači na polici od početka (Zelena magma od 1994., Dr. Hauschka, Vitaquell): "ovdje je odabir proizvoda koji su od samih početaka na policama bio&bio trgovina" (S058, 2023-09-18). Izvedeno iz S058: lojalnost gradi i prema dobavljačima, ne samo prema kupcima.
+- Nema zabilježenog stava o programima vjernosti, karticama ni bodovima, ni nakon pretrage LinkedIna i bloga 2026-12-04. Izvedeno iz S012, S014, S015, S020, S036, S050, S066.
 
 ## 10. Edukacija kao marketing (sadržaj)
 - **Stav:** Posao je izrastao iz seminara. Edukacija je korijen, a trgovina, web shop i Instagram su mjesta edukacije. Prodaja dolazi nakon toga.
@@ -101,6 +104,8 @@ Izgrađeno iz 49 izvora (2 videa, 47 web članaka i tekstova), 2010. do 2025., o
 - 2023., novije: širenje organskog u svim trgovinama čita kao uspjeh misije. "Drago nam je i da su mnogi poslovni subjekti, inspirirani našim primjerom, počeli uvoditi organske proizvode u svoju ponudu." (S003, 2023-09-26); "Za razliku od prijašnjih godina zadnje dvije, tri godine ne postoji trgovina koja nema nešto od organskih proizvoda u ponudi." (S003)
 - Stalno: ne gleda konkurenta nego sebe. "natječemo se prvenstveno sami sa sobom, stalno si podižemo ljestvicu." (S015, 2020-09-21, zajednički odgovor)
 - **Čitanje:** kritika kvalitete nije nestala, promijenio se ton. Izvedeno iz S003, S015, S025, S034. U S025 (2023.) i dalje upozorava da rast popularnosti gura prema jeftinijem i lošijem (parafraza).
+- Najraniji zapis (oko 2012.): konkurencija je znak zdrave niše, energija ide u vlastitu originalnost. "Postojanje konkurencije je znak zdravlja svake poslovne niše." (S067); "Ne pratimo svaki potez jer većinu energije prvenstveno ulažemo u vlastitu inovativnost i originalnost koja je najveća konkurentska prednost." (S067)
+- 2017.: samo certificirano plus vlastita proizvodnja skuplji je sustav od onih koji koketiraju s organskim: "To je puno skuplji sustav za održati od onih koji "koketiraju" s organskim proizvodima jer je to jedna od rijetkih kategorija koja raste" (S061, 2017-04-21). Lidl 2020. uvodi 50-ak trajnih eko proizvoda (tekst novinara, S071).
 
 ## 13. Greenwashing i lažno organsko
 - **Stav:** Tko krši kriterije, šteti poštenima. Riječi prirodno i zdravo bez certifikata ne znače ništa.
@@ -119,6 +124,8 @@ Izgrađeno iz 49 izvora (2 videa, 47 web članaka i tekstova), 2010. do 2025., o
 - Prijelaz iz malog u srednje: "zadržati dobru atmosferu i ne otići u sirovi kapitalizam" (S031, 2010-11-07)
 - Činjenica iz S025 i S038 (novinar, tvrtka): 2021. četiri nove trgovine, 2023. ukupno 22 prodajna mjesta, kasnije 23. trgovina. Ritam je stvarno postupan.
 - Nema zabilježenog stava o širenju izvan Hrvatske osim da se ne žuri (S020, parafraza).
+- Rast iz jezgre, korak po korak: edukacija i restoran, Biovega, bio&bio 2003., Planetopija 2006., Zrno 2010. "Sve je nastajalo nekako organski, zahvaljujući činjenici da su nam se pridruživali sjajni ljudi" (S061, 2017-04-21). Kriza oko 2012. usporila je širenje, a ojačala ustroj: "Kriza je usporila naš rast i mogućnost širenja. To nam je u isto vrijeme pomoglo da ojačamo unutarnji ustroj i dignemo poslovanje na višu razinu" (S067)
+- Asortiman: 2019. oko 500 novih certificiranih proizvoda (parafraza, S071).
 
 ## 15. Profit, svrha i metrike uspjeha
 - **Stav:** Profit je posljedica, ne svrha. Svrha poduzeća je pozitivan utjecaj na zajednicu. Uspjeh ne mjeri posjedovanjem.
@@ -135,7 +142,10 @@ Izgrađeno iz 49 izvora (2 videa, 47 web članaka i tekstova), 2010. do 2025., o
 - "Većinu novaca, u stvari, reinvestiramo" (S011, nedatirano, 2023.)
 - "Mi smo uvijek u fazi ulaganja i vjerojatno ćemo uvijek biti." (S031, 2010-11-07)
 - "Bili smo preko glave u kreditima." (S030, 2011-10-18), o počecima u ratu.
-- Vanjski investitori i prodaja udjela: nema zabilježenog stava. Biovega je u korpusu cijelo vrijeme obiteljska.
+- **Početni kapital (oko 2012.):** bez novca, prve posude od prodaje vesti, novac od prvog seminara uložen dalje, firma pokrenuta bankovnim kreditom. "Mi zaista nismo imali nikakav novac kada smo počinjali." (S068); "Sve svoje projekte smo uglavnom financirali ili reinvestiranjem dobiti ili zaduživanjem kod banaka" (S068)
+- Koliko novca treba za start: "Novac je svakako dobrodošao za pokretanje biznisa, no suprotno uvriježenom mišljenju ne treba puno novca da bi se posao pokrenuo" (S068)
+- **Partneri u vlasništvu (oko 2012.):** ne isključuje ih, ali bez žurbe i pritiska, zbog odgovornosti prema zaposlenima. "Mi stalno razmatramo različite mogućnosti prvenstveno zbog odgovornosti koju imamo za sve zaposlene i njihove obitelji, no ne želimo nigdje srljati, a pogotovo ne donositi odluke pod nekim pritiskom." (S067) Brz rast financirali su kreditima poslovnih banaka (parafraza novinara, S067).
+- Vanjski investitori nakon 2012. i prodaja udjela: nema zabilježenog stava. Biovega je u korpusu do 2025. obiteljska, a izbor je bio sukcesija (S003, S070).
 
 ## 17. Fokus naspram širenja na više projekata
 - **Stav:** Grupacija ima trgovine, proizvodnju, izdavaštvo i edukaciju, ali svaki dio služi jednoj misiji. Prvo prodaja, pa proizvodnja. Neisplativ dio drži ako je marketing za ostale.
@@ -217,5 +227,11 @@ Izgrađeno iz 49 izvora (2 videa, 47 web članaka i tekstova), 2010. do 2025., o
 - Plaćeni oglasi i performance marketing: nema zabilježenog stava.
 - Rad na daljinu: nema zabilježenog stava.
 - Prodaja tvrtke ili izlazak investitora: nema zabilježenog stava; izbor je bio obiteljska sukcesija.
-- Udjeli i vlasnička struktura s partnerima izvan obitelji: nema zabilježenog stava.
+- Udjeli i vlasnička struktura s partnerima izvan obitelji: samo jedan stari zapis, otvorenost bez žurbe (S067, oko 2012.; vidi temu 16).
 - Usporedne metrike (povrat kupaca, učestalost kupnje, vrijednost košarice): nema zabilježenog stava.
+
+## 27. Kanali edukacije: blog, glasilo, trgovina
+- **Stav:** Edukacija ide kroz vlastite kanale koje kupac nosi kući: potpisani tekstovi na blogu, besplatno Makronova glasilo u svakoj trgovini, knjige.
+- Glasilo: tekst iz S052 je ulomak iz 82. broja Makronova glasila, besplatnog u trgovinama (S052, 2020-04-21).
+- Ton edukacije: rješenje, ne strah. "Ukazivati samo na loše ne vodi prema transformaciji i evoluciji." (S052, 2020-04-21)
+- Kupac kao osviješteni potrošač: "Osviješteni potrošač zna da je njegova kupnja puno više od razmjene novca za robu." (S051, 2018-09-29)

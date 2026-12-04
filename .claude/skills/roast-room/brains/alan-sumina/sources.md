@@ -1,6 +1,6 @@
 # Sources: Alan Sumina
 
-56 sources (56 web), 75,245 words. Video dates are upload dates. Every quote in this brain carries one of these ids.
+69 sources (67 web, 2 linkedin), 87,727 words. Video dates are upload dates. Every quote in this brain carries one of these ids.
 
 Format: id | title | url | date | words
 
@@ -60,3 +60,25 @@ Format: id | title | url | date | words
 - S054 | Nanobit: 50 milijuna downloada igara | https://www.vidi.hr/Non-Tech/Hrvatska/Nanobit-50-milijuna-downloada-igara | 2016-07-20 | 1701
 - S055 | A Croatian Success Story in the IT Industry - Total Croatia | https://total-croatia-news.com/news/made-in-croatia/a-croatian-success-story-in-the-it-industry/ | 2015-09-16 | 483
 - S056 | Nanobit: politička ekonomija jednog uspjeha - Monitor.hr | https://www.monitor.hr/nanobit-politicka-ekonomija-jednog-uspjeha/ | 2020-09-18 | 912
+- S057 | LinkedIn: We couldn’t fit the whole company in a single bus anymore, so we’ve decided to rent the jet | https://www.linkedin.com/posts/alan-sumina_we-couldnt-fit-the-whole-company-in-a-single-activity-6537368499340345344-A_oQ | 2019-05-23 | 64
+- S058 | LinkedIn: I’m happy to announce that as of today Nanobit has become part of the Stillfront Group! | https://www.linkedin.com/posts/alan-sumina_stillfront-acquires-nanobit-in-deal-worth-activity-6712397061850968064-OorX | 2020-09-17 | 67
+- S059 | Suosnivač Nanobita pokušao otvoriti novu firmu: Doista je prestrašno do koje je razine birokracija uništila ovu zemlju i nastavlja je uništavati | https://www.tportal.hr/tehno/clanak/poduzetnik-pokusao-otvoriti-novu-firmu-doista-je-prestrasno-do-koje-je-razine-birokracija-unistila-ovu-zemlju-i-nastavlja-je-unistavati-20210401 | 2021-04-01 | 853
+- S060 | Sumina uzvratio Fini: Sustav vam je zakazao, koristi ga tek 10 posto ljudi | https://www.tportal.hr/biznis/clanak/sumina-uzvratio-fini-sustav-vam-je-zakazao-koristi-ga-tek-10-posto-ljudi-20210402 | 2021-04-02 | 859
+- S061 | Sumina o otvaranju nove tvrtke: Ovo je horor! Žulj: Za našu UK tvrtku smo morali izraditi pečat u Hrvatskoj | https://lidermedia.hr/poslovna-scena/hrvatska/sumina-o-otvaranju-nove-tvrtke-ovo-je-horor-zulj-za-nasu-uk-tvrtku-smo-morali-izraditi-pecat-u-hrvatskoj-136067/ | 2021-04-01 | 267
+- S062 | Sumina: 'Dvije službenice na šalteru govore drugačije stvari. Dođete tamo i zapravo vas mrze što ste uopće došli' | https://www.tportal.hr/tehno/clanak/sumina-dvije-sluzbenice-na-salteru-govore-drugacije-stvari-dodete-tamo-i-zapravo-vas-mrze-sto-ste-uopce-dosli-20210402 | 2021-04-02 | 912
+- S063 | Sumina: ‘Sada kada mi ruke više nisu vezane zabranom tržišnog natjecanja, radim na novoj igri i eksperimentiram umjetnom inteligencijom’ | https://www.poslovni.hr/hrvatska/sumina-sada-kada-mi-ruke-vise-nisu-vezane-zabranom-trzisnog-natjecanja-radim-na-novoj-igri-i-eksperimentiram-umjetnom-inteligencijom-4486451 | 2025-05-30 | 3163
+- S064 | Sumina: ‘Kamo ću s novcem, pitao sam ljude s više iskustva, koji su to prošli. Poput Tedeschija’ | https://www.poslovni.hr/after5/sumina-kamo-cu-s-novcem-pitao-sam-ljude-s-vise-iskustva-koji-su-to-prosli-poput-tedeschija-4480364 | 2025-04-22 | 2483
+- S065 | Emil Tedeschi: Odgovoran poduzetnik mora se prilagoditi | https://www.poslovni.hr/hrvatska/tedeschi-odgovoran-poduzetnik-mora-se-prilagoditi-sumina-prosli-smo-revoluciju-4475279 | 2025-03-11 | 341
+- S066 | Suosnivač Nanobita o povijesnoj akviziciji: Ljudi su također dobili značajnu količinu novca za hrvatske pojmove, 50 milijuna kuna smo rezervirali za 20-ak zapos | https://www.tportal.hr/tehno/clanak/suosnivac-nanobita-o-povijesnoj-akviziciji-ljudi-su-takoder-dobili-znacajnu-kolicinu-novca-za-hrvatske-pojmove-50-milijuna-kuna-smo-rezervirali-za-20-ak-zaposlenika-foto-20201216 | 2020-12-16 | 1138
+- S067 | Alan Sumina: IT uz turizam najbitniji za budućnost Hrvatske / PoslovniPuls | https://poslovnipuls.com/2021/08/11/alan-sumina-it-uz-turizam-najbitniji-za-buducnost-hrvatske/ | 2021-08-11 | 468
+- S068 | Sumina i Vučević: Prave prilike su pred nama, planiramo dodatna zapošljavanja | https://lidermedia.hr/aktualno/tvrtke-i-trzista/poslovna-scena/sumina-i-vucevic-prave-prilike-su-pred-nama-planiramo-dodatna-zaposljavanja-54049/ | 2015-03-21 | 648
+- S069 | 'U Nanobitu razvijamo dva, tri projekta istovremeno. Obično tek jedan uspije...' | https://www.tportal.hr/tehno/clanak/u-nanobitu-razvijamo-dva-tri-projekta-istovremeno-obicno-tek-jedan-uspije-foto-20180131 | 2018-01-31 | 1219
+
+## LinkedIn i slični kanali (osvježenje 2026-12-04)
+
+Dodano 13 izvora: 2 LinkedIn objave (S057, S058), 3 Facebook objave koje su mediji prenijeli u cijelosti ili opširno (S059, S060, S061; citira se medijski članak), TV nastavak iste priče (S062) i 7 intervjua koji nisu bili u prvoj gradnji (S063 do S069, od toga tri iz 2025.).
+
+- **Radilo:** javne stranice LinkedIn objava (linkedin.com/posts/...) s preglednikovim user agentom; tekst stoji u JSON-LD ili og:description. Popis objava s javnog profila linkedin.com/in/alan-sumina.
+- **Prekratko ili prazno:** LinkedIn objave o Open Coffee Split (21 riječ), o matematičarima u Nanobitu (5 riječi), #putextraintoordinary (bez teksta) i o Daytoni (kratka čestitka, uz to HTTP 429). Profil je većinom lajkovi, ne vlastite objave; LinkedIn Pulse članaka nema.
+- **Zatvoreno:** X (@alansumina) bez prijave daje samo bio, bez objava; službeni oEmbed za pojedine tweetove nije vratio ništa. Threads isto. Facebook profil se ne dohvaća izravno, pa su objave preuzete iz tportala i Lidera.
+- **Nije pronađeno:** Nanobit blog s tekstovima koje potpisuje Sumina, Medium ili newsletter.

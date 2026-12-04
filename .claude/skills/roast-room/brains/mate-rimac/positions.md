@@ -1,6 +1,6 @@
 # Stavovi: Mate Rimac
 
-Izgrađeno iz 43 izvora (17 video, 26 web), 2015. do 2026.; S032 i S040 ponavljaju Facebook status iz S028, a S034 status iz S025, pa se ne broje kao zasebni izvori. 25 tema. Svaki stav nosi doslovan citat, oznaku izvora i datum (za video datum objave, vidi `sources.md`). Gdje je promijenio mišljenje, obje verzije stoje jedna uz drugu s datumima, a novija je označena. Teme bez dokaza kažu: nema zabilježenog stava. Redci koji su moje čitanje više izvora počinju s "izvedeno iz".
+Izgrađeno iz 61 izvora (17 video, 41 web, 3 LinkedIn objave), 2012. do 2026.; S032 i S040 ponavljaju Facebook status iz S028, S034 status iz S025, a S054 status iz S053, pa se ne broje kao zasebni izvori. Izvori S044 do S061 su objave prvog lica (LinkedIn, Facebook, Instagram, X). 26 tema. Svaki stav nosi doslovan citat, oznaku izvora i datum (za video datum objave, vidi `sources.md`). Gdje je promijenio mišljenje, obje verzije stoje jedna uz drugu s datumima, a novija je označena. Teme bez dokaza kažu: nema zabilježenog stava. Redci koji su moje čitanje više izvora počinju s "izvedeno iz".
 
 ## 1. Veličina ambicije: ciljati svijet, ne Hrvatsku
 - **Stav:** Cilj mora zvučati nemoguće, inače je premalen. Hrvatska i regija su adresa, ne tržište.
@@ -62,6 +62,8 @@ Izgrađeno iz 43 izvora (17 video, 26 web), 2015. do 2026.; S032 i S040 ponavlja
 - "So, for different stages of the company, you need different people." (S006, 2024-07-19)
 - Odlazak ljudi, promijenjen stav (2026., novije): "learn as much as you can here, go do something else. Maybe you come back, maybe you won't." (S003, 2026-01-24); prije ga je to vrijeđalo.
 - Krivo procijenjena skala: "i thought i will never have more than 100 employees now we have a thousand" (S008, 2021-06-07)
+- Tempo rasta: "Ovogodišnji plan je ambiciozniji - 750 novih kolega" (S053, 2022-02-07)
+- Obuka umjesto regrutacije: "Zapošljavamo 50+ lakirera koje ćemo obučiti u sklopu Bugatti Rimac Painting Academy. Za vrijeme obuke (šest-devet mjeseci), kandidati će biti u radnom odnosu i biti plaćeni." (S052, 2023-10-18). Na pitanje kako ih zadržati ugovorom: "Nikako. Svatko je slobodan birati gdje želi raditi" (S052)
 
 ## 7. Otpuštanje
 - **Stav:** Zadnja opcija. U koroni jamči plaće i ne pušta nikoga. Ali odlazak je ponekad bolji za osobu nego za firmu.
@@ -95,9 +97,10 @@ Izgrađeno iz 43 izvora (17 video, 26 web), 2015. do 2026.; S032 i S040 ponavlja
   - 2015., brani širinu: "some would say we need to focus more but I think it's the right way to go from supercars to wheelchairs" (S005, 2015-08-17)
   - 2019., priznaje: "We’re doing too much, let’s focus." (S018, 2019-05-20); "Apple isn’t known for doing a hundred things; it does five things well. So let’s be Apple, not Panasonic or Sony." (S018)
   - 2025. do 2026. (novije): "I would try to restrain myself from starting more new things." (S021, 2025-08); "So, I'm focusing now completely on Bugatti Rimac." (S011, 2026-08-25); "Pa možda sam se rastegao na previše stvari." (S031, 2026-10-07); "Ali ne treba mi pet velikih stvari u životu. Hoću si simplificirati život i raditi jednu, dvije velike stvari" (S031)
-- Po projektu: e-bicikli (Greyp): "Električni bicikli su OK, bili fora stvar, ali su mi puno živaca pojeli." (S031, 2026-10-07). Verne: "Možda su mi robotaksiji puno fokusa uzeli." (S031). Rimac Technology: odvojena tvrtka s vlastitim P&L, njome upravlja tim, on je na Bugattiju (S006, S011, parafraza). AI infrastruktura: S031 bilježi ulazak Rimac Technologyja u AI infrastrukturu s partnerom ECOBLOX, ali to je novinarski opis; Rimčev stav o tom projektu nije zabilježen.
+- Po projektu: e-bicikli (Greyp): "Električni bicikli su OK, bili fora stvar, ali su mi puno živaca pojeli." (S031, 2026-10-07). Verne: "Možda su mi robotaksiji puno fokusa uzeli." (S031). Rimac Technology: odvojena tvrtka s vlastitim P&L, njome upravlja tim, on je na Bugattiju (S006, S011, parafraza). AI infrastruktura: S031 bilježi ulazak Rimac Technologyja u AI infrastrukturu s partnerom ECOBLOX; od 2026-11-05 imamo i njegove riječi o podatkovnim centrima (S061, vidi temu 22).
 - Ne igraj tuđu igru: "we don't want to do like the the same thing that these guys are doing because there's so many billions thrown at trying to achieve the same thing" (S013, 2021-09-15)
 - "The limitation is always time. So, I try to simplify my life" (S003, 2026-01-24)
+- Kako je to proveo (2026-02-26, LinkedIn): predao je mjesto CEO-a Rimac Technologyja i ostao CEO i CTO Bugatti Rimca. "I will focus on Bugatti Rimac in my CEO role, and recent addition of CTO role, being responsible for 300+ engineers and the development of all Bugatti and Rimac cars." (S059)
 - **Čitanje:** grešku priznaje tek nakon deset godina; osnivaču će reći da je on živi dokaz da se širina plaća živcima i fokusom. Izvedeno iz S005, S018, S021, S031.
 
 ## 11. Rokovi i kašnjenja
@@ -108,6 +111,8 @@ Izgrađeno iz 43 izvora (17 video, 26 web), 2015. do 2026.; S032 i S040 ponavlja
 - "it's a long-term game you won't do anything in two or three years" (S013, 2021-09-15)
 - Kad rok drži, pokaže ga: "Do 12. mjeseca trebali smo pokazati 60 prototipova robotaksija. I evo ih. Svi su tu i par više" (S030, 2025-11-28)
 - "I rushed a few things rather than doing them properly" (S013, 2021-09-15)
+- Priznanje usred obrane: "Da, znali smo promašiti rokove i neke stvari traju duže od očekivanog, ali ovakve stvari se ne rade preko noći." (S051, 2022-11-16)
+- Verne poslije 60 prototipova: novi javni rok daje kratko, animiranim videom na Facebooku (Verne show u proljeće 2026.), bez detalja (S050, 2025-12-13, parafraza).
 
 ## 12. Obećanja naspram isporuke
 - **Stav:** Ne obećavaj javno što možda nećeš isporučiti. Narudžba bez novca nije narudžba.
@@ -126,6 +131,7 @@ Izgrađeno iz 43 izvora (17 video, 26 web), 2015. do 2026.; S032 i S040 ponavlja
 - 2025. do 2026. (novije): "people in this market, they just don't want electric cars." (S021, 2025-08); "basic cars up until the premium segment will all go electric. I'm really convinced of that." (S011, 2026-08-25); "The upper segment, like sports cars and upwards, is going to stay combustion for a very long time, exactly like watches." (S043, 2026-08-31); "Based on the feedback from the market on the Nevera, I realized the market was going in a different direction" (S042, 2026-10-22)
 - Motiv nikad nije bila struja: "I didn't do it because I wanted to make an electric car. I wanted to make the craziest car." (S010, 2026-03-19)
 - "It’s kind of ironic that I’m now making the world’s biggest combustion engine," (S043, 2026-08-31)
+- Kraj Nevere (Instagram, 2026-11): proizvodnja staje na 71 komadu; on je zove najprodavanijim električnim hiperautom bez kojeg ne bi bilo Tourbillona ni tvornice (S058, 2026-11-12, parafraza).
 - **Čitanje:** promjena nije ideološka nego tržišna: Nevera prodana u 71 od planiranih 150 komada (S042), Tourbillon s V16 rasprodan. Osnivaču će reći da tržišni signal pobjeđuje vlastitu tezu. Izvedeno iz S011, S021, S042, S043.
 
 ## 14. Cijena i luksuz
@@ -136,6 +142,7 @@ Izgrađeno iz 43 izvora (17 video, 26 web), 2015. do 2026.; S032 i S040 ponavlja
 - Margina kao metrika: "that's the one metric in the end that really matters to build a sustainable business" (S015, 2023-02-21)
 - Ranije, drugi ton: "we are not in the business of making flashy you know toys for rich guys" (S014, 2021-09-19, snimka iz 2018.)
 - Prosječna personalizacija po autu oko 500 tisuća eura (S003, 2026-01-24, parafraza).
+- Trošak vlasništva: brani Bugatti od priče o skupom servisu; dijelove ne daje neovlaštenim serviserima zbog sigurnosti, popravak nudi u tvornici. "There’s been a lot of talk about Bugatti service, repair, and maintenance costs online," (S049, 2026-01-16)
 - Nema zabilježenog stava o cjenovnoj strategiji za startup proizvod ni o popustima. Za robotaksi: cijena kao taksi ili Uber (S024, parafraza).
 
 ## 15. Niša naspram masovnog tržišta
@@ -156,7 +163,10 @@ Izgrađeno iz 43 izvora (17 video, 26 web), 2015. do 2026.; S032 i S040 ponavlja
 - EU fondovi za robotaksi: "Mi smo povukli od Europske unije 89,7 milijuna eura za robotaksije." (S030, 2025-11-28); "Ukupno smo manje od 10% od ukupne investicije koja je ušla u Rimac grupu povukli iz nekakvih javnih sredstava." (S030); "To je europski novac, bi li on ušao u Hrvatsku da mi ovo ne radimo?" (S024, 2024-07-17)
 - Protiv mandata: "What I don't like is government mandate that it needs to be pushed, like, you know, make the cars better and cheaper and the customers will take them." (S021, 2025-08)
 - Što bi država trebala: "We don't have to invent hot water; we just have to implement one of the successful models used in other countries like Slovakia for instance." (S022, 2016-02-23)
-- Dosljedno u 9 izvora od 2015. do 2025. (S005, S009, S019, S022, S024, S026, S027, S030, S038).
+- Birokracija, rano (X, 2012.): "@VladaRH Kada će poduzetnici napokon moći nazivati tvrtke u skladu sa standardima 21. stoljeća? Zar je tako teško omogućiti nam to?" (S057, 2012-11-03)
+- Bugatti bez potpora (2026.): "Naravno, bez eura poticaja ili iz proračuna na bilo koji drugi način." (S044, 2026-04-25). Javni registri ne pokazuju međunarodnu grupu: "Svi u Hrvatskoj gledaju podatke sa FINA-e i drugih servisa – iako oni nemaju relevantnost za internacionalne firme poput BR (konsolidacija)." (S045, 2026-04-24)
+- Kad država pogriješi: lista poreznih dužnika 2026., odgovor dokumentima pa prihvaćena isprika. "Očito se poreznoj dogodio propust" (S046, 2026-11-04); "Greške se događaju, isprika prihvaćena" (S047, 2026-11-05)
+- Dosljedno u 13 izvora od 2012. do 2026. (S005, S009, S019, S022, S024, S026, S027, S030, S038, S044, S046, S047, S057).
 
 ## 17. Hejteri i javna kritika
 - **Stav:** Odgovara brojkama, izvorom i sarkazmom, ne ljutnjom. Priznaje da ga pogađa. Uzrok vidi u mentalitetu koji uspjeh čita kao krađu.
@@ -167,7 +177,9 @@ Izgrađeno iz 43 izvora (17 video, 26 web), 2015. do 2026.; S032 i S040 ponavlja
 - "because there's still a communist mindset where like if somebody's successful it's not because they're creating something but" (S009, 2021-06-08)
 - "Napravili smo nemoguće stvari, pišali smo krv, Marko i ja smo dali život za to." (S024, 2024-07-17)
 - "Sometimes you have to listen and take the input and you can never make everyone happy." (S001, 2026-11-24)
+- 2022.: "Briga me za ostale, mrzite i pljujte koliko želite. Ja sam ponosan na ovu ekipu koja je, s ogromnim trudom, radom i znanjem, napravila čudo. A tek smo počeli" (S051, 2022-11-16); "Takvi ne trebaju odgovor, neće ga razumjeti." (S051)
 - Noviji ton je mirniji: "I nadam se da ćemo zajedno biti svi malo optimističniji i vjerovati jedni drugima malo više" (S030, 2025-11-28)
+- Ali stari refleks ostaje (2026-04): na priču da je Porsche prodao gubitaša odgovara "Ali, ali, ali… Bugatti je gubitaš, naravno da je Porsche prodao Rimcu gubitaša." (S044), pa objavu briše dan kasnije (S044, S045).
 
 ## 18. Radni sati i izgaranje
 - **Stav:** Radi sve osim kad spava. Ne preporučuje to; problem nije rad nego neizvjesnost. Novije izjave (2021. do 2025.) umornije su od starijih.
@@ -200,6 +212,9 @@ Izgrađeno iz 43 izvora (17 video, 26 web), 2015. do 2026.; S032 i S040 ponavlja
 - "as soon as people have liability they tend to be very conservative." (S001, 2026-11-24)
 - Tvrtka prije sebe: "i never look at my own personal interests and all the employees will will tell you that they know that i never cared" (S009, 2021-06-08)
 - Priznaje: "as we have grown some you know the organization hasn't kept up always" (S014, 2021-09-19, snimka iz 2018.)
+- Razdvajanje na Bugatti Rimac i Rimac Technology: "which was messy and difficult" (S060, 2023-03-08, LinkedIn). Što cijeni kod direktora: "Frank was always ready to give more than a 100%, get his hands dirty and be there for his team to support and guide them." (S060)
+- Plosnata hijerarhija, i javno: "Nemamo toliko 'direktora'" (S053, 2022-02-07)
+- Poštovanje prema svakom poslu: oproštaj čistačice nakon 10 godina, uz Kennedyjevu priču o čistaču u NASA-i: "'I'm helping put a man on the Moon, Mr. President'" (S055, 2023-12-22)
 
 ## 21. Konkurencija
 - **Stav:** Ne boji se kopiranja ni konkurenata; boji se ulaska u utrku koju već vode drugi s milijardama. Performanse postaju roba, pa razlika mora biti drugdje.
@@ -217,7 +232,9 @@ Izgrađeno iz 43 izvora (17 video, 26 web), 2015. do 2026.; S032 i S040 ponavlja
 - "the real big change is autonomous driving" (S013, 2021-09-15); "Self-driving će promijeniti svijet." (S029, 2020-05-04); "it will change the world much more than the electric vehicle will do" (S005, 2015-08-17)
 - Savjet profesora sa Stanforda iz 2015.: "the company who doesn't have an AI team like three years from now will be like totally relevant we'll go to Oblivion" (S013, 2021-09-15)
 - "Mi ćemo imati auto kojim neće upravljati čovjek, uvijek će upravljati stroj." (S024, 2024-07-17)
-- Nema zabilježenog stava o AI alatima u vlastitom poslovanju ni o AI startupima kao kategoriji. AI infrastruktura: samo novinarski opis u S031 (2026-10-07).
+- AI kao prijetnja (Instagram, 2026-10-16): "Umjetna inteligencija doista će omogućiti ovakve vrste prevara." (S048); "Te prevare izmiču kontroli. Imaju hrvatske brojeve, izrađuju lažne glasovne poruke i kontaktiraju različite zaposlenike." (S048)
+- AI kao tržište za postojeću tehnologiju (LinkedIn, 2026-11-05): "We've done it in the auto industry. Now we want to do it in the data-centre industry via Rimac Energy." (S061). Prilika mu je napajanje AI podatkovnih centara, ne AI softver (inferred from S031, S061).
+- Nema zabilježenog stava o AI alatima u vlastitom poslovanju ni o AI startupima kao kategoriji.
 
 ## 23. Timing
 - **Stav:** Odluka danas veže 15 do 20 godina, pa se ne donosi po hypeu. Misli u desetljećima. Krivi trenutak ulaska nije mudrost, nego sreća ili nesreća.
@@ -244,3 +261,12 @@ Izgrađeno iz 43 izvora (17 video, 26 web), 2015. do 2026.; S032 i S040 ponavlja
 - "now we do it by choice because it has proven to be the best way" (S005, 2015-08-17); "we do lots of stuff in-house and others are outsources" (S012, 2022-10-02)
 - "My philosophy is to create great jobs and knowledge within the company and to create the value of our company from the beginning to the end." (S022, 2016-02-23)
 - **Čitanje:** za softverski startup ovo prevodi u: ne gradi infrastrukturu koju možeš kupiti, gradi ono što kupac vidi. Izvedeno iz S002, S004, S005, S012, S022.
+
+## 26. Osnivač, delegiranje i predaja vodstva
+- **Stav (novo, 2026.):** Osnivač s vremenom postane usko grlo. Kad netko vodi dio tvrtke bolje, predaj mu vodstvo i ostani uključen kao osnivač, ne kao šef svakodnevice.
+- "I became a bottle neck a long time ago. But it is hard to let go, especially of something that I have built for most of my adult life." (S059, 2026-02-26)
+- Kriterij je učinak, ne lojalnost: "he did a better job that I did at running Rimac Technology" (S059, 2026-02-26)
+- Struktura: "each company being a completely separate entity with their own visions, missions, products and management teams" (S059)
+- Ostaje prisutan: "So don't worry, you're not getting rid of me." (S059)
+- Ranije, 2024.: "So, for different stages of the company, you need different people." (S006, 2024-07-19)
+- **Čitanje:** ovo je zadnji korak njegovog priznanja da se rastegao (S031). Osnivaču koji drži sve konce reći će da usko grlo nije vrlina. Izvedeno iz S006, S031, S059.

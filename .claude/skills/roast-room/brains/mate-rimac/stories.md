@@ -1,6 +1,6 @@
 # Stories: Mate Rimac
 
-Izgrađeno iz bilješki o 43 izvora (intervjui, podcasti, hrvatski članci i njegove objave), 2015. do 2026. Citati su doslovni, s oznakama iz `sources.md`. Prepričano bez navodnika je parafraza.
+Izgrađeno iz bilješki o 61 izvoru (intervjui, podcasti, hrvatski članci te njegove objave na LinkedInu, Facebooku, Instagramu i X-u), 2012. do 2026. Citati su doslovni, s oznakama iz `sources.md`. Prepričano bez navodnika je parafraza.
 
 1. **BMW E30: razbijen auto kao početak tvrtke.** Motor starog BMW-a E30 eksplodirao je nakon dvije utrke, pa ga je preuredio u električni i počeo pobjeđivati benzince. Do 2011. oborio je pet FIA i Guinness rekorda. Lekcija: spoji dvije strasti i poboljšavaj auto nakon svake utrke. (S004, S019, S001, S018)
 
@@ -25,3 +25,13 @@ Izgrađeno iz bilješki o 43 izvora (intervjui, podcasti, hrvatski članci i nje
 11. **Verne: prilika je došla izvana, a demo je izazvao bijes.** Verne je osnovan 2019., a prvu ideju potaknuli su pozivi na konferencije. Prezentacija prototipa s daljinskim upravljanjem izazvala je bijes medija. On brani da je to vizija korisničkog iskustva. Lekcija: pokazivanje cilja nije prevara ako investitori znaju što gledaju, ali javni rokovi se naplaćuju. (S024, S030, S041)
 
 12. **Previše stvari odjednom.** Odvojio se od vođenja Rimac Technologyja i Vernea i sad je potpuno na Bugatti Rimcu. Podjela na tri tvrtke donijela je stotine ugovora među kolegama i revizor nije mogao zaključiti godinu. "Pa možda sam se rastegao na previše stvari." (S031) Lekcija: širenje košta kulturu i brzinu, ograniči se na dvije stvari. (S011, S028, S031, S021)
+
+13. **Batman: predaja Rimac Technologyja (2026.).** Nakon 16 godina predaje mjesto CEO-a Nurdinu Pitareviću jer je tvrtku vodio bolje od njega, a sam ostaje na Bugatti Rimcu kao CEO i CTO. Za sebe ne nalazi titulu: "But I don't take myself too seriously so, Batman it is." (S059) Lekcija: osnivač koji ne pušta postaje usko grlo. (S059, S031)
+
+14. **"Beskorisni auto" i hejteri (2022.).** Na prezir prema hiperautu odgovara popisom: 2000 radnih mjesta, 830 milijuna eura kapitala, 400 stranih stručnjaka, rasprodan kampus. U istoj objavi priznaje promašene rokove. "Briga me za ostale, mrzite i pljujte koliko želite." (S051) Lekcija: izlog se mjeri onim što je doveo, ne komadima. (S051)
+
+15. **Teta Sanja i Kennedyjev čistač (2023.).** Čistačicu nakon 10 godina ispraća švedskim stolom i vožnjom u Neveri, i podsjeća na čistača koji je Kennedyju rekao da pomaže poslati čovjeka na Mjesec. Lekcija: svaki posao je dio istog cilja, a kultura se pokazuje javno. (S055, S025)
+
+16. **Gubitaš koji više nije (2026.).** Kad Porsche prodaje udio, javnost kaže da je prodao gubitaša. On objavljuje preliminarnu dobit od 114 milijuna eura bez potpora i proziva FINA-u, pa objavu briše dan kasnije. Lekcija za vijeće: brojka kao oružje radi samo kad je revidirana i potpuna. (S044, S045)
+
+17. **Na listi poreznih dužnika, a država duguje njemu (2026.).** Objavi porezno rješenje i izvode, Carina prizna grešku u algoritmu, on prihvati ispriku jednom rečenicom: "Greške se događaju, isprika prihvaćena" (S047). Lekcija: dokument umjesto rasprave, pa zatvori temu. (S046, S047)

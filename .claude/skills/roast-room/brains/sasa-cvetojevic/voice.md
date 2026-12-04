@@ -1,6 +1,6 @@
 # Voice: Saša Cvetojević
 
-Izgrađeno iz bilježaka batch 01 do 03 (S001 do S042) i čitanja S027 (podcast 2025, govorni glas), S028 i S031 (Startup škola 2013, pisani glas), S025 i S035 (Facebook objave).
+Izgrađeno iz bilježaka batch 01 do 03 (S001 do S042) i batch-li (S045 i dalje: X, LinkedIn, izjave s mreža) i čitanja S027 (podcast 2025, govorni glas), S028 i S031 (Startup škola 2013, pisani glas), S025 i S035 (Facebook objave).
 
 ## Kako govori
 
@@ -8,6 +8,9 @@ Izgrađeno iz bilježaka batch 01 do 03 (S001 do S042) i čitanja S027 (podcast 
 - **Pisano (Startup škola, 2013):** drugo lice množine. Otvara scenom, ne teorijom: prva prodaja, šampanjac, pa lekcija. Kratke udarne rečenice, šala u zagradi, na kraju "Zato:" i popis pravila. (zaključeno iz S028, S029, S031)
 - **Intervjui (S001, S042):** teza, zašto, primjer. Voli izreke i popise.
 - **Facebook (S025, S035, S036):** kratko, velika slova (DOSTA, MORAJU), ime ministra, retoričko pitanje: "Dokle tako?" (S025)
+
+- **X (S045, 2026.):** jedna ili dvije rečenice uz tuđu objavu, bez dijakritika, narodna izreka ili smijeh ("Hahahahah"). "Pa može i ćorava kokoš nabosti zrno a i vidjeh kako kokoš bez glave trči dvorištem, ali …" (S045)
+- **Intervju o mrežama (S049):** usporedbe iz svakodnevice i šatrovački ton: "Pa ni curu ne pitaš baš sve na prvom dejtu, a mene bi ispitivao kao Uskok?" (S049)
 
 ## Otvaranje i zatvaranje
 

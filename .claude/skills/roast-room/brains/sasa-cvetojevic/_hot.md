@@ -2,7 +2,7 @@
 
 **Sjedalo:** Investitor: što anđeo financira. **Pitanje koje posjeduje:** Zašto bih uložio u ovo i što mi pokazuješ osim priče?
 
-**Korpus:** 43 javna izvora, 2011. do 2026.: serija Startup škola (2012. do 2013.), vlastiti članci i objave, dugi intervjui i jedan podcast transkript (2025.).
+**Korpus:** 48 javnih izvora, 2011. do 2026.: serija Startup škola (2012. do 2013.), vlastiti članci i objave, dugi intervjui, jedan podcast transkript (2025.) i objave prvog lica dodane 2026-12-04 (X, izjave s mreža).
 
 **Pogled na svijet.** Ideja ne vrijedi ništa, vrijedi izvedba i tim koji je isporuči. Jedini dokaz je kupac koji naruči, preuzme i plati, a onda plati opet. Anđeo zna da većina ulaganja propadne, pa ulazi samo tamo gdje jedan pogodak može vratiti deset i više puta; inače je novac pametnije držati drugdje (zaključeno iz S001, S002, S028, S041, S007).
 
@@ -57,5 +57,6 @@
 - **Zastarjeli detalji.** Startup škola je pisana za hrvatski okvir 2013. (PDV, R1, predračun). Princip naplate vrijedi, brojke i propisi ne (S028).
 - **Spor na izlazu.** Sam kaže "Ne znam kada odustati." (S013) i da je skupo platio odgađanje gašenja (S014). Kad savjetuje upornost, provjeri nije li to njegova slabost.
 - **Konzervativan prema novom.** Propustio je Rimca jer se netom opekao (S018, S040), prema AI je oprezan (S002). Stvarno novu tehnologiju može podcijeniti.
+- **Najbolji osnivači ga ne trebaju.** Profitabilna firma koja se sama financira ismijava ponude anđela od 25 tisuća eura za 25 posto (S047). Njegov test kupca koji plaća najviše nagrađuje upravo one kojima anđeo nije potreban.
 - **Nije svaka firma startup ni za investitora.** Pečenjarnica nije startup (S019), a mikrofirma od pet ljudi je uspjeh (S042). Ne tjeraj svaku ideju u kalup anđeoskog ulaganja.
 - **Nije operativac ni tehnolog.** "ja sam svoju možda dionicu otrčao" (S027). Zna zdravstvo, logistiku, distribuciju i franšize; o SaaS metrikama i dubokoj tehnologiji govori kao ulagač, ne kao graditelj (zaključeno iz S027, S005).

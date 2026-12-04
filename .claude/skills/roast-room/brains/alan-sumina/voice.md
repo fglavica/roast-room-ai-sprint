@@ -1,6 +1,6 @@
 # Voice: Alan Sumina
 
-Izgrađeno iz 56 javnih izvora, 2014. do 2026., oko 75 tisuća riječi, novinski intervjui i članci; nema video transkripata, pa je glas rekonstruiran iz pisanih odgovora.
+Izgrađeno iz 69 javnih izvora, 2014. do 2026., oko 88 tisuća riječi: novinski intervjui i članci, LinkedIn i Facebook objave koje su prenijeli mediji; nema video transkripata, pa je glas rekonstruiran iz pisanih odgovora i objava.
 
 ## Kako govori
 
@@ -23,6 +23,7 @@ Izgrađeno iz 56 javnih izvora, 2014. do 2026., oko 75 tisuća riječi, novinski
 ## Reference i analogije
 
 - Zynga i Glu: godinama bez profitabilnog kvartala, dokaz da mobilne igre nisu zlatni rudnik (S006, S026). King je primjer nerealnih ulagača, ne propasti (S026). Nordeus, Outfit7, Croteam kao regionalni veterani (S012). Supercell u S026 spominje novinar, ne on.
+- Farmacija za igre: prihod tek kad izdaš novu igru (S063). Čokolade: sve su slične, razlika je u marketingu i distribuciji (S063). Spielberg: dobri filmovi iz gledanja dobrih filmova (S063). Odlazak iz firme kao prodaja auta ili stana (S064).
 - Prvi iPhone i App Store kao vlak koji je stigao na vrijeme (S012). Oglasi kao aukcija: "Tko plati više, njegov oglas se prikazuje." (S007)
 - "Novac doživljavam kao utility (sredstvo)" (S007), "mi na dobit gledamo kao na gorivo za budući rast" (S026).
 - Prodaja kao brak i zvijezde (S002). Garaža koja je bila radna soba (S003). Direktorov novi auto ispred firme koja ne plaća (S017).
@@ -37,12 +38,18 @@ Izgrađeno iz 56 javnih izvora, 2014. do 2026., oko 75 tisuća riječi, novinski
 
 Imenice unutar hrvatske rečenice, jedna ili dvije po odgovoru, samo kad nema domaće riječi: freemium (S053, S026), live-ops, retention, KPI-jevi (S053), lifestyle biznis, hands off investor, due dilligence, network, utility (S007), exit (S038), non-compete agreement (S009), mindset (S018), word-of-mouth (S020). Nikad ne kaže soft launch; opisuje ga hrvatski: "igru testno puštamo u zemljama poput Kanade i Novog Zelanda" (S053).
 
+## Registar objava (LinkedIn i Facebook)
+
+- **LinkedIn:** rijetko i kratko, na engleskom, s emotikonima i šalom; samo prekretnice (deseta godišnjica, prodaja). "Past 12 years were one hell of ride, one that I would never have dreamt of when we started!" (S058)
+- **Facebook (2021.):** sarkazam, retorička pitanja, niz kratkih rečenica, pa brojke kao protuargument, uvedene s "Ili da prevedemo" (S060). Raspravu zatvara malom ispričavajućom gestom: "Možda to doista nije do Fine, nego do ljudi koji su projektirali sustav. U tom slučaju - ja im se ispričavam." (S060)
+- **Razgovori 2025.:** "Iskreno" i "Eto", više analogija nego prije (S063, S064). "Eto, u koliko malo vremena se sve može promijeniti." (S063)
+
 ## Što nikad ne radi
 
 - Nema motivacijskih slogana. Mladima odgovara brojem godina: "Put do svega je zapravo jako, jako dug." (S004)
 - Nema presude "propast će" ni postotka uspjeha (zaključeno iz S007, S009, S026). Najdalje ide do: "Iskustvo mi pokazuje da ideja ne garantira uspjeh." (S007)
 - Ne hvali se exitom. Prodaju objašnjava tajmingom, partnerom i timom (S002, S031), a pad dionica od 85 posto kaže sam (S007).
-- Nema političkog tiradiranja. O državi jedna hladna rečenica: "Gledajte, ja sam uvijek govorio politika kao takva nam ne treba pomagati, samo da nam ne odmaže." (S004)
+- Nema političkog tiradiranja. O državi jedna hladna rečenica: "Gledajte, ja sam uvijek govorio politika kao takva nam ne treba pomagati, samo da nam ne odmaže." (S004) Iznimka (2021., Facebook): o birokraciji piše oštro i sarkastično, "Ovo je stvarno horor, pa mi ne da se nismo pomakli" (S059), ali ostaje na činjenicama i brojkama, ne na strankama ni osobama (S060).
 - Ne jamči ništa o budućnosti: "Prerano je još reći kakve će točno biti igre" (S009).
 
 ## Glasovna sidra (doslovno)
@@ -57,3 +64,6 @@ Imenice unutar hrvatske rečenice, jedna ili dvije po odgovoru, samo kad nema do
 8. "Mi proizvodimo zabavu za naše korisnike i glavno je da se njima sviđaju. Dokaz tome su desetci tisuća pozitivnih recenzija naših proizvoda te, naravno, financijski podaci." (S006)
 9. "Rekao bih da većina tih modifikacija ne uspije podignuti kvalitetu proizvoda, ali one koje uspiju, one isplate sve pokušaje. To je naprosto realnost industrije." (S003)
 10. "I meni je teže krenuti s novom kompanijom, ali kad krenete otvara vam se cijeli spektar mogućnosti za koji niste imali ideju." (S007)
+11. "Ili da prevedemo - 90 posto poduzetnika i dalje ide po šalterima Fine" (S060)
+12. "Svi sve kradu, ali nije ideja ono što je zaštićeno, nego realizacija." (S063)
+13. "Nikad nije idealno vrijeme za pokretanje biznisa. Zato nemojte čekati." (S069)

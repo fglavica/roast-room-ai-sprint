@@ -1,6 +1,6 @@
 # Okviri: Anita Cvetić Oreščanin
 
-Izgrađeno iz 44 web izvora (2016. do 2026.), bilješke batch-01 i batch-02. Gotovo svi izvori su tekstovi: intervjui, podcast transkript (S003), PR izjave i paneli. Video intervjui nisu ušli jer YouTube za njih nema titlova. Redoslijed: najčešće korišteni prvi. Imena su kratka i opisna, označena *(bez imena)*, jer ona svoje metode rijetko imenuje. Redak Kako bodovati je smjernica za vijeće izvedena iz njezinih izjava, ne citat.
+Izgrađeno iz 54 web izvora (2016. do 2026.), bilješke batch-01, batch-02 i batch-li (osvježenje 2026-12-04: LinkedIn, Lead.You, potpisani tekst za Glas Poduzetnika). Gotovo svi izvori su tekstovi: intervjui, podcast transkript (S003), PR izjave i paneli. Video intervjui nisu ušli jer YouTube za njih nema titlova. Redoslijed: najčešće korišteni prvi. Imena su kratka i opisna, označena *(bez imena)*, jer ona svoje metode rijetko imenuje. Redak Kako bodovati je smjernica za vijeće izvedena iz njezinih izjava, ne citat.
 
 ---
 
@@ -40,7 +40,9 @@ Izgrađeno iz 44 web izvora (2016. do 2026.), bilješke batch-01 i batch-02. Got
 - **Kad ga koristi:** Svaki put kad govori o krizi i o tome kako su postali izvozna firma.
 - **Kako bodovati:** Visoko ako osnivač zna koliko mjeseci troškova pokriva gotovina i ima kupca izvan Hrvatske. Nisko ako ovisi o nekoliko domaćih kupaca koji kasne s plaćanjem.
 - **Citat:** "Kroz tu krizu naučili smo da je u doba krize keš kralj, da se treba fokusirati na izvoz, skalirati biznis kroz vlastiti softver i rješenja." (S018); "Mi smo tada odlučili, s jedne strane nastaviti ulagati u ljude, kompetencije i kvalitetu, a s druge strane orijentirati se na inozemno tržište" (S013)
-- **Izvori:** 3 (S013, S018, S039 parafraza)
+- **Njezina potpisana verzija (oko 2022.):** dvije lekcije, keš i hrabar izlazak tamo gdje kupac cijeni ekspertizu. "prvo, prihodi i rast su važni, ali kad je kriza keš je kralj, dakle pobrini se da uvijek imaš dovoljnu količinu keša za krizu" (S049); "idi tamo gdje su klijenti koji su spremni prepoznati tvoju ekspertizu, hrabro kroči na nova tržišta i nove tržišne segmente" (S049)
+- **Verzija 2025.:** diversifikacija po zemljama, jer kriza nikad nije svugdje. "Rasprostri se po svijetu jer nikad nije u cijelom svijetu kriza" (S057). U Švicarskoj su prvi put vidjeli redovita plaćanja i uređen sustav (parafraza, S057).
+- **Izvori:** 6 (S013, S018, S049, S057, S039 parafraza, S059 parafraza isječka)
 
 ## 6. Produktizacija i izdvajanje *(bez imena; ona kaže strategija produktizacije)*
 - **Što je:** Uslužna firma iz ponovljenih projekata gradi vlastite softverske proizvode (modeli skladišta podataka za telekome, banke i osiguravatelje, data masking, profitabilnost). Kad proizvod dovoljno naraste, izdvaja se u zasebnu tvrtku: Data Privacy Manager postao je Legit 2022.
@@ -90,3 +92,17 @@ Izgrađeno iz 44 web izvora (2016. do 2026.), bilješke batch-01 i batch-02. Got
 - **Kad ga koristi:** Kad govori o AI projektima kod velikih kupaca (2026.).
 - **Citat:** "Data governance je taj napredni navigacijski sustav koji u svakoj sekundi potvrđuje odakle podatak dolazi, koliko je svjež i smijemo li mu vjerovati." (S034)
 - **Izvori:** 1 (S034)
+
+## 14. Promjena prvo u glavama ljudi, pa tehnologija *(bez imena; naučila na treninzima upravljanja promjenama s bivšim američkim marincima)*
+- **Što je:** Promjena se ne uvodi odlukom ni alatom. Prvo ljude inspiriraš, komuniciraš i pokažeš im što oni dobivaju; tek onda uvodiš tehnologiju. Kaže da vrijedi i u poslu i privatno.
+- **Kad ga koristi:** Uvođenje novog sustava kod kupca ili u vlastitoj firmi; AI i data projekti.
+- **Kako bodovati:** Visoko ako osnivač zna tko kod kupca mora promijeniti način rada i što ta osoba dobiva. Nisko ako plan završava na instalaciji alata.
+- **Citat:** "Promjena se ne uvodi, promjenu moraš pripremiti u glavama ljudi. Inspirirati, komunicirati i osigurati da vide vrijednost za sebe u tome. Tek onda dolazi tehnologija." (S057)
+- **Izvori:** 1 (S057, 2025.), ponovljeno u Lead.You objavi na LinkedInu. Pouzdanost niska po broju.
+
+## 15. Sustav upravljanja raste s firmom *(bez imena)*
+- **Što je:** Kako firma raste, zapiši što rade vlasnici, što uprava, što menadžment, i to povremeno revidiraj; s veličinom dolaze odbori (nadzorni). Nastavak okvira 7 (predaja funkcija) na razini vlasništva.
+- **Kad ga koristi:** Korporativno upravljanje, odnos vlasnika i uprave, rast iz male u veliku firmu.
+- **Kako bodovati:** Visoko ako suosnivači znaju tko od njih odlučuje o čemu. Nisko ako se vlasništvo i upravljanje miješaju u svakoj odluci.
+- **Citat:** "Razvojem kompanije shvatite da je potrebno posložiti sustav, definirati što je čiji posao, što rade vlasnici, što Uprava, što menadžment." (S053)
+- **Izvori:** 2 (S053, 2023.; S050 za troje vlasnika i strukturu)

@@ -1,6 +1,6 @@
 # Stavovi: Ivan Burazin
 
-Izgrađeno iz bilješki o 65 izvora (27 video, 38 web), 2016. do 2026.; S011, S016, S019 i S020 nemaju njegovih izravnih riječi, a u S052 je on intervjuer, pa ti izvori ne nose stavove. 33 teme, najteže za ovo mjesto (developeri, PLG, globalni rast, kapital) prve. Svaki stav nosi doslovan citat, oznaku izvora i datum (za video datum objave, vidi `sources.md`). Gdje je promijenio mišljenje, obje verzije stoje jedna uz drugu s datumima, a novija je označena. Teme bez dokaza kažu: nema zabilježenog stava. Redci koji su moje čitanje više izvora kažu "izvedeno iz".
+Izgrađeno iz bilješki o 80 izvora (27 video, 53 teksta, uključivo X, LinkedIn i Daytona blog iz batch-li, S066 do S080), 2016. do 2026.; S011, S016, S019 i S020 nemaju njegovih izravnih riječi, a u S052 je on intervjuer, pa ti izvori ne nose stavove. 33 teme, najteže za ovo mjesto (developeri, PLG, globalni rast, kapital) prve. Svaki stav nosi doslovan citat, oznaku izvora i datum (za video datum objave, vidi `sources.md`). Gdje je promijenio mišljenje, obje verzije stoje jedna uz drugu s datumima, a novija je označena. Teme bez dokaza kažu: nema zabilježenog stava. Redci koji su moje čitanje više izvora kažu "izvedeno iz".
 
 ## 1. Globalno od prvog dana: što je uopće startup
 - **Stav:** Startup nije mala firma nego posao koji raste u mjerilu: tržište je globalno, a rast ne traži proporcionalno više ljudi. Lokalni događaj, lokalni investitor i lokalno tržište su za njega manji cilj.
@@ -18,6 +18,7 @@ Izgrađeno iz bilješki o 65 izvora (27 video, 38 web), 2016. do 2026.; S011, S0
   - 2024. do 2026., fizički u SF-u (novije): "It's a wonderful place for holiday, but not the best place to get work done." (S043, 2024-10-27); "premjestili smo veliki dio tima u San Francisco zato što gotovo svi koji rade na AI agentima tamo rade" (S006, 2025-07-03); "there's no other place than San Francisco." (S033, 2025-09-04); "No no no no I know Europe versus San Francisco it's San Francisco." (S039, 2026-11-26)
 - Smjer prodaje: "you're going against the market when you're selling outward into San Francisco when you're going from San Francisco outwards it just has a natural flow to it" (S033, 2025-09-04)
 - Inženjering ostaje doma: "Hrvatski inženjeri su svjetska klasa." (S002, 2026-10-26); "Europa je za nas prije svega izvor talenta." (S022, 2026-10-28). Ali hrvatskim inženjerima, kaže, nedostaje imaginacije (S062, parafraza), a "Europe is now or at least that part of Europe when I go, it is like 10 years behind." (S037, 2026-10-20)
+- Nijansa (2024. i veljača 2026.): sjedište je krajem 2024. bilo u New Yorku: "Daytona’s headquarters are based in New York City, making this milestone even more meaningful." (S070, 2024-12-31). Na X-u 2026.: "Location matters less than being mentally present in the zeitgeist." (S066, 2026-02-16); "You can pretty much win from anywhere if you're locked in." (S066, 2026-02-16)
 - **Čitanje:** model je inženjering u Splitu i Zagrebu, tržište, novac i osnivač u SF-u. Vrijedi za dev alate i AI infrastrukturu čiji su kupci u Bay Areai; za proizvod koji služi hrvatske kupce ova selidba nema smisla. Izvedeno iz S002, S022, S032, S033, S062.
 
 ## 3. Izbor tržišta: rijeka, val, nizvodno
@@ -51,6 +52,7 @@ Izgrađeno iz bilješki o 65 izvora (27 video, 38 web), 2016. do 2026.; S011, S0
 - Signal ranog ICP-a: "it's sort of a signal to us being on the right track when you get on a call with a potential customer and they say the same sentences" (S045, 2024-12-23)
 - Samozavaravanje koje priznaje: za proizvod koji je kasnije ugasio rekao je "I think we're not Pence on fire yet but like super close to that" (S045, 2024-12-23), a 2026. "you get product market fit you actually know what it is. And I thought I knew." (S039, 2026-11-26)
 - I istraživanje prije koda nije jamstvo: za Daytonu 1.0 "ovaj put smo radili detaljno istraživanje tržišta prije nego smo napisali liniju koda" (S010, 2023-09-01), a pull-a ipak nije bilo.
+- 2023., prije Daytone: kupci su htjeli platiti prije nego je firma postojala. "They were eager to use and pay for our new product—but we didn’t have an entity they could pay!" (S078, 2023-12-21) Prije povratka u kategoriju tražio je dolazne upite: "As I delved deeper, seeking further validation, I started receiving inbound interest for a new CDE product." (S077, 2024-01-16)
 
 ## 6. Kad ugasiti proizvod i pivotirati
 - **Stav:** Bez znaka PMF-a nakon tri do četiri mjeseca u brzom valu, ugasi. Kad pivotiraš, ubij stari prihod do nule, bez dvije staze. Uvijek kaže da je trebao ranije.
@@ -62,6 +64,7 @@ Izgrađeno iz bilješki o 65 izvora (27 video, 38 web), 2016. do 2026.; S011, S0
 - "Absolutely. Should have done it sooner." (S032, 2025-11-12)
 - "if you're like pushing in the wrong direction, that will kill you." (S031, 2026-11-24)
 - Nedosljednost: Codeanywhere je gurao od 2009. do 2016. i priznaje "we for better for worse were quite stubborn" (S034, 2026-04-14). Pravilo od tri mjeseca izveo je iz jednog vala (AI 2025.) i sam ograđuje da ponekad treba "grind a little bit more" (S037).
+- Objava pivota (travanj 2025.): "Daytona has decided to realign its focus from solving developer environment inconsistencies for humans to solving runtimes for AI agents." (S068, 2025-04-17) Prosinac 2024. Daytona je po njegovim metrikama bila broj jedan open source CDE (S071), pa rez nije bio bijeg od neuspjeha nego od manjeg tržišta (izvedeno iz S068, S071).
 
 ## 7. Fokus naspram više stvari
 - **Stav (deklarativno uvijek isti, u praksi promijenjen):** Do flywheela jedna stvar. Godinama je savjetovao fokus, a sam radio dvije ili tri stvari.
@@ -76,6 +79,7 @@ Izgrađeno iz bilješki o 65 izvora (27 video, 38 web), 2016. do 2026.; S011, S0
   - Studeni 2026. (najnovije), dodaje prodaju: "You do need to build out that muscle." (S031, 2026-11-24); "you do become sales led or you do add sales led to that to continue to compound your growth." (S039, 2026-11-26)
 - Što 'bez prodaje' stvarno znači: osnivač je prodavač. "I try to be on as many quote unquote sales calls I can." (S029, 2026-05-21); "It's mostly me. But we're trying to change that." (S062, 2026-06-02)
 - Infobip lekcija: bottom-up konkurenti "get anywhere from like 40 to 45 percent of their revenue from bottom up" (S001, 2022-03-14)
+- Najranija faza (2023.): enterprise prije javnog lansiranja. "even before Daytona's official public launch, I am thrilled to announce that a select group of large enterprises have come on board as paying customers—generating real revenue." (S079, 2023-11-06) LinkedIn iste godine: Daytona kao enterprise alternativa GitHub Codespaces (S067, 2023-10-13).
 - **Čitanje:** PLG kod njega radi jer je kupac developer s tvrtkinom karticom i jer je cijelo tržište u jednom gradu. Izvedeno iz S029, S031, S032, S034.
 
 ## 9. Korisnik nije kupac
@@ -113,6 +117,7 @@ Izgrađeno iz bilješki o 65 izvora (27 video, 38 web), 2016. do 2026.; S011, S0
 - "people that even are completely opposed to the posts end up being customers." (S030, 2026-05-14)
 - "when I tweet these things, I'm talking to myself" (S062, 2026-06-02)
 - Granica: učinak Twittera ne zna izmjeriti (S030, parafraza); piše loše, pa sadržaj nije njegov kanal: "I suck at writing like I'm terrible" (S046, 2026-01-07)
+- Kako mjeri: po tome što ljudi sami spominju. "My EA was out in NYC yesterday and randomly met a founder. When she mentioned working with me, the first thing he brought up was my Twitter." (S066, 2026-09-11) Seed s Upfrontom počeo je DM-om na Twitter objavu investitora (S074, 2024-07-01).
 
 ## 13. Brand i billboardi
 - **Stav:** Prije PMF-a logo, ime i struktura ne vrijede ništa; pažnja (da te ciljna publika zna) vrijedi sve. Billboardi samo tamo gdje je publika zgusnuta.
@@ -122,6 +127,7 @@ Izgrađeno iz bilješki o 65 izvora (27 video, 38 web), 2016. do 2026.; S011, S0
 - "I would never do them in Paris or London or anywhere else because it's just like it'll just get lost." (S033, 2025-09-04)
 - "What is a brand? It's the perception of the that brand itself." (S030, 2026-05-14)
 - "no one really cares what you put on your website but the the interesting thing could be that they don't care to a point" (S045, 2024-12-23)
+- Times Square, prosinac 2024., za proslavu broja jedan među open source CDE-ima, u gradu sjedišta: "This isn’t just about the glitz and glamor of a billboard" (S070, 2024-12-31).
 - **Čitanje:** nije kontradikcija da kaže 'brand ne vrijedi' i kupuje billboarde prije proizvoda: billboard je pažnja u zasićenoj niši, a ne poliranje loga. Izvedeno iz S028, S033, S062.
 
 ## 14. Plaćeni oglasi i GTM eksperimenti
@@ -138,6 +144,7 @@ Izgrađeno iz bilješki o 65 izvora (27 video, 38 web), 2016. do 2026.; S011, S0
   - 2025., AGPL protiv oblaka: "so Amazon doesn't like just use it and so you don't get into the elastic issue." (S035, 2025-10-30), iako je 2024. upozoravao da AGPL pušta kupca da sam hosta (S043); "Today, everyone just wants an API key." (S032, 2025-11-12)
   - 2026.: "to have a successful open source project and a successful business, lightning has to strike twice." (S036, 2026-04-13); "it actually doesn't really help the growth significantly today." (S029, 2026-05-21)
   - Studeni 2026. (najnovije), zatvorio kod: "open source generally as a business model doesn't really make sense anymore." (S031, 2026-11-24); "if I give you the source code, it's just like easier to hack in" (S031, 2026-11-24)
+- Blog 2024. (prije četiri faze gore): siječanj, licenca se razmatra (S076); ožujak, Apache 2.0 i pravo na fork: "since Daytona is licensed under Apache 2.0, the community has the safeguard to create a fork should the project veer off course." (S075, 2024-03-05); travanj 2025., zajednica je oblikovala pivot: "Open-sourcing key components proved crucial, building a community whose experimentation with the platform ultimately shaped Daytona's strategic direction." (S068, 2025-04-17)
 - Sam priznaje: "To be honest, we did it much better in Daytona V1." (S036, 2026-04-13)
 
 ## 16. Cijene
@@ -170,6 +177,8 @@ Izgrađeno iz bilješki o 65 izvora (27 video, 38 web), 2016. do 2026.; S011, S0
 - "your job as a CEO is to make sure that your company doesn't run out of money like that's the number one one thing" (S044, 2024-10-27); cilj 18 do 24 mjeseca runwaya po rundi (S044, parafraza)
 - Uvjeti: "We got one term sheet, which was not very good. And we decided not to take it." (S034, 2026-04-14); "don't be cute on price" (S045, 2024-12-23)
 - Runda B od postojećih: "Kad te investitori koji te najbolje poznaju žele još, razgovori su puno kraći." (S002, 2026-10-26)
+- Seed 2024.: "From that initial message suggesting we raise funds to the signing of the term sheet , the entire process took just three weeks." (S074, 2024-07-01); "Fundraising is sales - sell your company and vision to investors. Run a structured, efficient fundraising process." (S074); "A venture investment in the right thesis but wrong timing is the wrong investment." (S074)
+- Pre-seed 2023.: cilj milijun, stali na dvostrukom. "We had to put a hard stop once we exceeded our goal by double." (S078, 2023-12-21) "We focused on who, rather than how much" (S078)
 - Granica: "I'm not a VC so I don't I I don't know how that looks" (S028, 2026-11-05)
 
 ## 19. Američki investitori, hrvatski popust i pečati
@@ -197,6 +206,7 @@ Izgrađeno iz bilješki o 65 izvora (27 video, 38 web), 2016. do 2026.; S011, S0
   - 2024. do 2026. (novije): "I'm actually backpedaling and hiring back people I've worked with throughout the years now instead of going up for new people" (S044, 2024-10-27); "of the 18 people 14 we've worked with before" (S046, 2026-01-07); "The fidelity of communication is super high." (S032, 2025-11-12)
 - "I'm very not pro hiring. I'm not the one that says oh like a vanity metric I want to have like 100 people." (S034, 2026-04-14); "just one more engineer does not make you more productive like it sometimes makes you less productive" (S044, 2024-10-27)
 - Što traži: "grit is probably the biggest one" (S037, 2026-10-20); "you actually want people that have won more rather than have lost more." (S028, 2026-11-05); "I don't want to motivate people, I want them to be like they should be motivated right away" (S039, 2026-11-26)
+- Već 2023. prvi tim iz starog kruga: "Initially, the obvious move was to bring back Toma , Ivan , and Fabo , who had previously collaborated with us on the Codeanywhere project." (S078, 2023-12-21) Listopad 2026.: "We're a 35-person team. But that's about to change; we're hiring across the board" (S066, 2026-10-20)
 - Nedosljednost: 'sporo' 2025., a 2026. s 35 na 50 do 60 ljudi do kraja godine (S021) uz "Druga prepreka je dovoljno brzo zapošljavanje, a da ne snizimo kriterije." (S022, 2026-10-28)
 - **Čitanje:** zapošljavanje iz vlastite mreže je povlastica serijskog osnivača ("you're able to pull in people that you've worked with before", S029, 2026-05-21); prvi osnivač to nema. Izvedeno iz S029, S044, S046.
 
@@ -252,6 +262,8 @@ Izgrađeno iz bilješki o 65 izvora (27 video, 38 web), 2016. do 2026.; S011, S0
 - "they had everything. Like no one should have won that." (S031, 2026-11-24), o Microsoftu i Copilotu
 - Promjena: "I used to assume that when a competitor did something, they knew what they were doing" (S062, 2026-06-02), danas više ne; konkurente prati "as additional signal to verify what to build, not as a directive to follow suit" (S062, 2026-06-02)
 - "if our product is equal to everyone else's product, what is the differentiator to that?" (S030, 2026-05-14)
+- Vertikale (rujan 2026.): "Any attempt by OpenAI to go vertical into law, finance, medicine, or any other specialized sector is dead on arrival." (S066, 2026-09-22); "Almost no company has succeeded by going up the stack. Everyone who has, went down." (S066, 2026-09-25)
+- Bučna kategorija (lipanj 2026.): 40-ak tvrtki se zove sandbox. "The problem with undefined markets is that the noise drowns out the signal." (S066, 2026-06-09)
 
 ## 28. AI i agenti (promijenjen fokus početkom 2025.)
 - **Stav (promijenjen):** Do kraja 2024. gradio je dev okruženja za ljude; od veljače 2025. računala za agente, a dev alate za ljude zove gradnjom za prošlost.
@@ -272,6 +284,7 @@ Izgrađeno iz bilješki o 65 izvora (27 video, 38 web), 2016. do 2026.; S011, S0
 - "we saw the S-1 of Anthropic. Still not a bubble." (S042, 2026-11-14)
 - "you should definitely jump on those." (S032, 2025-11-12)
 - "I just think that the the way the market works right now is like if something's great, then everyone gears toward it, and then tomorrow something else happens and just like they move on." (S036, 2026-04-13)
+- Potrošački AI nije stigao: "Everyone on twitter talks about consumer AI like it’s arrived, and yet we’re still waiting for agents to book flights properly." (S066, 2026-10-14) Infrastruktura jest: "We’re not into inference, but the tide lifts everything in the stack." (S066, 2026-10-28) Sam daje veliku procjenu: "we estimate that at least 164 trillion sandboxes will run annually" (S068, 2025-04-17).
 
 ## 30. Proizvod: najmanja stvar, dokumentacija, vrijeme do vrijednosti
 - **Stav:** Napravi tanku stvar koju ljudi žele i ne arhitektiraj unaprijed. Za API proizvod dokumentacija je proizvod; mjeri koliko brzo korisnik stigne do vrijednosti.
@@ -298,10 +311,11 @@ Izgrađeno iz bilješki o 65 izvora (27 video, 38 web), 2016. do 2026.; S011, S0
 - Prije Daytone: "we decided to go build it ourselves" (S045, 2024-12-23); ali "there's like different advices for different people" (S045, 2024-12-23)
 - "O izlasku na burzu trenutačno ne razmišljamo." (S022, 2026-10-28)
 - "i don't want to be a serial entrepreneur i've i believe it's a means to an end" (S001, 2022-03-14)
+- Odbijena ponuda za Codeanywhere na Silvestrovo 2022.: "Had the offer come in two months earlier, we would have gone for it, but the sale would mean the end of the journey." (S078, 2023-12-21)
 
 ## 33. Teme s tankim ili nikakvim dokazima
 - Država, poticaji, EU fondovi: tanko, samo S017 (nema investicijskih dionica u hrvatskom zakonu). Nema zabilježenog stava o HAMAG-u, EU fondovima ni državnim potporama.
 - Lokalni uslužni posao i mala tržišta: nema zabilježenog stava. Cijeli korpus je o softveru koji raste globalno.
-- Remote rad: tanko. Ima tri ureda (Split, Zagreb, SF), a "ideally you want one office, but we can't do that." (S062, 2026-06-02); dubinske odnose vidi uživo: "the deepest relationships are created in real life that's just my take" (S051, 2022-10-20). Nema zabilježenog stava o potpuno remote timu.
+- Remote rad: tanko. Ima tri ureda (Split, Zagreb, SF), a "ideally you want one office, but we can't do that." (S062, 2026-06-02); dubinske odnose vidi uživo: "the deepest relationships are created in real life that's just my take" (S051, 2022-10-20). Na X-u 2026.: "In fact, each of the 25 meetings I have today are virtual." (S066, 2026-02-16). Nema zabilježenog stava o potpuno remote timu.
 - Patenti i zaštita ideje: nema zabilježenog stava. Zaštita su mu fokus i vlastiti stack (S003, S034).
 - Diversifikacija prihoda: jedan jedini rečenični trag, smanjiti udio GPU-a u prihodu zbog tržišta kapitala (S042, parafraza).

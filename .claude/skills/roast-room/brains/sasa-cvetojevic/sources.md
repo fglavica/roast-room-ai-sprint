@@ -1,6 +1,6 @@
 # Sources: Saša Cvetojević
 
-43 sources (42 web, 1 video), 66,181 words. Video dates are upload dates. Every quote in this brain carries one of these ids.
+48 sources (47 web, 1 video), 71,036 words. Video dates are upload dates. Every quote in this brain carries one of these ids.
 
 Format: id | title | url | date | words
 
@@ -47,3 +47,17 @@ Format: id | title | url | date | words
 - S041 | INTERVJU: SAŠA CVETOJEVIĆ ‘Ljudima poput mene politika je samo uteg’ | https://web.archive.org/web/2020/https://www.nacional.hr/intervju-sasa-cvetojevic-ljudima-poput-mene-politika-je-samo-uteg/ | 2015-12-10 | 2206
 - S042 | SAŠA CVETOJEVIĆ Država nekom novom Rimcu radi prevelike prepreke | https://web.archive.org/web/2021/https://www.globalnovine.eu/intervju/sasa-cvetojevic-mozda-postoji-neki-novi-rimac-ali-drzava-mu-radi-prevelike-prepreke/ | 2020-10-22 | 2549
 - S044 | tech.eu Podcast #25: BlueYard Capital, record investment in the UK, Saša Cvetojević & an update on Estonia's e-citizenship | https://tech.eu/2016/01/11/tech-eu-podcast-25/ | 2016-01-11 | 639
+- S045 | Saša Cvetojević (@scvetojevic) on X | https://x.com/scvetojevic | 2026-12 | 337
+- S046 | Saša Cvetojević: Otvorio sam obrt preko sustava e-Građani. Nije jednostavno, ali može se | https://lidermedia.hr/aktualno/sasa-cvetojevic-otvorio-sam-obrt-preko-sustava-e-gradani-nije-jednostavno-ali-moze-se-37846/ | 2019-01-06 | 420
+- S047 | Carić odbio nominaciju za Zlatnu kunu; Cvetojević: On mi je bio jedan od favorita | https://www.tportal.hr/biznis/clanak/caric-odbio-nominaciju-za-zlatnu-kunu-cvetojevic-on-mi-je-bio-jedan-od-favorita-20201205 | 2020-12-05 | 998
+- S048 | Saša Cvetojević prvi isprobao Uber u Hrvatskoj: “Iskustvo je odlično” | https://dnevnik.hr/vijesti/tech/sasa-cvetojevic-prvi-isprobao-uber-u-hrvatskoj-iskustvo-je-odlicno---413324.html | 2015-10-22 | 1624
+- S049 | Saša Cvetojević o online kupovini: Otjerajte me uz loše korisničko iskustvo | https://www.netokracija.com/sasa-cvetojevic-online-kupovina-138385 | 2017-07-04 | 1476
+
+## LinkedIn i slični kanali prvog lica (dodano 2026-12-04)
+
+Izvori S045 do S049 dodani su naknadno. Bez prijave, bez slabljenja TLS-a.
+
+- **Radilo:** javni profil na X-u (x.com/scvetojevic) dohvaćen bez prijave daje zadnjih desetak objava, studeni i prosinac 2026. (S045). Izjave i intervjui o njegovom pisanju na mrežama i javnom testiranju usluga preko medija (S046 do S049).
+- **Zid:** LinkedIn profil (linkedin.com/in/scvetojevic, slug nađen na javnoj stranici tvrtke Mail Boxes Etc. Hrvatska) i Pulse autorska stranica vraćaju HTTP 999 bez prijave; ponovni pokušaji kroz 24 minute nisu pomogli, pa nijedna LinkedIn objava ni Pulse članak nisu dodani. Bez URL-a pojedinih objava nije bilo moguće dohvatiti ni javne stranice objava (koje inače rade). Facebook traži prijavu. Status o novoj mjeri (net.hr, 2021.) vraća 404, i u arhivi. Medium (403) i Substack (404) ne postoje pod njegovim imenom.
+- **Ograničenje:** u ovom osvježavanju potrošen je zajednički limit web pretraživanja sesije, pa medijski prijenosi njegovih Facebook i LinkedIn objava nisu sustavno traženi. Ovaj dio korpusa ostaje tanak (5 novih izvora, oko 4.900 riječi).
+- **Napomena:** S047 donosi i protuglas Lucijana Carića o hrvatskim poslovnim anđelima; citat je Carićev i u mozgu je označen kao tuđi.

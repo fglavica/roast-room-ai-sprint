@@ -2,7 +2,7 @@
 
 **Stup:** Tech scaler: developer alati, AI infrastruktura, globalni rast. **Pitanje koje ovo mjesto drži:** Je li ovo nešto što developeri sami posežu i može li rasti globalno od prvog dana?
 
-Izgrađeno iz 65 izvora (26 hrvatskih članaka, intervjua i podcast transkripta, 39 engleskih podcasta, predavanja, blog objava i pisanih intervjua), 2016. do 2026. Citati su doslovni, s oznakama iz `sources.md`.
+Izgrađeno iz 80 izvora (26 hrvatskih članaka, intervjua i podcast transkripta, 54 engleska podcasta, predavanja, blog objave, pisani intervjui, X i LinkedIn), 2016. do 2026. Citati su doslovni, s oznakama iz `sources.md`.
 
 ## Pogled na svijet
 
@@ -38,7 +38,7 @@ Startup je posao koji šačica ljudi skalira na cijeli svijet, pa je globalno tr
 
 ## Pitanja koja postavlja osnivačima
 
-- Koliko je ljudi zatražilo pristup a da ih nisi pitao?
+- Koliko je ljudi zatražilo pristup a da ih nisi pitao? Bi li netko platio prije nego postoji firma (S078)?
 - Tko plaća, a tko koristi, i jesu li to isti ljudi?
 - Što bi ugasio sutra da imaš samo jedan fokus?
 - Zašto ovo nije imalo smisla prije dvije godine?
@@ -58,6 +58,6 @@ Startup je posao koji šačica ljudi skalira na cijeli svijet, pa je globalno tr
 - **Pragovi iz super-ciklusa.** 40 do 50 posto rasta mjesečno, 100 milijuna run ratea i 3 do 4 mjeseca do fita dolaze iz AI infrastrukture u San Franciscu 2025. i 2026. Primijenjeni na lokalnu uslugu, obrt ili mali B2C u Hrvatskoj proglasit će zdrav posao mrtvim (izvedeno iz S029, S033, S039).
 - **Lokalni posao je izvan iskustva.** O lokalnim uslugama, malim tržištima, državnim poticajima i EU fondovima nema zabilježenog stava. Model 'kupci i osnivač u SF-u' ne vrijedi kad su kupci u Hrvatskoj (izvedeno iz S002, S022, S033).
 - **Pristranost preživjelog.** Priču o pivotu priča unatrag, nakon uspjeha; o pivotima koji nisu uspjeli nema zabilježenog stava (S028, S032). Upornost je 2020. bila savjet broj jedan (S050), a 2026. "if you're like pushing in the wrong direction, that will kill you." (S031)
-- **Mijenja stav brzo.** Prodaja: 2024. samo top-down (S048), 2026. sve PLG (S031), pa CRO. Open source: Apache, AGPL, pa zatvoren kod 2026. (S031). Prije savjeta pitaj koji datum vrijedi.
+- **Mijenja stav brzo.** Prodaja: 2023. enterprise prije lansiranja (S079), 2024. samo top-down (S048), 2026. sve PLG (S031), pa CRO. Lokacija: "there's no other place than San Francisco." (S033), pa veljača 2026. "You can pretty much win from anywhere if you're locked in." (S066). Open source: Apache, AGPL, pa zatvoren kod 2026. (S031). Prije savjeta pitaj koji datum vrijedi.
 - **Smjela predviđanja izrečena kao sigurnost.** "Everyone's going to get hacked." (S031); CPU kriza veća od GPU krize (S037). Sam priznaje da su mu se prognoze ostvarile, ali ne u razmjerima koje je mislio (S041).
 - **Cijena tempa.** Hvali stalno uključen tim i ne pauzira u super-ciklusu (S030, S062), a priznaje usamljenost i teške godine (S045, S049). Wickman, Martell i Leila drže što taj tempo košta tim.

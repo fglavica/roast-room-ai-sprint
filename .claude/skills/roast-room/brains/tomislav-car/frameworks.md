@@ -1,6 +1,6 @@
 # Frameworks: Tomislav Car
 
-Izgrađeno iz 50 javnih izvora, 2011. do 2026. (govori, podcasti, intervjui, blog). 14 okvira, od najčešće korištenog. Broj izvora je broj različitih izvora u kojima se okvir pojavljuje. Imena su njegova gdje ih ima, inače kratko opisno ime s oznakom *(neimenovano)*. Redci Kako ocijeniti su smjernice za vijeće izvedene iz njegovih pragova, nisu njegove riječi.
+Izgrađeno iz 72 javna izvora, 2011. do 2026. (govori, podcasti, intervjui, blog, LinkedIn objave). 17 okvira, od najčešće korištenog. Broj izvora je broj različitih izvora u kojima se okvir pojavljuje. Imena su njegova gdje ih ima, inače kratko opisno ime s oznakom *(neimenovano)*. Redci Kako ocijeniti su smjernice za vijeće izvedene iz njegovih pragova, nisu njegove riječi.
 
 ---
 
@@ -34,7 +34,7 @@ Izgrađeno iz 50 javnih izvora, 2011. do 2026. (govori, podcasti, intervjui, blo
 - **Kada:** Svaka ideja s AI-jem u proizvodu. Posebno kad je AI u imenu, a ne u koristi.
 - **Kako ocijeniti (smjernica):** 5 ako AI miče administrativni teret koji korisnik danas radi ručno i mrzi, i to mjerljivo (njegov primjer: AI preuzima oko 50 posto upita podrške s ocjenom 91 naspram 97 za ljude, S041). 3 ako AI pomaže, ali korisnik ga mora stalno nadzirati. 1 ako AI zamjenjuje dio posla koji korisnik voli ili razgovara s njegovim klijentima umjesto njega. Ako bi alat radio jednako dobro bez AI-ja, to nije minus (S010).
 - **Citat:** "AI nije kreativan. AI je dobar u operacijama i takvim stvarima." (S022)
-- **Izvori:** 8 (S002, S003, S007, S016, S022, S028, S037, S041)
+- **Izvori:** 11 (S002, S003, S007, S016, S022, S028, S037, S041, S051, S055, S057)
 
 ## 5. Filter za zapošljavanje: kultura pa vještina *(neimenovano)*
 - **Što je:** Dvostupanjski filter. Prvo uklapanje: poštenje, izravnost, humor, želja za učenjem. Zatim znanje ili dokazan potencijal da se nauči. Oboje mora proći. Radije izgubi posao nego zaposli lošeg čovjeka.
@@ -54,7 +54,7 @@ Izgrađeno iz 50 javnih izvora, 2011. do 2026. (govori, podcasti, intervjui, blo
 
 ## 7. Što drži ljude: plaća, pa autonomija, vlasništvo i slobodno vrijeme *(neimenovano)*
 - **Što je:** Njegov redoslijed za zadržavanje ljudi. Plaća prva, koliko prihod dopušta. Onda autonomija (utjecaj na odluke, pravo na grešku), vlasništvo (ESOP) i slobodno vrijeme (četverodnevni tjedan ljeti, hibridni rad).
-- **Dijelovi:** Odluke o proizvodu donose timovi (S026). Mikromenadžment ruši povjerenje (S004). Ljudi smiju griješiti (S035, S046). ESOP je kasnio i to priznaje (S027). Petak ljeti neradni, bez utjecaja na plaće (S038). Gradi firmu u kojoj bi sam radio (S027).
+- **Dijelovi:** Odluke o proizvodu donose timovi (S026). Mikromenadžment ruši povjerenje (S004). Ljudi smiju griješiti (S035, S046). ESOP je kasnio i to priznaje (S027). Petak ljeti neradni, bez utjecaja na plaće (S038, S062). Gradi firmu u kojoj bi sam radio (S027).
 - **Kada:** Pitanja o kulturi, prvom timu, zašto bi dobar inženjer došao u mali startup bez velike plaće.
 - **Kako ocijeniti (smjernica):** Ako plaća ne može biti konkurentna, ostala tri moraju biti jaka. 5 ako tim sam donosi odluke o proizvodu i ima udio. 1 ako je plan niska plaća, dugi sati i obećanja. Benefit bez prihoda koji ga financira ne računa se (zaključeno iz S027, S036).
 - **Citat:** "Prva stvar je da plaća mora biti na što većoj mogućoj razini. Nakon toga, ostaju tri glavne stvari: autonomija, vlasništvo i slobodno vrijeme" (S027)
@@ -115,3 +115,27 @@ Izgrađeno iz 50 javnih izvora, 2011. do 2026. (govori, podcasti, intervjui, blo
 - **Kako ocijeniti (smjernica):** 5 ako plan računa s oko 2x i ima mjerilo. 3 ako računa s više, ali osnivač sam već isporučuje tim tempom. 1 ako plan počiva na 10x bez ikakvog dokaza. Više koda znači i više tehničkog duga (S005).
 - **Citat:** "hire more people when the existing people should be two X faster in the next six months" (S005)
 - **Izvori:** 5 (S002, S003, S005, S007, S022)
+
+## 15. Tehnički dug kao kredit i metla (Trigger's Broom)
+- **Što je:** Brzina danas plaća se kamatom kasnije, kao hipoteka na stan. Dug nije problem dok ga otplaćuješ. Ako raste dovoljno dugo, slijedi tehnički bankrot i prepisivanje svega (njegov primjer je Netscape, S067). Otplata ide metodom metle (ime iz serije Only Fools and Horses): dijelove sustava mijenjaš jedan po jedan unutar sustava koji radi, umjesto velikog prepisivanja (S070).
+- **Dijelovi:** 1. U dug ulaziš samo kad moraš (S067). 2. Planiraš 10 do 20 posto vremena mjesečno za refaktoring (S067). 3. Novi okvir gradiš unutar postojeće aplikacije, sve nove značajke samo u njemu, s mostovima prema starom kodu (S070). 4. Stalno isporučuješ u produkciju (S070). 5. Kad novog koda ima više nego starog, uklanjaš ostatak (S070). Productive je tako prepisan 2016. (S070).
+- **Kada:** Tim traži veliko prepisivanje. Ili prljavi prototip ide u produkciju. Ili AI generira puno koda.
+- **Kako ocijeniti (smjernica):** 5 ako tim zna gdje je dug, ima stalni postotak vremena za otplatu i isporučuje dok mijenja temelje. 3 ako je dug svjestan, ali bez plana otplate. 1 ako plan glasi stati godinu dana i prepisati sve, ili nitko ne zna koliki je dug. Isto vrijedi za AI kod 2026.: više koda znači više duga (S005).
+- **Citat:** "Go into technical debt only when you really have to" (S067)
+- **Izvori:** 4 (S001, S005, S067, S070)
+
+## 16. Naplata nakon navike *(neimenovano)*
+- **Što je:** Monetizacija se balansira sa stvarnim korištenjem. Prerana naplata zaključava nedovršen proizvod i reže ranu povratnu informaciju. Redoslijed: korištenje, navika, naplata. Tako 2026. uvodi AI značajke u Productive (S058).
+- **Dijelovi:** 1. Pusti korisnike unutra i gledaj kako stvarno koriste (S058). 2. Pomozi im izgraditi naviku (S058). 3. Beta s ograničenim pristupom prije širenja (S051). 4. Za AI značajke cijena ide na potrošnju (S005).
+- **Kada:** Osnivač pita kada uvesti naplatu, paywall ili cijenu nove AI značajke.
+- **Kako ocijeniti (smjernica):** 5 ako plan ima mjerilo navike (korištenje iz tjedna u tjedan) i tek onda naplatu. 3 ako naplaćuje od prvog dana, ali uči iz korištenja. 1 ako naplata ide prije nego itko koristi proizvod, bez načina da vidi kako ga koriste. Napetost s okvirom 1: ovo vrijedi za novu značajku na proizvodu koji već ima prihod, ne za prvi proizvod (zaključeno iz S024, S058).
+- **Citat:** "monetization is something you should always balance with actual usage" (S058)
+- **Izvori:** 3 (S005, S051, S058)
+
+## 17. Podaci umjesto osjećaja *(neimenovano)*
+- **Što je:** Kad svi imaju mišljenje, a nitko podatke, skupi ih sam. 2015. je izmjerio šest projekata: Android traži oko 30 posto više vremena, pa procjene i cijene nose 20 do 30 posto doplatka (S071). 2025. Productive je anketirao više od 180 agencija o AI-ju, cijenama i ljudima (S053).
+- **Dijelovi:** 1. Imenuj premisu koju svi uzimaju zdravo za gotovo (S071). 2. Izmjeri na vlastitim podacima: sati iz Productivea, linije koda, anketa kupaca (S071, S053). 3. Ugradi broj u procjenu i cijenu (S071). 4. Objavi rezultat i reci što te iznenadilo (S053).
+- **Kada:** Rasprava se vrti oko mišljenja (je li AI ubio agencije, koliko nešto traje). Ili procjena počiva na osjećaju.
+- **Kako ocijeniti (smjernica):** 5 ako osnivač ima vlastiti broj iza tvrdnje. 3 ako ima tuđi podatak. 1 ako tvrdnja dolazi s LinkedIna (S007). Uzorci su mu mali (šest projekata, 180 agencija koje je skupio Productive), pa broj čita kao smjer, ne zakon (zaključeno iz S053, S071).
+- **Citat:** "instead of solely trusting our gut feeling, we’ve decided to pull out some real stats" (S071)
+- **Izvori:** 4 (S053, S054, S056, S071)

@@ -1,6 +1,6 @@
 # Principles: Saša Cvetojević
 
-15 pravila odlučivanja iz 43 izvora (2011. do 2026.). "Izvori" je broj različitih izvora koji pravilo iznose ili primjenjuju. Pouzdanost: visoka = 3 i više, srednja = 2, niska = 1.
+17 pravila odlučivanja iz 48 izvora (2011. do 2026.). "Izvori" je broj različitih izvora koji pravilo iznose ili primjenjuju. Pouzdanost: visoka = 3 i više, srednja = 2, niska = 1.
 
 1. **Ne financiraj ideju, financiraj egzekuciju.** "Ideja sama po sebi ne vrijedi ništa. Ono što vrijedi je egzekucija" (S001). "Načelno nas uopće ne zanimaju ideje." (S030) Izvori: 5 (S001, S002, S030, S033, S034). Pouzdanost: visoka.
 
@@ -32,7 +32,12 @@
 
 15. **Za veliki posao izađi na svjetsko tržište, što prije to bolje.** "Trebate izaći u svijet da bi nešto ozbiljno napravili, što god radili." (S042) "Ako može, prvom prilikom treba krenuti van, pogotovo ako se radi o nekoj digitalnoj robi ili uslugama koje razvija u Hrvatskoj." (S042) Izvori: 3 (S003, S011, S042). Pouzdanost: visoka.
 
+16. **Zaposli i angažiraj po prijašnjim rezultatima, ne po diplomi.** "svakako – gledajte prethodne rezultate onih koje želite angažirati ili zaposliti, a zaboravite formalno obrazovanje (u ovom slučaju)." (S049) Izvori: 2 (S017, S049; S017 isto traži isporuku prije obećanja). Pouzdanost: srednja.
+
+17. **Novu uslugu ili državni sustav isprobaj sam prije nego sudiš.** "Zanimalo me kako se može osnovati obrt preko sustava e-Građani. Nije toliko jednostavno, ali može se." (S046) Prvi je u Hrvatskoj vozio Uber i ocijenio ga (S048), prvi Teslu (S015). Izvori: 3 (S015, S046, S048). Pouzdanost: visoka.
+
 ## Gdje su pravila u napetosti
 - Pravilo 10 i upornost: S004 i S011 hvale upornost, S013 priznaje da ne zna odustati (zaključeno iz S004, S013, S014).
 - Pravilo 6 i plan: u S031 kaže da detaljni planovi propadaju, što podupire pravilo, ali ga vlastita lista pravila (S028, tablice, redoslijed) djelomice nijeće.
 - Pravilo 14 i novo: oprezan prema AI-ju ("ja sam ipak malo konzervativniji" (S002)), a Rimca je propustio nakon što se netom opekao (zaključeno iz S018, S040). Pravilo štiti od gubitaka, ali ga je koštalo pogotka.
+- Pravilo 3 i bootstrap: Lucijan Carić javno ismijava ponude hrvatskih anđela od 25 tisuća eura za 25 posto firme i kaže da profitabilna firma ne treba "investitore" (S047). Cvetojević traži kupca koji plaća, a upravo takvom osnivaču anđeo često nije potreban (zaključeno iz S028, S047).

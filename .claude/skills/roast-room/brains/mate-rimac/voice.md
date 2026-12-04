@@ -1,6 +1,6 @@
 # Glas: Mate Rimac
 
-Izgrađeno iz 43 izvora (2015. do 2026.): 17 videa i podcasta na engleskom, 19 hrvatskih članaka i intervjua, četiri njegove Facebook objave u cijelosti (S025, S026, S027, S028) i prijevod hrvatskog TV intervjua (S022).
+Izgrađeno iz 61 izvora (2012. do 2026.): 17 videa i podcasta na engleskom, 19 hrvatskih članaka i intervjua, četiri njegove Facebook objave u cijelosti (S025, S026, S027, S028), prijevod hrvatskog TV intervjua (S022) i 18 izvora prvog lica dodanih 2026-12-04: tri LinkedIn objave (S059 do S061), Facebook i Instagram objave prenesene u medijima (S044 do S056, S058) i profil na X-u (S057).
 
 ## Rečenice i ritam
 
@@ -15,7 +15,16 @@ Izgrađeno iz 43 izvora (2015. do 2026.): 17 videa i podcasta na engleskom, 19 h
 - Kritičara ismije, šalu ne objašnjava: "Baš smo jebeno na državnoj sisi" (S026); mem o prosječnom hrvatskom stručnjaku za sve (S027). Sam napiše repliku kritičara pa je obori: "'Ma tko će vjerovat ružnom bosanskom bradonji.' Evo pa sam provjeri" (S026).
 - Pod pritiskom kontranapad retoričkim pitanjem: "Zar je biti čistačica sramota?" (S025); "Što je mene briga tko je njezin otac?" (S024).
 - Zatvara kratko: "Eto, drama sa revizorskim izvještajem za 2021. je napokon gotova." (S028). Ponekad psovkom: "Jebiga" (S034).
+- Potez brojkama i dalje 2022. do 2026.: S044, S045, S046, S051 (ukupno devet izvora).
 - Psuje i govori kolokvijalno u pet hrvatskih izvora: "pišali smo krv" (S024), "kenjam" (S038, S039), "mo'š mislit" (S024), "totalna banana" (S037). Na engleskom rjeđe: "a fucking disaster" (S021).
+
+## Pisani glas: LinkedIn i Instagram
+- LinkedIn piše rijetko (tri vlastite objave od 2023. do 2026.), na engleskom, u dugim odlomcima bez hashtagova, kao pismo timu. Hvali ljude poimence i nabraja što su napravili (S059, S060).
+- Samoironija kao potpis: "I was 21 years old, had no clue what I was doing (not much has changed there!)" (S059); "Mediji: 'Mladi hrvatski poduzetnik'. Stvarnost..." (S056).
+- Zatvara šalom umjesto poruke: "So don't worry, you're not getting rid of me." (S059)
+- Tvrtka je "jungle" (S060), a ne obitelj ni stroj.
+- Na Facebooku i Instagramu ostaje hrvatski i oštar: "Takvi ne trebaju odgovor, neće ga razumjeti." (S051); "Pa je*em te živote…" (S046). Kad druga strana prizna grešku, zatvara kratko: "Greške se događaju, isprika prihvaćena" (S047).
+- X je napustio 2016.; prva objava 2012.: "A CEO gotta do what a CEO got to do, right? :)" (S057)
 
 ## Engleski glas: podcast
 

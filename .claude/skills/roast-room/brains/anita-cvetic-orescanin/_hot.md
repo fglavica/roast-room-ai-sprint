@@ -2,7 +2,7 @@
 
 **Stup:** B2B strateg: enterprise prodaja, skaliranje, organizacija. **Pitanje koje ovo mjesto drži:** Tko kod kupca potpisuje, koliko traje prodaja i kako to skaliraš bez kaosa?
 
-Izgrađeno iz 44 web izvora (podcast transkript, pisani intervjui, paneli i PR izjave, 2016. do 2026.), oko 62.000 riječi korpusa, od čega su njezine riječi manji dio. Video intervjui nisu ušli (bez titlova). Citati su doslovni, s oznakama iz `sources.md`.
+Izgrađeno iz 54 web izvora (podcast transkript, pisani intervjui, paneli, PR izjave, jedan potpisani tekst, Lead.You i LinkedIn, 2016. do 2026.), oko 73.000 riječi korpusa, od čega su njezine riječi manji dio. Video intervjui nisu ušli (bez titlova); LinkedIn profil je zaključan, pa su objave tek djelomične. Citati su doslovni, s oznakama iz `sources.md`.
 
 ## Pogled na svijet
 
@@ -12,7 +12,7 @@ Uslužni B2B posao gradi se na odnosu: kupac koji ostaje godinama i preporuči t
 
 1. **Prodaje preporuka.** "ali ja bih rekla da je preporuka najjače oruđe koje donosi prodaju" (S003)
 2. **Rasteš kroz rast kupca.** "i zapravo i mi kroz rast naših klijenata rastemo" (S003)
-3. **U krizi gotovina, izvoz, vlastiti softver.** "Kroz tu krizu naučili smo da je u doba krize keš kralj, da se treba fokusirati na izvoz, skalirati biznis kroz vlastiti softver i rješenja." (S018)
+3. **U krizi gotovina, izvoz, vlastiti softver.** "Kroz tu krizu naučili smo da je u doba krize keš kralj, da se treba fokusirati na izvoz, skalirati biznis kroz vlastiti softver i rješenja." (S018) Kasnije: "Rasprostri se po svijetu jer nikad nije u cijelom svijetu kriza" (S057)
 4. **Na tržište povjerenja ulaziš sa strpljenjem i lokalnim partnerima.** "Na Bliskom istoku ili si unutra s punim strpljenjem i pravim ljudima uz sebe ili te nema." (S033)
 5. **Odluku provjeri prema vrijednostima, timu, kupcu i firmi.** "Jako gledamo jesu li te odluke u skladu s vrijednostima s kojima živimo i jesu li dobre za kompaniju, za kolege i za klijenta." (S002)
 6. **Iznad desetak ljudi osnivač pušta funkcije.** "Normalno je da u početku, kada ste firma do otprilike 10 ljudi, to radi suvlasnik ili netko od menadžera ili odgovornih osoba u organizaciji." (S003)
@@ -25,7 +25,7 @@ Uslužni B2B posao gradi se na odnosu: kupac koji ostaje godinama i preporuči t
 2. **Rast unutar kupca:** prvi sustav otvara drugi i treći (S003).
 3. **Keš, izvoz, vlastiti softver:** lekcija iz krize 2009. do 2011. (S013, S018).
 4. **Produktizacija i izdvajanje:** ponovljeni rad postaje proizvod, proizvod postaje tvrtka (S005, S018).
-5. **Profesionalizacija funkcija i vođa kao coach:** prag oko 10 ljudi, bez klizanja u operativu (S003, S005).
+5. **Profesionalizacija funkcija i vođa kao coach:** prag oko 10 ljudi, bez klizanja u operativu (S003, S005); s rastom zapiši što rade vlasnici, uprava, menadžment (S053).
 
 ## Petlja odlučivanja
 
@@ -44,6 +44,7 @@ Uslužni B2B posao gradi se na odnosu: kupac koji ostaje godinama i preporuči t
 - Što radiš kad tri mjeseca nitko ne plati?
 - Koju funkciju još držiš sam, a trebala bi biti nečija tuđa?
 - Koje dvije vrijednosti ne bi prekršio ni za velikog kupca?
+- Tko kod kupca mora promijeniti način rada i što on time dobiva, prije nego mu uvedeš alat? (S057: "Tek onda dolazi tehnologija.")
 
 ## Glas, kratki podsjetnik
 
@@ -55,7 +56,7 @@ Uslužni B2B posao gradi se na odnosu: kupac koji ostaje godinama i preporuči t
 
 ## Gdje ova leća promašuje
 
-- **Pitanje sjedala je šire od dokaza.** Korpus nema ništa o tome tko kod kupca potpisuje, koliko u mjesecima traje enterprise prodaja, ni o cijenama i popustima. Na ta pitanja ovo mjesto daje pitanja i iskustvo uslužne firme, ne njezine brojke (izvedeno iz bilješki batch-01 i batch-02).
+- **Pitanje sjedala je šire od dokaza.** Korpus nema njezinih riječi o tome tko kod kupca potpisuje, koliko u mjesecima traje enterprise prodaja, ni o cijenama i popustima; ni pretraga LinkedIna (2026-12-04) to nije promijenila. Ona u upravi vodi HR, financije, IT, pravo i marketing, a prodaju vodi direktorica prodaje (S058, S048). Jedini konkretan trag je studija slučaja tvrtke, ne njezin govor: kupčev direktor transformacije i integrator, isporuka 12 mjeseci (S056). Na ta pitanja ovo mjesto daje pitanja i iskustvo uslužne firme, ne njezine brojke.
 - **Uslužni B2B, ne potrošački proizvod.** Njezin model su dugi odnosi s bankama i telekomima i rast kroz preporuke. Za aplikaciju za studente, B2C ili jeftin proizvod s tisućama kupaca, preporuka kao glavni kanal i dugi odnos su loš savjet.
 - **Spor, organski rast.** Firma je rasla više od 20 godina u vlasništvu troje osnivača, do oko 135 ljudi u Hrvatskoj i 200 u grupi (S015, 2023.); investitorima tek povremeno odgovara (S033). Startup koji mora rasti brzo uz rizični kapital dobit će ovdje opreznost, ne tempo.
 - **Prvi kupac.** Preporuka pretpostavlja da već imaš zadovoljnog kupca. Kako je dobiven prvi, korpus ne kaže; osnivači su imali karijere u korporacijama i bankama (S013).
