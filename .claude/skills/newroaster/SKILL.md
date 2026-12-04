@@ -67,7 +67,7 @@ Skip clips under about 10 minutes, fan compilations, reaction videos, and pieces
 node .claude/skills/newroaster/scripts/fetch.mjs <build> --list <build>/urls.txt
 ```
 
-Each source becomes `<build>/corpus/S001-<title>.md`, logged in `<build>/sources.json`. It prints `ok`, `skip`, `thin` (paywall or a JavaScript page), or `fail` per URL, then a manifest. YouTube uses yt-dlp when installed, otherwise YouTube's own captions. For local material the user gave you:
+Each source becomes `<build>/corpus/S001-<title>.md`, logged in `<build>/sources.json`. YouTube captions are English by default; for a person whose talks are in another language set `FETCH_LANGS=hr,en` (best language first) in front of the command. It prints `ok`, `skip`, `thin` (paywall or a JavaScript page), or `fail` per URL, then a manifest. YouTube uses yt-dlp when installed, otherwise YouTube's own captions. For local material the user gave you:
 
 ```bash
 node .claude/skills/newroaster/scripts/fetch.mjs <build> --add path/to/file.md --title "..." --date 2024-05-01

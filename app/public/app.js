@@ -1,12 +1,14 @@
 // Roast Room: the loop. Idea → assumptions ranked by risk → roast the riskiest → a test in your
 // language → locked until real evidence is uploaded → traffic light → next riskiest assumption.
 // The AI extracts, asks, designs and tags. It never turns a light green; only evidence does.
+import { createStage } from "./stage.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const STEPS = ["idea", "assumptions", "roast", "test", "locked", "light"];
+const STEPS = ["idea", "board", "room", "assumptions", "roast", "test", "locked", "light"];
+const RUNG_LABEL = { compliment: "kompliment", story: "priča iz prošlosti", workaround: "postojeće zaobilaženje", money_spent: "već potrošen novac", commitment: "obveza: termin, polog ili uplata" };
 const STORE = "roastroom:state:v1";
 
 const SAMPLES = [
@@ -24,6 +26,20 @@ const SAMPLES = [
   },
 ];
 
+const SEAT_HR = {
+  bezos: ["Strategija i odluke", "Je li ovo prava oklada i koliko je reverzibilna?"],
+  graham: ["Proizvod i startupi", "Žele li ljudi ovo stvarno i raste li?"],
+  hormozi: ["Ponuda, cijena i prodaja", "Hoće li ljudi platiti, koliko i kako zatvaramo prodaju?"],
+  garyvee: ["Marketing i pažnja", "Odakle dolazi pažnja i je li podcijenjena?"],
+  martell: ["Ljudi, zapošljavanje i vrijeme osnivača", "Tko ovo radi i koliko košta tvoj kalendar?"],
+  wickman: ["Operacije i skaliranje", "Može li posao raditi bez tebe koji ga držiš na okupu?"],
+  buffett: ["Novac i kapital", "Što ovo radi novcu, riziku i dugoročnoj vrijednosti?"],
+  naval: ["Poluga i bogatstvo", "Gradi li ovo polugu i vlasništvo ili samo iznajmljuje tvoje vrijeme?"],
+  sanchez: ["Kupnja i vođenje malih firmi", "Trebaš li ovo graditi ili kupiti nešto što već radi?"],
+  blakely: ["Potrošački proizvod i brend od nule", "Hoće li ga kupci voljeti toliko da ga prodaju umjesto tebe, bez vanjskog novca?"],
+  leila: ["Vodstvo i skaliranje timova", "Mogu li tvoj tim i tvoje vodstvo ovo iznijeti i tko se mora promijeniti?"],
+  musk: ["Prvi principi i brzina izvedbe", "Koje je pravo ograničenje i možemo li izbaciti korake i napraviti brže?"],
+};
 const TYPE_LABEL = { problem: "problem", customer: "kupac", pay: "spremnost platiti", channel: "kanal", feasibility: "izvedivost", other: "ostalo" };
 const KIND_LABEL = { interviews: "Razgovori o prošlom ponašanju", preorder: "Prednarudžbe ili polog", landing: "Prijave na landing stranicu", survey: "Anketa" };
 const STRENGTH_LABEL = { 4: "najjači test", 3: "jak test", 2: "slab test", 1: "najslabiji test" };
@@ -34,14 +50,19 @@ const BUSY = {
   questions: ["Slažem roast pitanja…", "Pitanja o onome što se već dogodilo, ne o onome što bi moglo."],
   test: ["Biram najjači test koji možeš napraviti u tjedan dana…", "Kriterij prolaza zapisujemo prije testa, ne poslije."],
   evaluate: ["Čitam dokaze…", "Svaki zaključak dobiva oznaku: podatak, AI procjena ili dokaz."],
+  board: ["Voditelj bira panel za tvoju ideju…", "Tko ima pravu leću za ovog kupca, ovu naplatu i ovaj kanal."],
 };
 
 const fresh = () => ({
   id: null, lang: "hr", idea: "", title: "", oneLiner: "", customer: "",
   assumptions: [], current: null, rounds: {}, log: [], step: "idea", show: 3, updated: null, config: null,
+  takes: [], councilId: null, board: [], recommended: [],
 });
 let state = fresh();
 let config = { runner: "demo", langs: [{ code: "hr", label: "Hrvatski" }] };
+let seats = [], board = [], stage = null, es = null;
+const short = (k) => stage?.byKey[k]?.short || k;
+const face = (k) => (stage ? `<img src="${stage.portrait(k)}" alt="${esc(short(k))}" title="${esc(stage.byKey[k]?.name || k)}">` : "");
 
 // ------------------------------------------------------------- boot
 async function boot() {
@@ -49,16 +70,28 @@ async function boot() {
     config = await fetch("/api/roast/config").then((r) => r.json());
   } catch { /* the UI still works for reading a saved session */ }
   const badge = $("#runner");
-  badge.textContent = config.runner === "api" ? `Claude · ${config.model || ""}`.trim() : "Demo način";
-  badge.className = `runner ${config.runner}`;
-  badge.title = config.runner === "api" ? "Sadržaj generira Claude preko API-ja." : "Nema API ključa: sadržaj dolazi iz demo primjera. Dodaj ANTHROPIC_API_KEY u .env za pravi roast.";
+  const names = { api: `Claude · ${config.model || ""}`.trim(), cli: `Claude Code · ${config.model || ""}`.trim(), demo: "Demo način" };
+  badge.textContent = names[config.runner] || "Demo način";
+  badge.className = `runner ${config.runner === "demo" ? "demo" : "api"}`;
+  badge.title = config.runner === "api" ? "Sadržaj generira Claude preko API-ja."
+    : config.runner === "cli" ? "Sadržaj generira Claude kroz Claude Code na ovom računalu, na tvoj plan."
+    : "Nema API ključa ni Claude Codea: sadržaj je proceduralni demo iz baze znanja.";
   const langSel = $("#lang");
   langSel.innerHTML = (config.langs || []).map((l) => `<option value="${esc(l.code)}">${esc(l.label)}</option>`).join("");
+  try {
+    const r = await fetch("/api/seats").then((x) => x.json());
+    seats = (r.seats || []).map((x) => (SEAT_HR[x.key] ? { ...x, pillar: SEAT_HR[x.key][0], question: SEAT_HR[x.key][1] } : x));
+    board = (config.board || r.board?.default || []).filter((k) => seats.some((s) => s.key === k));
+    if (!board.length) board = seats.slice(0, 7).map((s) => s.key);
+  } catch { seats = []; board = []; }
+  stage = createStage($("#stage"), { seats });
   load();
   langSel.value = state.lang;
   renderSamples();
   bind();
   render();
+  // a reload in the middle of the discussion picks the stream back up (the server replays it)
+  if (state.councilId && !state.assumptions.length && seats.length) attachCouncil(state.councilId);
 }
 
 function load() {
@@ -143,22 +176,27 @@ function furthest() {
 
 function go(step) {
   state.step = step;
+  const rail = step === "room" || step === "board" ? "assumptions" : step; // picking the board and the room are how step 2 gets made
   STEPS.forEach((s) => { const v = $(`#v-${s}`); if (v) v.hidden = s !== step; });
   const f = furthest();
   $$("#loop li").forEach((li, i) => {
     const s = li.dataset.step;
-    li.classList.toggle("active", s === step);
-    li.classList.toggle("done", i <= f && s !== step);
+    li.classList.toggle("active", s === rail);
+    li.classList.toggle("done", i <= f && s !== rail);
     li.classList.toggle("locked", i > f);
-    li.setAttribute("aria-current", s === step ? "step" : "false");
+    li.setAttribute("aria-current", s === rail ? "step" : "false");
   });
+  if (step === "room") requestAnimationFrame(() => stage?.layout());
   $("#work").scrollIntoView({ block: "start", behavior: "smooth" });
   save();
 }
 
 function render() {
   renderPanel();
+  if (state.step === "room" && !state.councilId) state.step = state.assumptions.length ? "assumptions" : "idea";
+  if (state.step === "board" && (!state.idea || !seats.length)) state.step = "idea";
   const step = state.step;
+  if (step === "board") renderBoard();
   if (step === "assumptions") renderAssumptions();
   if (step === "roast") renderRoast();
   if (step === "test") renderTest();
@@ -183,13 +221,143 @@ async function onIdea(e) {
     state = { ...fresh(), lang };
   }
   state.idea = idea;
+  state.assumptions = []; state.current = null; state.rounds = {}; state.log = []; state.id = null; state.takes = []; state.councilId = null;
+  if (!seats.length) return legacyAssumptions(); // no roster on this machine: skip the room
+  openBoard();
+}
+
+// ------------------------------------------------------------- step 1½: who sits at the table
+async function openBoard() {
   try {
-    const r = await api("assumptions", { idea, lang: state.lang }, "assumptions");
-    state.title = r.title; state.oneLiner = r.oneLiner; state.customer = r.customer;
-    state.assumptions = byRisk(r.assumptions).map((a) => ({ ...a, status: "untested" }));
-    state.current = null; state.rounds = {}; state.log = []; state.id = null;
+    const r = await api("board", { idea: state.idea, lang: state.lang }, "board");
+    state.recommended = (r.recommended || []).filter((x) => seats.some((s) => s.key === x.seat));
+    state.board = state.recommended.length ? state.recommended.map((x) => x.seat) : board.slice();
+  } catch (err) {
+    toast(err.message, true);
+    state.recommended = []; state.board = board.slice();
+  }
+  renderBoard(); go("board");
+}
+
+function renderBoard() {
+  const why = Object.fromEntries((state.recommended || []).map((x) => [x.seat, x.why]));
+  const on = new Set(state.board || []);
+  $("#bgrid").innerHTML = seats.map((s) => `
+    <label class="bcard ${on.has(s.key) ? "on" : "off"}" data-seat="${s.key}">
+      <img src="${stage.portrait(s.key)}" alt="">
+      <span><b>${esc(s.name)}</b><small>${esc(s.pillar)}</small><span class="bq">${esc(s.question || "")}</span>${why[s.key] ? `<span class="bw">${esc(why[s.key])}</span>` : ""}</span>
+      <input type="checkbox" ${on.has(s.key) ? "checked" : ""} aria-label="${esc(s.name)}">
+    </label>`).join("");
+  const n = on.size;
+  const c = $("#boardCount");
+  c.textContent = `${n}/9 za stolom`;
+  c.classList.toggle("max", n >= 9);
+  $("#boardGo").disabled = n < 3 || n > 9;
+  $("#boardGo").textContent = n < 3 ? "Odaberi bar 3" : `Pokreni raspravu (${n})`;
+}
+
+function toggleSeat(key, force) {
+  const on = new Set(state.board || []);
+  const want = force ?? !on.has(key);
+  if (want && on.size >= 9) { toast("Najviše 9 za stolom. Makni nekoga prvo.", true); renderBoard(); return; }
+  if (want) on.add(key); else on.delete(key);
+  state.board = seats.map((s) => s.key).filter((k) => on.has(k)); // keep roster order
+  renderBoard(); save();
+}
+
+async function startCouncil() {
+  const chosen = state.board?.length ? state.board : board;
+  try {
+    const r = await fetch("/api/roast/council", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ idea: state.idea, lang: state.lang, seats: chosen }) })
+      .then(async (x) => { const j = await x.json().catch(() => ({})); if (!x.ok) throw new Error(j.error || `Greška ${x.status}`); return j; });
+    state.councilId = r.id;
+    save();
+    attachCouncil(r.id);
+  } catch (err) { toast(err.message, true); }
+}
+
+// Without the panel (no roster, or the stream failed): the plain assumptions call.
+async function legacyAssumptions() {
+  try {
+    const r = await api("assumptions", { idea: state.idea, lang: state.lang }, "assumptions");
+    applyAssumptions(r);
     renderAssumptions(); renderPanel(); go("assumptions");
   } catch (err) { toast(err.message, true); }
+}
+
+function applyAssumptions(r) {
+  state.title = r.title; state.oneLiner = r.oneLiner; state.customer = r.customer;
+  state.assumptions = byRisk(r.assumptions).map((a) => ({ ...a, status: "untested" }));
+  if (Array.isArray(r.takes) && r.takes.length) state.takes = r.takes;
+  state.councilId = null;
+}
+
+// ------------------------------------------------------------- the room: the panel discusses the idea over SSE
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+function toAssumptions() { renderAssumptions(); renderPanel(); go("assumptions"); }
+
+function attachCouncil(id) {
+  go("room");
+  const table = state.board?.length ? state.board : board;
+  stage.seat(table); stage.live(true); stage.resume();
+  requestAnimationFrame(() => stage.layout());
+  stage.chairSays("Panel čita ideju", { dots: true, tag: "uživo" });
+  const pulse = document.querySelector(".room-head .pulse");
+  pulse.classList.add("on"); pulse.lastChild.textContent = "Uživo";
+  table.forEach((k) => stage.thinking(k, true));
+  state.takes = [];
+  const queue = [];
+  let playing = false, done = false, got = false;
+  if (es) es.close();
+  es = new EventSource(`/api/roast/council/${encodeURIComponent(id)}`);
+  es.onmessage = (m) => { let ev; try { ev = JSON.parse(m.data); } catch { return; } queue.push(ev); pump(); };
+  es.onerror = () => {
+    if (done || got) return;
+    es?.close(); es = null;
+    toast("Panel se nije javio. Nastavljam bez rasprave.", true);
+    legacyAssumptions();
+  };
+  async function pump() {
+    if (playing) return;
+    playing = true;
+    while (queue.length) {
+      const ev = queue.shift();
+      $("#queueInfo").textContent = queue.length ? `još ${queue.length}` : "";
+      if (ev.type === "phase") stage.chairSays(ev.label, { dots: true, tag: "uživo" });
+      else if (ev.type === "board" && Array.isArray(ev.seats) && ev.seats.length) {
+        state.board = ev.seats.filter((k) => stage.byKey[k]);
+        stage.seat(state.board); state.board.forEach((k) => stage.thinking(k, true));
+        requestAnimationFrame(() => stage.layout());
+      }
+      else if (ev.type === "seat_start") stage.thinking(ev.seat, true);
+      else if (ev.type === "seat") {
+        got = true;
+        state.takes.push({ seat: ev.seat, text: ev.text });
+        renderPanel();
+        await stage.speak(ev.seat, ev.text, { tag: stage.byKey[ev.seat]?.pillar || "", sub: ev.assumption?.text ? `Napao bih: ${esc(ev.assumption.text)}` : "" });
+      } else if (ev.type === "chair") {
+        got = true;
+        stage.chairSays(ev.text, { tag: "voditelj" });
+        await wait(stage.fast ? 0 : 1800);
+      } else if (ev.type === "assumptions") {
+        got = true; done = true;
+        applyAssumptions(ev);
+        save();
+        const top = byRisk(state.assumptions)[0];
+        stage.plate(`<p>Panel je složio ${state.assumptions.length} pretpostavki, rangiranih po riziku.<br>Najrizičnija: „${esc(top?.text || "")}”</p><div class="row"><button class="primary" type="button" id="toAssumptions">Vidi pretpostavke</button></div>`);
+        $("#toAssumptions")?.addEventListener("click", toAssumptions);
+        if (stage.fast) toAssumptions();
+      } else if (ev.type === "error") {
+        toast(ev.error || "Greška u panelu.", true);
+        if (!done) { done = true; legacyAssumptions(); }
+      } else if (ev.type === "end") {
+        es?.close(); es = null;
+        pulse.classList.remove("on"); pulse.lastChild.textContent = "Rasprava završena";
+        if (!done) { done = true; if (!state.assumptions.length) legacyAssumptions(); }
+      }
+    }
+    playing = false;
+  }
 }
 
 // ------------------------------------------------------------- step 2: assumptions
@@ -205,7 +373,8 @@ function renderAssumptions() {
       <div class="body">
         <div class="text">${esc(a.text)}</div>
         <div class="why">${esc(a.why)}</div>
-        <div class="meta"><span class="type">${esc(TYPE_LABEL[a.type] || a.type)}</span>${pill(a.status)}</div>
+        ${a.seats?.length ? `<div class="quote"><span class="faces">${a.seats.map(face).join("")}</span> ${a.quote?.text ? `<b>${esc(short(a.quote.seat))}:</b> „${esc(a.quote.text)}”` : esc(a.seats.map(short).join(", "))}</div>` : ""}
+        <div class="meta"><span class="type">${esc(TYPE_LABEL[a.type] || a.type)}</span>${pill(a.status)}${a.rules?.length ? `<span class="rules">${a.rules.map((x) => `<span class="rule">${esc(x)}</span>`).join("")}</span>` : ""}</div>
       </div>
       <div class="side">
         <div class="risk">
@@ -227,9 +396,9 @@ async function startRound(id) {
   const r = round(id);
   if (!r.questions) {
     try {
-      const j = await api("questions", { idea: state.idea, assumption: a, lang: state.lang }, "questions");
+      const j = await api("questions", { idea: state.idea, assumption: a, lang: state.lang, council: { takes: state.takes }, board }, "questions");
       r.questions = j.questions;
-      r.answers = j.questions.map((q) => ({ q: q.q, a: "" }));
+      r.answers = j.questions.map((q) => ({ ...q, a: "" })); // the grader wants the question's rule, eval, roast and lesson back
     } catch (err) { return toast(err.message, true); }
   }
   renderRoast(); renderPanel(); go("roast");
@@ -243,7 +412,7 @@ function renderRoast() {
   $("#rAssumption").textContent = a.text;
   $("#roastForm").innerHTML = (r.questions || []).map((q, i) => `
     <div class="q">
-      <span class="qn">PITANJE ${i + 1}</span>
+      <div class="qtop"><span class="qn">PITANJE ${i + 1}${q.rule ? ` <span class="rule">${esc(q.rule)}</span>` : ""}</span>${q.seat && stage?.byKey[q.seat] ? `<span class="who">${face(q.seat)}<span>pita <b>${esc(short(q.seat))}</b></span></span>` : ""}</div>
       <label>
         <span class="qt">${esc(q.q)}</span>
         <span class="qw">${esc(q.why)}</span>
@@ -258,8 +427,8 @@ async function onRoastGo() {
   $$("#roastForm textarea").forEach((t) => { r.answers[Number(t.dataset.i)].a = t.value.trim(); });
   if (!r.answers.some((x) => x.a)) return toast("Odgovori bar na jedno pitanje. „Ne znam” je valjan odgovor.", true);
   try {
-    const j = await api("test", { idea: state.idea, assumption: a, answers: r.answers, lang: state.lang }, "test");
-    r.known = j.known; r.test = j.test; r.result = null;
+    const j = await api("test", { idea: state.idea, assumption: a, answers: r.answers, lang: state.lang, council: { takes: state.takes }, board }, "test");
+    r.known = j.known; r.test = j.test; r.graded = j.graded || null; r.overall = j.overall || null; r.result = null;
     renderTest(); go("test");
   } catch (err) { toast(err.message, true); }
 }
@@ -271,16 +440,36 @@ function renderTest() {
   const t = r.test; if (!t) return;
   $("#tTitle").textContent = t.title;
   $("#tAssumption").textContent = a.text;
-  $("#known").innerHTML = `
-    <h3>Što tvoji odgovori stvarno pokazuju</h3>
-    <ul>${(r.known || []).map((k) => `<li>${tag(k.tag)}<span>${esc(k.text)}</span></li>`).join("")}</ul>`;
+  const g = r.graded || [];
+  if (g.length) {
+    const sc = (n) => `<span class="score ${n <= 1 ? "low" : n === 2 ? "mid" : ""}">${[1, 2, 3].map((i) => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}<small>${n}/3</small></span>`;
+    const chips = (list) => (list || []).map((x) => `<span class="rule">${esc(x)}</span>`).join("");
+    $("#known").innerHTML = `
+      <h3>Roast tvojih odgovora</h3>
+      ${r.overall ? `<div class="overall"><span class="n">${esc(String(r.overall.score ?? ""))}<small>/3</small></span><span>${esc(r.overall.summary || "")}</span>${r.overall.flags?.length ? `<span class="rules">${chips(r.overall.flags)}</span>` : ""}</div>` : ""}
+      <div class="graded">${g.map((x) => `
+        <div class="gcard">
+          <div class="gtop"><span class="gq">${esc(x.q)}</span>${sc(Math.max(0, Math.min(3, Number(x.score) || 0)))}</div>
+          <div class="ga">„${esc(x.a || "—")}”</div>
+          ${x.read ? `<div class="gread">${esc(x.read)}</div>` : ""}
+          ${x.roast ? `<div class="roastline"><b>Roast</b>${esc(x.roast)}</div>` : ""}
+          ${x.lesson ? `<div class="lesson"><b>Lekcija:</b> ${esc(x.lesson)}</div>` : ""}
+          ${x.rule || x.flags?.length ? `<span class="rules">${x.rule ? `<span class="rule">${esc(x.rule)}</span>` : ""}${chips(x.flags)}</span>` : ""}
+        </div>`).join("")}</div>`;
+  } else {
+    $("#known").innerHTML = `
+      <h3>Što tvoji odgovori stvarno pokazuju</h3>
+      <ul>${(r.known || []).map((k) => `<li>${tag(k.tag)}<span>${esc(k.text)}</span></li>`).join("")}</ul>`;
+  }
   $("#testcard").innerHTML = `
     <div class="tc-head">
       <div><h3>Predloženi test</h3><h2>${esc(KIND_LABEL[t.kind] || t.kind)}</h2></div>
-      <div class="kind"><span class="k">Snaga dokaza</span>${bars(t.strength)}<small>${esc(STRENGTH_LABEL[t.strength] || "")}</small></div>
+      <div class="kind"><span class="k">Snaga dokaza</span>${bars(t.strength)}<small>${esc(STRENGTH_LABEL[t.strength] || "")}</small>${t.evidenceRung ? `<small>cilj: ${esc(RUNG_LABEL[t.evidenceRung] || t.evidenceRung)}</small>` : ""}</div>
     </div>
     <div class="tc-grid">
-      <div class="wide"><h3>Zašto baš ovaj test</h3><p>${esc(t.why)}</p></div>
+      <div class="wide"><h3>Zašto baš ovaj test ${t.rules?.length ? `<span class="rules">${t.rules.map((x) => `<span class="rule">${esc(x)}</span>`).join("")}</span>` : ""}</h3><p>${esc(t.why)}</p>
+        ${(t.proposedBy && stage?.byKey[t.proposedBy]) || t.boardNote ? `<div class="boardnote">${t.proposedBy && stage?.byKey[t.proposedBy] ? `<span class="who">${face(t.proposedBy)}<span>predlaže <b>${esc(short(t.proposedBy))}</b></span></span>` : ""}${t.boardNote ? `<span>${esc(t.boardNote)}</span>` : ""}</div>` : ""}
+      </div>
       <div><h3>Koraci</h3><ol>${(t.steps || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ol></div>
       <div>
         <h3>Koga tražiš</h3><p>${esc(t.who)}</p>
@@ -386,6 +575,7 @@ function renderVerdict() {
       <div class="kind"><span class="k">Snaga dokaza</span>${bars(j.strength)}<small>${esc(STRENGTH_LABEL[j.strength] || "")}</small></div>
     </div>
     <p class="vd-sum">${esc(j.summary)}</p>
+    ${j.rung || j.flags?.length ? `<div class="who"><span class="tag t-verify">ljestvica dokaza</span>${j.rung ? `<span>${esc(RUNG_LABEL[j.rung] || j.rung)}</span>` : ""}${(j.flags || []).map((f) => `<span class="rule">${esc(f)}</span>`).join("")}</div>` : ""}
     ${weakOk ? `<div class="caveat"><b>Zašto nije zeleno</b>Odgovori idu u prilog pretpostavci, ali test je preslab ili kriterij nije ispunjen. Semafor ostaje žut dok ne doneseš jači dokaz.</div>` : ""}
     ${j.verdict === "opovrgnuto" ? `<div class="caveat" style="border-color:rgba(157,140,255,.4);background:var(--violet-soft)"><b style="color:var(--violet)">Dobar ishod</b>Opovrgnuta pretpostavka sad, a ne nakon šest mjeseci gradnje. Promijeni ideju ili kupca i vrati se.</div>` : ""}
     <div><h3>Zaključci iz dokaza</h3>
@@ -425,6 +615,13 @@ function renderLight() {
 
 // ------------------------------------------------------------- side panel
 function renderPanel() {
+  const pt = $("#pTakes");
+  if (pt) {
+    pt.innerHTML = state.takes.length
+      ? state.takes.map((t) => `<li>${face(t.seat)}<span><b>${esc(short(t.seat))}</b>${esc(t.text)}</span></li>`).join("")
+      : `<li class="empty">Panel progovori nakon što predaš ideju.</li>`;
+    $("#pTakesCount").textContent = state.takes.length ? `${state.takes.length}/${(state.board?.length || board.length || state.takes.length)}` : "";
+  }
   const list = byRisk(state.assumptions);
   $("#pCount").textContent = list.length ? `${progress().proven}/${list.length} zeleno` : "";
   $("#pLights").innerHTML = list.length ? list.map((a, i) => `<li class="${STATUS[a.status][1]} ${a.id === state.current ? "now" : ""}"><i></i><span>${esc(a.text)}<small>#${i + 1} · ${esc(STATUS[a.status][0])}${a.id === state.current ? " · u obradi" : ""}</small></span></li>`).join("") : `<li class="empty">Pretpostavke se pojave nakon 2. koraka.</li>`;
@@ -503,7 +700,17 @@ function bind() {
   $("#ideaForm").addEventListener("submit", onIdea);
   $("#samples").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; $("#ideaText").value = SAMPLES[b.dataset.i].text; $("#ideaText").focus(); });
   $("#lang").addEventListener("change", (e) => { state.lang = e.target.value; save(); });
-  $("#newBtn").addEventListener("click", onNew);
+  $("#newBtn").addEventListener("click", () => { es?.close(); es = null; onNew(); });
+  $("#bgrid").addEventListener("click", (e) => { const card = e.target.closest(".bcard"); if (!card) return; e.preventDefault(); toggleSeat(card.dataset.seat); });
+  $$(".btools [data-pick]").forEach((b) => b.addEventListener("click", () => {
+    const p = b.dataset.pick;
+    state.board = p === "rec" && state.recommended?.length ? state.recommended.map((x) => x.seat) : p === "all" ? seats.slice(0, 9).map((s) => s.key) : board.slice();
+    renderBoard(); save();
+  }));
+  $("#boardGo").addEventListener("click", startCouncil);
+  $("#boardBack").addEventListener("click", () => { $("#ideaText").value = state.idea; go("idea"); });
+  $$(".speed button").forEach((b) => b.addEventListener("click", () => { $$(".speed button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); stage?.setSpeed(Number(b.dataset.speed)); }));
+  $("#skipBtn").addEventListener("click", () => { stage?.skip(); if (state.assumptions.length) toAssumptions(); else stage?.chairSays("Čekam da panel završi", { dots: true, tag: "preskačem" }); });
   $("#savedBtn").addEventListener("click", openSaved);
   $("#savedList").addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (b) openSession(b.dataset.open); });
   $$(".seg button").forEach((b) => b.addEventListener("click", () => { state.show = b.dataset.show === "all" ? "all" : 3; renderAssumptions(); save(); }));

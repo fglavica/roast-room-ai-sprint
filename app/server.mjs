@@ -7,6 +7,9 @@ import { startCouncil, getSession, subscribe, listSaved, loadSaved, MODELS } fro
 import { usage } from "./lib/anthropic.mjs";
 import * as watch from "./lib/watch.mjs";
 import * as roast from "./lib/roast.mjs";
+import * as council from "./lib/roast-council.mjs";
+import { runnerMode, findCli, MODEL as ROAST_MODEL } from "./lib/runner.mjs";
+import { cliUsage } from "./lib/claude-cli.mjs";
 
 const PORT = Number(process.env.PORT) || 4730;
 const PUBLIC = path.join(APP_ROOT, "public");
@@ -73,7 +76,32 @@ const server = http.createServer(async (req, res) => {
       return j ? send(res, 200, j) : send(res, 404, { error: "not found" });
     }
     // ---- the Roast Room loop (idea → assumptions → roast → test → evidence → traffic light)
-    if (p === "/api/roast/config") return send(res, 200, roast.config());
+    if (p === "/api/roast/config") {
+      const bin = findCli();
+      return send(res, 200, { ...roast.config(), runner: runnerMode(), model: ROAST_MODEL, cli: { available: Boolean(bin), bin: bin || null, usage: cliUsage }, board: council.boardKeys() });
+    }
+    // who should sit at the table for this idea
+    if (p === "/api/roast/board" && req.method === "POST") {
+      const { idea, lang } = await readJson(req, ROAST_BODY);
+      return send(res, 200, await council.recommendBoard({ idea, lang }));
+    }
+    // the idea council: the board's takes on the idea, streamed to the stage
+    if (p === "/api/roast/council" && req.method === "POST") {
+      const { idea, lang, seats } = await readJson(req, ROAST_BODY);
+      const s = council.startIdeaCouncil({ idea, lang, seats });
+      return send(res, 200, { id: s.id, seats: s.board });
+    }
+    if (p.startsWith("/api/roast/council/")) {
+      const parts = p.split("/").filter(Boolean); // api, roast, council, :id, [result]
+      const s = council.getIdeaCouncil(decodeURIComponent(parts[3] || ""));
+      if (!s) return send(res, 404, { error: "no such council" });
+      if (parts[4] === "result") return send(res, 200, { status: s.status, result: s.result });
+      res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-store", connection: "keep-alive" });
+      res.write(": connected\n\n");
+      const ping = setInterval(() => res.write(": ping\n\n"), 15000);
+      res.on("close", () => clearInterval(ping));
+      return council.subscribeIdeaCouncil(s, res);
+    }
     if (p === "/api/roast/assumptions" && req.method === "POST") return send(res, 200, await roast.assumptions(await readJson(req, ROAST_BODY)));
     if (p === "/api/roast/questions" && req.method === "POST") return send(res, 200, await roast.questions(await readJson(req, ROAST_BODY)));
     if (p === "/api/roast/test" && req.method === "POST") return send(res, 200, await roast.test(await readJson(req, ROAST_BODY)));

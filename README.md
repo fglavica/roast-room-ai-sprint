@@ -16,7 +16,19 @@ npm start            # http://localhost:4730 — demo mode, no key needed
 npm run smoke:roast  # checks the loop end to end in demo mode
 ```
 
-For real generation copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY` (model `claude-opus-5-5` by default; `ROAST_MODEL`, `ROAST_EFFORT`, `ROAST_RUNNER=demo|api` override).
+**How generation runs** (`app/lib/runner.mjs` picks automatically; `ROAST_RUNNER=api|cli|demo` forces one):
+
+| Mode | When | What it costs |
+|---|---|---|
+| `api` | `ANTHROPIC_API_KEY` in `.env` | Anthropic API billing |
+| `cli` | no key, but Claude Code (`claude`) is installed | your Claude plan, through headless `claude -p`. A full run (board, seven-seat discussion, questions, test) is about 3 minutes on `claude-opus-5-5`; set `ROAST_MODEL=claude-sonnet-5-5` for a faster demo |
+| `demo` | neither | free, procedural from the knowledge base, idea-aware but shallow |
+
+**The mindset** is `app/knowledge/RoastRoom_Startup_Knowledge_Base.md` (BIRD Incubator 2026/27 workshop material: 12 modules of rules, red flags, question banks, scoring rubric, roast tone rules). Every assumption, question and test cites rule ids from it, answers are graded 0 to 3 with a roast line and a lesson, and the test targets a rung of the evidence ladder.
+
+**The board**: after the idea, the Chair recommends 5 to 7 advisors for it and you adjust (3 to 9). The chosen seats discuss the idea live on the stage; their takes become the assumptions.
+
+**The Croatian seats**: five advisors built for this hackathon with `/newroaster` from their public Croatian and English sources, brains and agents written in Croatian: Mate Rimac (Vizionar), Saša Cvetojević (Investitor), Alan Sumina (Growth hacker), Tomislav Car (Graditelj proizvoda) and Nenad Bakić (Financijski skeptik). They sit on the default board next to Graham, Hormozi, Bezos and Buffett; the other original advisors stay on call in the picker. To add more Croatian people: `/newroaster <ime>` with `FETCH_LANGS=hr,en` for the fetch step (see `.claude/skills/newroaster/SKILL.md`), then `sh build/portrait-seat.sh <slug> <key>` for the portrait.
 
 Every conclusion the app shows is tagged **Podatak** (read from your evidence), **AI procjena** (the model's inference, never a proof) or **Dokaz** (from the evidence and counts toward your criterion). Test strength is fixed: 5 past-behaviour interviews > pre-orders > landing-page signups > survey (last).
 

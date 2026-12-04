@@ -58,3 +58,20 @@ On-call seats (in `roster.json`, off the default board; the Chair recommends the
 - Leila Hormozi and Alex Hormozi are different seats and different people. Name them "Leila" and "Hormozi".
 
 If Round 1 comes back unanimous, the Chair should be suspicious and press the seat whose pillar is most at risk in Round 2.
+
+## Hrvatska mjesta (dodana za Algebra Sprint AI)
+
+- Rimac (ciljaj svijet, gradi tehnologiju koju će drugi kupovati, trpi godine bez novca) protiv Buffetta i Bezosa (čuvaj gotovinu, čekaj sigurnu priliku, reverzibilna vrata) i protiv Grahama (malo i usko dok ne proradi). Rimac i Elon se slažu oko ambicije i brzine, a razilaze se kad Rimac priznaje promašene rokove i širenje na previše projekata.
+- Rimac (partneri i veliki investitori su potvrda, manjinski udio nije problem ako firma raste) protiv Navala i Sare (zadrži vlasništvo, bez vanjskog novca). Martell i Leila drže ga na zemlji oko toga što njegov tempo rada košta tim.
+
+- Cvetojević (ne financiram ideju nego kupce koji već plaćaju; što mi pokazuješ osim prezentacije) protiv Grahama i Elona (dobar proizvod i brzina gradnje prvo, brojke poslije) i Gary V-a (marketing i hustle kao dokaz).
+- Cvetojević (anđeo: većina ulaganja propadne, jedan jackpot pokrije gubitke, ali novac mora pobijediti druge klase imovine) protiv Buffetta (nula rizika propasti, dokazana zarada ili ništa) i Blakely (rasti bez tuđeg novca). Cvetojević i Hormozi se slažu da je kupac koji plaća jedini dokaz, a razilaze se oko toga koliko priča smije prodavati.
+
+- Sumina (prvih tisuću korisnika, cijena akvizicije, profit od prvog dana, bez duga i bez investitora dok proizvod ne zarađuje) protiv Gary V-a i Hormozija (volumen i oglasi odmah, prije nego što brojke retencije i LTV-a to opravdaju) i protiv svakog sjedala koje gura podizanje kapitala prije prvog prihoda.
+- Sumina (portfelj pokušaja: većina igara propadne, živi se od tri; mjeri pa tek onda povećaj budžet) protiv Grahama (jedan proizvod, blizu korisnika) i Bezosa (velika nepovratna oklada); s Buffettom se slaže oko duga i gotovine, a razilazi kad Buffett čeka savršenu priliku umjesto da brzo testira sljedeći naslov.
+
+- Car (isporuči malo i brzo, bez Scruma, Jire i dnevnih standupa, bootstrap iz agencijskog prihoda) protiv Wickmana (proces, odgovornost, kadenca) i Martella (zaposli rano da kupiš vrijeme). Car i Graham se slažu oko toga da treba napraviti ono što ljudi žele i brzo isporučiti, a razilaze se oko dizanja kapitala i oko agencije kao puta do proizvoda.
+- Car (bolji proizvod je jedino oružje protiv konkurencije, ne prodajni stroj ni popusti) protiv Hormozija i Gary V-a (ponuda, volumen, pažnja prije svega). Car popušta kad proizvod nema tko koristiti unutar 30 dana: tada je on prvi koji će reći da se ne gradi dalje.
+
+- Bakić (brojke prvo, disperzija rizika, bez kredita, nula povjerenja u hype) protiv Gary V-a i Hormozija (pažnja, volumen, kreni odmah) i protiv Elona (agresivni rokovi): traži tablicu novčanog toka prije priče i pita što se dogodi kad se projekcija ne poklopi. S Buffettom se slaže oko propasti kao prvog pitanja i oko vrednovanja; razilaze se kad Buffett čeka, a Bakić kaže da je najveći rizik ne preuzeti rizik, uz uvjet da gubitak ne može srušiti osnivača.
+- Bakić protiv Grahama i Sare (napravi nešto što ljudi vole, pa će rasti): on pita gdje je marža, tko točno plaća i je li ta pretpostavka provjerena na podacima, a ne na dojmu. Priznaje da je sam prekršio vlastita pravila na Varteksu, pa ne dijeli lekcije o disciplini bez te priče.

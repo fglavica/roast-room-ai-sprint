@@ -106,15 +106,22 @@ function json3ToText(j) {
   return decode(out.join("\n\n")).replace(/\[(Music|Applause|Laughter)\]/gi, "").trim();
 }
 
+// Caption languages, best first: FETCH_LANGS="hr,en" (default "en"). Human-made tracks beat auto captions.
+const LANGS = (process.env.FETCH_LANGS || "en").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
+const LANG_RE = new RegExp("^(" + LANGS.join("|") + ")");
+function langRank(code) { const i = LANGS.findIndex((l) => (code || "").toLowerCase().startsWith(l)); return i < 0 ? 99 : i; }
+
 function viaYtDlp(id) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "roaster-"));
   try {
     const info = JSON.parse(execFileSync("yt-dlp", ["-J", "--no-warnings", `https://www.youtube.com/watch?v=${id}`], { encoding: "utf8", maxBuffer: 64 << 20 }));
-    execFileSync("yt-dlp", ["--skip-download", "--write-subs", "--write-auto-subs", "--sub-langs", "en.*,en", "--sub-format", "json3", "--no-warnings", "-o", path.join(dir, "v"), `https://www.youtube.com/watch?v=${id}`], { stdio: "ignore" });
+    execFileSync("yt-dlp", ["--skip-download", "--write-subs", "--write-auto-subs", "--sub-langs", LANGS.flatMap((l) => [l + ".*", l]).join(","), "--sub-format", "json3", "--no-warnings", "-o", path.join(dir, "v"), `https://www.youtube.com/watch?v=${id}`], { stdio: "ignore" });
     const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json3"));
     // a human-made track beats auto captions when both exist
-    const pick = files.find((f) => !/-orig|auto/i.test(f) && /\.en\.json3$/.test(f)) || files[0];
-    if (!pick) throw new Error("no English captions");
+    const codeOf = (f) => (f.match(/\.([a-zA-Z-]+)\.json3$/) || [])[1] || "";
+    const isAuto = (f) => /-orig|auto/i.test(f) ? 1 : 0;
+    const pick = files.slice().sort((a, b) => langRank(codeOf(a)) - langRank(codeOf(b)) || isAuto(a) - isAuto(b))[0];
+    if (!pick) throw new Error(`no captions in ${LANGS.join("/")}`);
     const text = json3ToText(JSON.parse(fs.readFileSync(path.join(dir, pick), "utf8")));
     const d = info.upload_date || "";
     return { title: info.title, date: d ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}` : "", text, channel: info.channel || "", seconds: info.duration || 0 };
@@ -131,9 +138,9 @@ async function viaInnertube(id) {
   });
   const j = await r.json();
   const tracks = j.captions?.playerCaptionsTracklistRenderer?.captionTracks || [];
-  const en = tracks.filter((t) => /^en/.test(t.languageCode));
-  const track = en.find((t) => t.kind !== "asr") || en[0];
-  if (!track) throw new Error(j.playabilityStatus?.reason || "no English captions");
+  const en = tracks.filter((t) => LANG_RE.test((t.languageCode || "").toLowerCase())).sort((a, b) => langRank(a.languageCode) - langRank(b.languageCode));
+  const track = en.find((t) => t.kind !== "asr" && langRank(t.languageCode) === langRank(en[0]?.languageCode)) || en[0];
+  if (!track) throw new Error(j.playabilityStatus?.reason || `no captions in ${LANGS.join("/")}`);
   const cap = await (await get(track.baseUrl.replace(/&fmt=[^&]*/, "") + "&fmt=json3")).text();
   if (!cap.trim()) throw new Error("caption track came back empty");
   let date = "";

@@ -53,6 +53,20 @@ function key() {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let H;
 
+// Some networks (a venue firewall that inspects TLS) break Node's connection to the upload host while
+// api.kie.ai still works. So a reference can also be a public URL: an http(s) string, a file with a
+// `<file>.url` sidecar (written next to every result we download), or STYLE_REF_URL for the style image.
+const STYLE_REF_URL = process.env.STYLE_REF_URL || "https://raw.githubusercontent.com/fglavica/roast-room-ai-sprint/main/.claude/skills/newroaster/assets/style-reference.jpg";
+async function ref(fileOrUrl) {
+  if (/^https?:/i.test(fileOrUrl)) return fileOrUrl;
+  const side = fileOrUrl + ".url";
+  if (fs.existsSync(side)) return fs.readFileSync(side, "utf8").trim();
+  try { return await upload(fileOrUrl); } catch (e) {
+    if (path.resolve(fileOrUrl) === path.resolve(STYLE_REF)) return STYLE_REF_URL;
+    throw new Error(`upload of ${path.basename(fileOrUrl)} failed (${e.message}); no public URL known for it`);
+  }
+}
+
 async function upload(file) {
   const ext = path.extname(file).slice(1).toLowerCase();
   const mime = ext === "jpg" || ext === "jpeg" ? "image/jpeg" : `image/${ext}`;
@@ -68,7 +82,7 @@ async function upload(file) {
 
 /** One Seedream 5 Pro image-to-image job, saved to `out`. */
 async function still(prompt, refs, out) {
-  const image_urls = await Promise.all(refs.map(upload));
+  const image_urls = await Promise.all(refs.map(ref));
   const r = await fetch(`${API}/api/v1/jobs/createTask`, {
     method: "POST", headers: H,
     body: JSON.stringify({ model: "seedream/5-pro-image-to-image", input: { prompt, image_urls, aspect_ratio: "1:1", quality: "high", output_format: "png", nsfw_checker: false } }),
@@ -89,6 +103,7 @@ async function still(prompt, refs, out) {
     const url = (res?.resultUrls || res?.urls || [])[0];
     if (!url) throw new Error(`${path.basename(out)}: no result url`);
     fs.writeFileSync(out, Buffer.from(await (await fetch(url)).arrayBuffer()));
+    fs.writeFileSync(out + ".url", url + "\n");
     return out;
   }
 }
@@ -127,10 +142,12 @@ if (cmd === "photo") {
   if (!arg) throw new Error('usage: portrait.mjs base <dir> "<who and what they wear>" [--n 2]');
   H = { "Content-Type": "application/json", Authorization: `Bearer ${key()}` };
   const n = Number(rest[rest.indexOf("--n") + 1]) || 2;
-  const refs = [need(path.join(dir, "photo.jpg")), need(STYLE_REF)];
+  const src = fs.existsSync(path.join(dir, "photo-source.txt")) ? fs.readFileSync(path.join(dir, "photo-source.txt"), "utf8").trim() : "";
+  const refs = [/^https?:/i.test(src) ? src : need(path.join(dir, "photo.jpg")), need(STYLE_REF)];
   await all(Array.from({ length: n }, (_, i) => [`${STYLE} Person: ${arg}`, refs, path.join(dir, `cand${i + 1}.png`)]));
 } else if (cmd === "pick") {
   fs.copyFileSync(need(path.join(dir, `cand${arg}.png`)), path.join(dir, "base.png"));
+  if (fs.existsSync(path.join(dir, `cand${arg}.png.url`))) fs.copyFileSync(path.join(dir, `cand${arg}.png.url`), path.join(dir, "base.png.url"));
   console.log(`base.png = cand${arg}.png`);
 } else if (cmd === "frames") {
   H = { "Content-Type": "application/json", Authorization: `Bearer ${key()}` };

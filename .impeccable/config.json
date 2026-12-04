@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "app/public/styles.css"
+        ],
+        "createdAt": "2026-12-04T09:41:45.088Z",
+        "reason": "Claude: zero-offset glows here are lit traffic-light lamps (red/amber/green status dots), the product's core metaphor, not decoration"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "app/public/index.html"
+        ],
+        "createdAt": "2026-12-04T09:42:05.679Z",
+        "reason": "Claude: the dot pulses only while the SSE discussion stream is live and stops with the label 'Rasprava završena' when it ends"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "app/public/index.html"
+        ],
+        "createdAt": "2026-12-04T10:12:35.589Z",
+        "reason": "Claude: same traffic-light lamp glow as styles.css; the page only uses the stylesheet's status dots"
+      }
+    ]
+  }
+}

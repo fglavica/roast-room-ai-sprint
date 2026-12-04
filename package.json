@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node app/server.mjs",
     "smoke": "node app/scripts/smoke.mjs",
-    "smoke:roast": "ROAST_RUNNER=demo node app/scripts/smoke-roast.mjs"
+    "smoke:roast": "ROAST_RUNNER=demo node app/scripts/smoke-roast.mjs",
+    "smoke:council": "ROAST_RUNNER=demo node app/scripts/smoke-council.mjs"
   },
   "engines": {
     "node": ">=20"

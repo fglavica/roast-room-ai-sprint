@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "skills": {
+    "kie-chat-agents": {
+      "source": "kie.ai",
+      "sourceType": "well-known",
+      "computedHash": "b973321365d491efc9db296eee8743672ca10719f7a99f490beea19e67f801c4"
+    },
+    "kie-models": {
+      "source": "kie.ai",
+      "sourceType": "well-known",
+      "computedHash": "859b87cb3f362f522123f0203a04150763d29003223f9975bd350fdbb20a5125"
+    }
+  }
+}

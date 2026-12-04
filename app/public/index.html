@@ -60,10 +60,66 @@
           <textarea id="ideaText" rows="7" minlength="20" required placeholder="Npr. Studenti u Zagrebu koji žive u podstanarstvu teško nalaze cimera kojem vjeruju. Danas pitaju po grupama na Facebooku. Ja bih napravio..."></textarea>
           <div class="samples" id="samples" aria-label="Primjeri ideja"></div>
           <div class="form-row">
-            <p class="hint">Trajanje: oko minute. Dobit ćeš 5 do 7 pretpostavki na kojima ideja stoji ili pada.</p>
-            <button class="primary" type="submit" id="ideaGo">Rastavi na pretpostavke</button>
+            <p class="hint">Panel od sedam savjetnika raspravlja oko minute. Iz rasprave dobiješ 5 do 7 pretpostavki na kojima ideja stoji ili pada.</p>
+            <button class="primary" type="submit" id="ideaGo">Pošalji ideju panelu</button>
           </div>
         </form>
+      </article>
+
+      <!-- 1¼ the board: who sits at the table -->
+      <article class="view" id="v-board" hidden>
+        <header class="vh">
+          <span class="eyebrow">Korak 2 od 6 · sastavi panel</span>
+          <h1>Tko sjedi za stolom?</h1>
+          <p>Voditelj je predložio panel za ovu ideju. Dodaj ili makni koga hoćeš, od 3 do 9 savjetnika. Svaki donosi svoju leću i pitanje koje nikad ne pušta.</p>
+        </header>
+        <div class="btools">
+          <button class="ghost small" type="button" data-pick="rec">Preporučeni</button>
+          <button class="ghost small" type="button" data-pick="default">Zadani (7)</button>
+          <button class="ghost small" type="button" data-pick="all">Svi (max 9)</button>
+          <span class="count" id="boardCount"></span>
+        </div>
+        <div class="bgrid" id="bgrid"></div>
+        <div class="form-row">
+          <button class="ghost" type="button" id="boardBack">Natrag na ideju</button>
+          <button class="primary" type="button" id="boardGo">Pokreni raspravu</button>
+        </div>
+      </article>
+
+      <!-- 1½ the room: the panel discusses the idea live -->
+      <article class="view" id="v-room" hidden>
+        <header class="room-head">
+          <div class="vh">
+            <span class="eyebrow">Korak 2 od 6 · panel raspravlja</span>
+            <h1>Panel peče tvoju ideju</h1>
+          </div>
+          <span class="pulse"><i></i>Uživo</span>
+        </header>
+        <div class="stage" id="stage">
+          <div class="wall" aria-hidden="true"></div>
+          <div class="spot" aria-hidden="true"></div>
+          <div class="seats"></div>
+          <div class="table" aria-hidden="true"></div>
+          <div class="plates"></div>
+          <div class="center">
+            <div class="caption" hidden>
+              <div class="cap-head"><span class="cap-av"></span><span class="cap-who"></span><span class="cap-tag"></span></div>
+              <p class="cap-text"></p>
+              <div class="cap-sub"></div>
+            </div>
+            <div class="plate" hidden></div>
+          </div>
+        </div>
+        <div class="playbar">
+            <span class="queue" id="queueInfo"></span>
+            <div class="speed" role="radiogroup" aria-label="Brzina reprodukcije">
+              <button type="button" data-speed="1" aria-pressed="true">1x</button>
+              <button type="button" data-speed="1.6" aria-pressed="false">1.6x</button>
+              <button type="button" data-speed="2.5" aria-pressed="false">2.5x</button>
+            </div>
+            <button type="button" class="skip" id="skipBtn">Preskoči raspravu</button>
+          </div>
+        <p class="room-note">Simulirani savjetnici izgrađeni iz javnog rada stvarnih ljudi. Nisu te osobe i ne govore u njihovo ime. Njihovo mišljenje je polazište za pretpostavke, nikad dokaz potražnje.</p>
       </article>
 
       <!-- 2 assumptions -->
@@ -180,7 +236,11 @@
     </section>
 
     <!-- side panel -->
-    <aside class="panel" aria-label="Semafor i dnevnik dokaza">
+    <aside class="panel" aria-label="Panel, semafor i dnevnik dokaza">
+      <section class="pbox">
+        <div class="ph"><b>Što je panel rekao</b><span id="pTakesCount"></span></div>
+        <ul class="ptakes" id="pTakes"><li class="empty">Panel progovori nakon što predaš ideju.</li></ul>
+      </section>
       <section class="pbox">
         <div class="ph"><b>Semafor</b><span id="pCount"></span></div>
         <ul class="plist" id="pLights"><li class="empty">Pretpostavke se pojave nakon 2. koraka.</li></ul>
