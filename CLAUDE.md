@@ -1,10 +1,37 @@
-# Roast Room
+# Roast Room (Algebra Sprint AI re-work)
 
-This project is the Roast Room: a council of simulated advisors that debates a founder's business decision. Twelve ship with it: a default board of seven (Bezos, Paul Graham, Hormozi, Gary Vaynerchuk, Dan Martell, Gino Wickman, Buffett) and five on call (Naval Ravikant, Codie Sanchez, Leila Hormozi, Sara Blakely, Elon Musk). Before each council the Chair recommends a board for the question and the user confirms it. The user can add more advisors.
+Hackathon re-work of the open-source Roast Room for challenge 10, "Is My Business Idea Any Good?":
+help young people in Croatia test a business idea against real people before they invest time and money.
 
-- When the user brings a decision ("should I...", pricing, hiring, raising money, a new product, a pivot), run `/roast-room`. For a quick question to one advisor, use `/roast-room ask <seat> ...`.
-- Every advisor and the default board live in `.claude/skills/roast-room/roster.json`. When the user wants to add an advisor ("add Naval", "I want X on my board"), run `/newroaster`. When they want to change who sits at the table by default, or be asked each time, run `/roast-room board`.
-- If the user asks to start or open the room, run `npm start` in the background and tell them to open http://localhost:4730. It needs Node 20 or newer and nothing else.
-- Councils are saved in `sessions/<date>-<decision>/`. The room plays them live as those files land. Follow `.claude/skills/roast-room/references/live-room.md` exactly so the room can read them.
-- The seats are simulations built from public work. Never present a seat's words as something the real person said unless it is a verbatim quote with a source id from that seat's brain.
-- Write the Chair's parts in plain English: short sentences, no hype, no filler. Keep the verdict in chat short enough to decide from at a glance; the full report goes in `verdict.md`, and the room's "Download PDF" button turns it into a branded PDF.
+The product is a loop, not a chat:
+
+1. **Idea in** → 2. **Assumptions** extracted and ranked by risk (impact × uncertainty) → 3. **Roast** questions on the riskiest one (Mom Test: past behaviour, no pitching) → 4. **Test** generated in the user's language, with a pass criterion written before the test → 5. **Locked** until the user uploads real evidence (interview notes, Forms CSV) → 6. **Traffic light** of what is still untested → back to the next riskiest assumption.
+
+Three rules from the challenge brief are product rules, not suggestions:
+
+- **AI never counts as proof of demand.** The model extracts, asks, designs tests and tags evidence. A light turns green only when real people met the pre-registered criterion with a strong enough test.
+- **Every conclusion is tagged** `podatak` (read from the evidence), `ai_procjena` (the model's inference, never a proof) or `dokaz` (from the evidence and counts toward the criterion).
+- **Croatian first, never English-only.** UI copy is Croatian. Generated materials follow the `lang` the user picks.
+
+Tone: roast assumptions, not people. Never "this will fail" or a probability of success. Plain, short sentences.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `app/server.mjs` | Zero-dependency Node 20 server. Serves `app/public/` and the `/api/roast/*` routes. |
+| `app/lib/roast.mjs` | The four AI steps (assumptions, questions, test, evaluate) and session save/load. `runner` is `api` with `ANTHROPIC_API_KEY`, else `demo`. |
+| `app/lib/roast-demo.mjs` | Deterministic fixtures for demo mode (no key). The showcase idea is Roast Room itself. |
+| `app/lib/anthropic.mjs` | Raw-HTTP Claude helper (streaming + JSON-schema output). Default model `claude-opus-5-5`, effort `medium`; override with `ROAST_MODEL` / `ROAST_EFFORT`. |
+| `app/public/` | The new UI: `index.html`, `styles.css`, `app.js`. Vanilla JS, state in `localStorage` plus `sessions/<id>/roast.json` on the server. |
+| `app/public/council/` | The original advisor-council room, kept reachable at `/council/`. Not part of the hackathon product. |
+| `.claude/skills/roast-room/`, `.claude/agents/` | The original council skill, brains and advisor agents. Leave them alone unless the user asks. |
+| `sessions/` | Saved roasts (git-ignored) and the original example councils. |
+
+## Working on it
+
+- Start: `npm start`, open http://localhost:4730. Demo mode works with no `.env`. For real generation copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`.
+- Smoke test the loop without a key: `npm run smoke:roast`.
+- API contract lives in the JSDoc at the top of `app/lib/roast.mjs`; the frontend in `app/public/app.js` is written against it. Change both together.
+- Keep it zero-dependency. No frameworks, no build step.
+- Commit only when the user asks.

@@ -1,921 +1,542 @@
-import { downloadVerdictPdf } from "./pdf.js";
+// Roast Room: the loop. Idea → assumptions ranked by risk → roast the riskiest → a test in your
+// language → locked until real evidence is uploaded → traffic light → next riskiest assumption.
+// The AI extracts, asks, designs and tags. It never turns a light green; only evidence does.
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+const STEPS = ["idea", "assumptions", "roast", "test", "locked", "light"];
+const STORE = "roastroom:state:v1";
+
 const SAMPLES = [
-  ["Raise my prices?", "I run a coaching business doing $30k a month with 15 active clients at $2,000 each. I want to raise the price to $3,500. Options: raise for everyone now, raise for new clients only, or keep $2,000. Close rate is about 50% on sales calls. I'm leaning toward raising for everyone because I'm underpaid."],
-  ["First salesperson?", "I'm a solo founder of a B2B SaaS at $25k MRR growing 5% a month. I do every sales call myself (about 20 hours a week) and I'm burning out. Should I hire a full-time account executive at $120k base, hire a part-time commission-only closer, or keep selling myself for six more months? I have $150k in the bank."],
-  ["Second product?", "My agency makes $80k a month building AI automations for dentists. A few clients asked for an AI receptionist product. Should I build the receptionist as a separate SaaS, offer it as an add-on to existing clients only, or stay focused on the agency? Team of 6, about $200k cash."],
-  ["Quit my job?", "I make $180k a year at a tech company. My side business (a paid newsletter) makes $6k a month and grew 8% a month this year. I have 9 months of expenses saved. Should I quit now, quit in 6 months, or keep both and hire a writer?"],
+  {
+    label: "Roast Room (ovaj alat)", showcase: true,
+    text: "Roast Room: web alat za studente i mlade u Hrvatskoj koji imaju poslovnu ideju. AI rastavi ideju na pretpostavke, postavlja neugodna pitanja o najrizičnijoj i generira test (npr. 5 razgovora s potencijalnim kupcima) na hrvatskom. Korisnik ne može dalje dok ne učita stvarne dokaze: bilješke s razgovora ili CSV iz ankete. Semafor pokazuje što je još neprovjereno. Danas ti ljudi ideju provjeravaju tako da pitaju prijatelje i ChatGPT. Kupci bi mogli biti fakulteti i studentski inkubatori koji plaćaju licencu, ili sami studenti.",
+  },
+  {
+    label: "Cimer kojem vjeruješ",
+    text: "Studenti u Zagrebu koji žive u podstanarstvu teško nalaze cimera kojem vjeruju. Danas pitaju po Facebook grupama i Njuškalu, bez ikakve provjere. Napravio bih aplikaciju gdje se ljudi verificiraju preko fakultetskog maila i ocjenjuju kao cimeri. Zaradu vidim u naplati 5 € za verificirani profil.",
+  },
+  {
+    label: "Domaći ručak za studente",
+    text: "Studenti koji nemaju X-icu ili žive daleko od menze jedu loše i skupo. Mame i bake iz kvarta kuhaju viškove. Platforma koja spaja kuharice iz susjedstva i studente za dostavu ručka po 4 €, s pretplatom na tjedan.",
+  },
 ];
 
-const EXAMPLE = "I run a coaching business at $30k a month with 15 clients at $2,000 each. Should I raise to $3,500 for everyone, raise for new clients only, or keep $2,000? Close rate is about 50% and I have $40k in the bank. Success is $45k a month by March. I'm leaning toward raising for everyone because I'm underpaid.";
-
-// The how-to, shown in the side panel while the room is empty and in "How it works".
-const GUIDE = `
-  <div class="guide">
-    <div class="guide-sec">
-      <h4>How to use the Roast Room</h4>
-      <ol>
-        <li><span>Open Claude Code in this folder.</span></li>
-        <li><span>Type <code>/roast-room</code> and your decision.</span></li>
-        <li><span>Pick your advisors (the Chair recommends a board) and answer its questions. Then watch the council argue it out here.</span></li>
-        <li><span>When the verdict lands, download it as a PDF.</span></li>
-      </ol>
-    </div>
-    <div class="guide-sec">
-      <h4>What to put in your question</h4>
-      <ul>
-        <li><span><b>The decision</b> in one line.</span></li>
-        <li><span><b>Your options.</b> Two or three. "Keep doing what I do now" counts.</span></li>
-        <li><span><b>Your numbers.</b> Revenue, cash, and team size.</span></li>
-        <li><span><b>Your limits.</b> Deadline, hours, and budget.</span></li>
-        <li><span><b>What success looks like</b>, and by when.</span></li>
-        <li><span><b>Which way you're leaning</b>, and why. The council tests it.</span></li>
-      </ul>
-      <p class="note" style="margin-top:8px">Left something out? The Chair asks before the council starts.</p>
-    </div>
-    <div class="guide-sec">
-      <h4>Example</h4>
-      <div class="example">
-        <p><code>/roast-room</code> ${EXAMPLE.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</p>
-        <button class="ghost" type="button" data-copy-example>Copy this example</button>
-      </div>
-    </div>
-    <div class="guide-sec">
-      <h4>Good to know</h4>
-      <ul>
-        <li><span><b>Pick your council:</b> the Chair recommends the advisors that fit your question and asks you to confirm. Add or drop anyone.</span></li>
-        <li><span><b>Full council:</b> 5 to 7 advisors, 3 rounds. For big calls that are hard to undo.</span></li>
-        <li><span><b>Quick:</b> add <code>--quick</code> for 4 advisors and 2 rounds. Uses far less of your plan.</span></li>
-        <li><span><b>Every council is saved.</b> Open Past sessions to replay one or download its PDF.</span></li>
-        <li><span><b>Add an advisor:</b> type <code>/newroaster</code> and a name. Change your default board with <code>/roast-room board</code>.</span></li>
-      </ul>
-    </div>
-  </div>`;
-
-const SHAPES = ["base", "open", "mid", "blink"];
-// A seat's cartoon frames live in /portraits/<key>-<shape>.webp (or .png, .jpg). A seat added with /newroaster
-// may have only a base frame, or none: missing frames fall back to the base frame, then to a
-// drawn bust in the seat's color whose mouth and eyes still move.
-const portrait = (key, shape = "base") => {
-  const have = state.byKey[key]?.portraits || {};
-  return have[shape] || have.base || drawnBust(key, shape);
+const TYPE_LABEL = { problem: "problem", customer: "kupac", pay: "spremnost platiti", channel: "kanal", feasibility: "izvedivost", other: "ostalo" };
+const KIND_LABEL = { interviews: "Razgovori o prošlom ponašanju", preorder: "Prednarudžbe ili polog", landing: "Prijave na landing stranicu", survey: "Anketa" };
+const STRENGTH_LABEL = { 4: "najjači test", 3: "jak test", 2: "slab test", 1: "najslabiji test" };
+const VERDICT = { potvrdjeno: ["Potvrđeno", "green"], opovrgnuto: ["Opovrgnuto", "violet"], nejasno: ["Nejasno", "amber"] };
+const STATUS = { untested: ["Neprovjereno", "red"], unclear: ["Slab ili nejasan dokaz", "amber"], proven: ["Potvrđeno dokazima", "green"], refuted: ["Opovrgnuto", "violet"] };
+const BUSY = {
+  assumptions: ["Rastavljam ideju na pretpostavke…", "Tražim na čemu ideja stoji ili pada, pa rangiram po riziku."],
+  questions: ["Slažem roast pitanja…", "Pitanja o onome što se već dogodilo, ne o onome što bi moglo."],
+  test: ["Biram najjači test koji možeš napraviti u tjedan dana…", "Kriterij prolaza zapisujemo prije testa, ne poslije."],
+  evaluate: ["Čitam dokaze…", "Svaki zaključak dobiva oznaku: podatak, AI procjena ili dokaz."],
 };
-const bustCache = new Map();
-function drawnBust(key, shape) {
-  const id = `${key}-${shape}`;
-  if (bustCache.has(id)) return bustCache.get(id);
-  const s = state.byKey[key] || {};
-  const c = /^#[0-9a-f]{6}$/i.test(s.color || "") ? s.color : "#37bdf8";
-  const initials = esc((s.initials || s.short || key).slice(0, 3).toUpperCase());
-  const eyes = shape === "blink"
-    ? `<path d="M226 250h30M304 250h30" stroke="#1d2733" stroke-width="7" stroke-linecap="round"/>`
-    : `<circle cx="241" cy="250" r="11" fill="#1d2733"/><circle cx="319" cy="250" r="11" fill="#1d2733"/><circle cx="245" cy="246" r="3.5" fill="#fff"/><circle cx="323" cy="246" r="3.5" fill="#fff"/>`;
-  const mouth = shape === "open" ? `<ellipse cx="280" cy="318" rx="24" ry="17" fill="#5a2430"/>`
-    : shape === "mid" ? `<ellipse cx="280" cy="316" rx="20" ry="8" fill="#5a2430"/>`
-    : `<path d="M256 312q24 16 48 0" fill="none" stroke="#5a2430" stroke-width="7" stroke-linecap="round"/>`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560"><g transform="translate(-14 -64) scale(1.05)">
-    <path d="M70 640c0-160 86-250 210-250s210 90 210 250z" fill="${c}"/>
-    <path d="M232 384h96l-48 58z" fill="#e9eef3"/>
-    <rect x="248" y="330" width="64" height="70" rx="22" fill="#d9b49a"/>
-    <ellipse cx="280" cy="250" rx="112" ry="128" fill="#e8c4a8"/>
-    <path d="M168 236c0-90 50-122 112-122s112 32 112 122c-20-46-60-64-112-64s-92 18-112 64z" fill="#3a4654"/>
-    ${eyes}${mouth}
-    <text x="280" y="540" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="54" fill="rgba(255,255,255,.92)">${initials}</text>
-  </g></svg>`;
-  const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-  bustCache.set(id, url);
-  return url;
-}
-const ROUND_NAME = ["", "Opening", "Debate", "Vote"];
 
-const state = {
-  seats: [], byKey: {}, board: [], table: [], session: null, options: [], weights: {}, active: [], round: 0,
-  cards: { 1: {}, 2: {}, 3: {} }, replaying: false, verdict: null, links: [], geo: {}, setup: null, wait: null,
-};
+const fresh = () => ({
+  id: null, lang: "hr", idea: "", title: "", oneLiner: "", customer: "",
+  assumptions: [], current: null, rounds: {}, log: [], step: "idea", show: 3, updated: null, config: null,
+});
+let state = fresh();
+let config = { runner: "demo", langs: [{ code: "hr", label: "Hrvatski" }] };
 
 // ------------------------------------------------------------- boot
 async function boot() {
-  const r = await refreshSeats();
-  state.runner = r.runner;
-  if (r.runner === "api" && !r.hasKey) toast("No ANTHROPIC_API_KEY found in .env. Add it and restart the server.");
-  renderSeats(state.board);
+  try {
+    config = await fetch("/api/roast/config").then((r) => r.json());
+  } catch { /* the UI still works for reading a saved session */ }
+  const badge = $("#runner");
+  badge.textContent = config.runner === "api" ? `Claude · ${config.model || ""}`.trim() : "Demo način";
+  badge.className = `runner ${config.runner}`;
+  badge.title = config.runner === "api" ? "Sadržaj generira Claude preko API-ja." : "Nema API ključa: sadržaj dolazi iz demo primjera. Dodaj ANTHROPIC_API_KEY u .env za pravi roast.";
+  const langSel = $("#lang");
+  langSel.innerHTML = (config.langs || []).map((l) => `<option value="${esc(l.code)}">${esc(l.label)}</option>`).join("");
+  load();
+  langSel.value = state.lang;
   renderSamples();
-  bindUI();
-  new ResizeObserver(() => { layoutStage(); drawLinks(); }).observe($("#stage"));
-  startBlinking();
-  reset();
-  typeIn($("#composer h2"));
-  typeIn($("#waiting h2"));
-  const ss = await fetch("/api/sessions").then((x) => x.json());
-  if (ss.running) attach(ss.running);
-  else if (ss.live) attach(ss.live);
-  refreshUsage();
-  setInterval(watchForLive, 2500);
-  setInterval(tickWait, 1000);
+  bind();
+  render();
 }
 
-// The roster (every seat, plus the default board) comes from the skill's roster.json.
-async function refreshSeats() {
-  const r = await fetch("/api/seats").then((x) => x.json());
-  state.seats = r.seats;
-  state.byKey = Object.fromEntries(r.seats.map((s) => [s.key, s]));
-  state.board = (r.board?.default || []).filter((k) => state.byKey[k]);
-  if (!state.board.length) state.board = r.seats.slice(0, 7).map((s) => s.key);
-  bustCache.clear();
-  return r;
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE);
+    if (raw) state = { ...fresh(), ...JSON.parse(raw) };
+  } catch { state = fresh(); }
 }
 
-// a council started in Claude Code shows up here on its own
-const seenLive = new Set();
-async function watchForLive() {
-  const ss = await fetch("/api/sessions").then((x) => x.json()).catch(() => null);
-  const id = ss?.live || ss?.running;
-  if (!id || seenLive.has(id) || id === state.session) return;
-  seenLive.add(id);
-  attach(id);
+let saveTimer = null;
+function save() {
+  state.updated = new Date().toISOString();
+  try { localStorage.setItem(STORE, JSON.stringify(state)); } catch { /* private mode */ }
+  clearTimeout(saveTimer);
+  if (!state.assumptions.length) return;
+  saveTimer = setTimeout(async () => {
+    try {
+      const r = await fetch("/api/roast/sessions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: state.id, state }) }).then((x) => x.json());
+      if (r.id && r.id !== state.id) { state.id = r.id; localStorage.setItem(STORE, JSON.stringify(state)); }
+    } catch { /* offline is fine; localStorage has it */ }
+  }, 800);
 }
 
-// AIS arrival: a heading types in a character at a time, blur to sharp
-function typeIn(el) {
-  if (!el) return;
-  const text = el.textContent;
-  el.classList.add("typein");
-  // characters sit inside a nowrap span per word, so lines only break between words
-  let i = 0;
-  el.innerHTML = text.split(" ").map((word) => `<span class="wd">${[...word].map((c) => `<span class="ch" style="animation-delay:${i++ * 22}ms">${esc(c)}</span>`).join("")}</span>`).join(" ");
-  el.setAttribute("aria-label", text);
-}
-
-function renderSamples() {
-  $("#samples").innerHTML = SAMPLES.map(([t], i) => `<button type="button" data-i="${i}">${esc(t)}</button>`).join("");
-  $("#samples").addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    $("#prompt").value = SAMPLES[b.dataset.i][1];
-    $("#prompt").focus();
-  });
-}
-
-const MAX_TABLE = 9; // the most busts the table can seat and still read
-
-/** Seat these keys at the table (roster order). Does nothing when they are already seated. */
-function renderSeats(keys) {
-  const order = state.seats.map((s) => s.key);
-  const want = order.filter((k) => keys.includes(k)).slice(0, MAX_TABLE);
-  if (want.join() === state.table.join() && $("#seats").children.length) return;
-  state.table = want;
-  const seats = want.map((k) => state.byKey[k]);
-  $("#seats").innerHTML = seats.map((s, i) => `
-    <div class="seat" id="seat-${s.key}" data-seat="${s.key}" style="--d:-${(i * 1.7) % 6}s" tabindex="0" role="button" aria-label="${esc(s.name)}, ${esc(s.pillar)}. Open card.">
-      <div class="think" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="bust" data-shape="base">${SHAPES.map((sh) => `<img class="${sh}" src="${portrait(s.key, sh)}" alt="" draggable="false">`).join("")}</div>
-    </div>`).join("");
-  $("#plates").innerHTML = seats.map((s) => `
-    <div class="nameplate" id="plate-${s.key}" data-seat="${s.key}">
-      <b>${esc(s.short === "Gary V" ? "Gary V" : s.name)}</b>
-      <small>${esc(s.pillar)}</small>
-      <div class="meta"><span class="pips" title="Weight on this decision"></span><span class="chip" hidden></span><span class="score" hidden></span></div>
-    </div>`).join("");
-  layoutStage();
-  startBlinking();
-}
-
-// The table is an ellipse seen from the front. Seats sit along its far edge: the
-// middle seat is farthest (higher, smaller), the end seats nearest (lower, bigger).
-function layoutStage() {
-  const stage = $("#stage");
-  const W = stage.clientWidth;
-  const narrow = matchMedia("(max-width: 820px)").matches;
-  const H = narrow ? Math.round(W * 0.62) : stage.clientHeight;
-  const cx = W / 2, cy = H * (narrow ? 0.98 : 0.9), rx = W * 0.48, ry = H * (narrow ? 0.46 : 0.42);
-  const t = $("#table");
-  Object.assign(t.style, { left: `${cx - rx}px`, top: `${cy - ry}px`, width: `${rx * 2}px`, height: `${ry * 2}px` });
-  const edge = (x) => cy - ry * Math.sqrt(Math.max(0, 1 - ((x - cx) / rx) ** 2));
-  // seats spread evenly along the far edge; past seven they shrink to fit
-  const n = state.table.length;
-  const xs = n === 1 ? [0.5] : state.table.map((_, i) => 0.085 + (0.83 * i) / (n - 1));
-  const fit = Math.min(1, 6 / Math.max(1, n - 1));
-  state.geo = {};
-  state.table.forEach((k, i) => {
-    const s = state.byKey[k];
-    const x = W * xs[i];
-    const d = ((x - cx) / rx) ** 2;
-    const size = H * (narrow ? 0.5 + 0.08 * d : 0.37 + 0.07 * d) * fit;
-    const bottom = edge(x) + size * 0.2;
-    const el = $(`#seat-${s.key}`);
-    Object.assign(el.style, { left: `${x - size / 2}px`, top: `${bottom - size}px`, width: `${size}px`, height: `${size}px`, zIndex: 10 + Math.round(d * 10) });
-    const pl = $(`#plate-${s.key}`);
-    pl.style.left = `${x}px`;
-    pl.style.top = `${edge(x) + H * 0.01}px`; // straddles the table edge, over the chest
-    state.geo[s.key] = { x, head: bottom - size * 0.72, top: bottom - size * 0.9, size };
-  });
-  const c = $("#center");
-  if (narrow) {
-    stage.style.paddingTop = `${H}px`; // the scene sits on top; captions flow below it
-  } else {
-    stage.style.paddingTop = "";
-    // the captions start below the lowest nameplate they could collide with
-    const inner = (n > 2 ? state.table.slice(1, -1) : state.table).map((k) => $(`#plate-${k}`));
-    const top = Math.max(...inner.map((p) => p.offsetTop + p.offsetHeight / 2)) + H * 0.035;
-    Object.assign(c.style, { left: `${W * 0.2}px`, width: `${W * 0.6}px`, top: `${top}px`, height: `${H - top - H * 0.09}px` });
+// ------------------------------------------------------------- api
+async function api(path, body, busyKey) {
+  showBusy(busyKey);
+  try {
+    const r = await fetch(`/api/roast/${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || `Greška ${r.status}`);
+    return j;
+  } finally {
+    hideBusy();
   }
-  const sp = state.speaking ? state.geo[state.speaking] : null;
-  if (sp) moveSpot(state.speaking);
 }
-
-function moveSpot(key) {
-  const g = state.geo[key]; const spot = $("#spot");
-  if (!g) { spot.classList.remove("on"); return; }
-  spot.style.left = `${g.x}px`;
-  spot.style.top = `${g.head}px`;
-  spot.style.width = spot.style.height = `${g.size * 1.9}px`;
-  spot.classList.add("on");
+function showBusy(key) {
+  const [t, s] = BUSY[key] || ["Radim…", ""];
+  $("#busyText").textContent = t;
+  $("#busySub").textContent = s;
+  $("#busy").hidden = false;
 }
+function hideBusy() { $("#busy").hidden = true; }
 
-function bindUI() {
-  $("#composer").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const prompt = $("#prompt").value.trim();
-    if (prompt.length < 10) return toast("Give the council a real decision, at least a sentence.");
-    const mode = $('input[name="mode"]:checked').value;
-    $("#convene").disabled = true;
-    const r = await fetch("/api/council", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ prompt, mode }) });
-    const j = await r.json();
-    $("#convene").disabled = false;
-    if (!r.ok) return toast(j.error || "Could not start the council.");
-    attach(j.id);
-  });
-  const openFrom = (e) => { const b = e.target.closest("[data-seat]"); if (b) openCard(b.dataset.seat); };
-  $("#seats").addEventListener("click", openFrom);
-  $("#plates").addEventListener("click", openFrom);
-  $("#seats").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFrom(e); } });
-  $("#feed").addEventListener("click", (e) => { const c = e.target.closest(".feed-card"); if (c) openCard(c.dataset.seat, Number(c.dataset.round)); });
-  $("#waitHistory").addEventListener("click", openHistory);
-  $("#waitGuide").addEventListener("click", openGuide);
-  $("#guideBtn").addEventListener("click", openGuide);
-  document.addEventListener("click", async (e) => {
-    if (e.target.closest("[data-copy-example]")) {
-      try { await navigator.clipboard.writeText("/roast-room " + EXAMPLE); toast("Copied. Paste it into Claude Code."); }
-      catch { toast("Copy didn't work here. Select the text and copy it."); }
-    }
-    if (e.target.closest("[data-pdf]")) savePdf(e.target.closest("[data-pdf]"));
-  });
-  $("#historyBtn").addEventListener("click", openHistory);
-  $("#newBtn").addEventListener("click", reset);
-  $("#verdictSheet").addEventListener("click", (e) => { if (e.target.id === "verdictSheet" || e.target.closest("[data-close]")) $("#verdictSheet").hidden = true; });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("#verdictSheet").hidden = true; });
-  // Clicking the dimmed backdrop around a card, the guide, or past sessions closes it (Escape already does).
-  // Both press and release must land outside the box, so a text selection dragged out of it never closes it.
-  $$("dialog.card-dialog").forEach((d) => {
-    const outside = (e) => {
-      const r = d.getBoundingClientRect();
-      return e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
-    };
-    let pressedOutside = false;
-    d.addEventListener("pointerdown", (e) => { pressedOutside = outside(e); });
-    d.addEventListener("click", (e) => { if (pressedOutside && outside(e)) d.close(); pressedOutside = false; });
-  });
-  $$(".speed button").forEach((b) => b.addEventListener("click", () => {
-    player.speed = Number(b.dataset.speed);
-    $$(".speed button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-  }));
-  $("#skipBtn").addEventListener("click", () => player.skip());
-}
-
-// ------------------------------------------------------------- the player
-// Every event goes through one ordered queue. Seats speak one at a time, at a
-// readable pace, even though the API answers them in parallel. Skip ahead drains
-// whatever is queued instantly; new events after that animate again.
-const player = {
-  q: [], busy: false, epoch: 0, speed: 1, fast: false, timers: new Set(),
-  push(ev) { this.q.push(ev); this.info(); this.pump(); },
-  async pump() {
-    if (this.busy) return;
-    this.busy = true;
-    const my = this.epoch;
-    while (this.q.length && my === this.epoch) {
-      const ev = this.q.shift();
-      this.info();
-      hideWait();
-      try { await handle(ev); } catch (e) { console.error(e); }
-    }
-    if (my === this.epoch) { this.busy = false; this.fast = false; this.info(); }
-  },
-  sleep(ms) {
-    if (this.fast || ms <= 0) return Promise.resolve();
-    return new Promise((res) => { const t = setTimeout(() => { this.timers.delete(o); res(); }, ms / this.speed); const o = { t, res }; this.timers.add(o); });
-  },
-  flushTimers() { for (const o of this.timers) { clearTimeout(o.t); o.res(); } this.timers.clear(); },
-  skip() { this.fast = true; this.flushTimers(); },
-  reset() { this.epoch++; this.q.length = 0; this.fast = true; this.flushTimers(); this.busy = false; this.fast = false; this.info(); },
-  info() {
-    const waiting = this.q.filter((e) => e.type === "seat_done").length;
-    $("#queueInfo").textContent = waiting ? `${waiting} lines up next` : "";
-  },
+// ------------------------------------------------------------- helpers
+const byRisk = (list) => [...list].sort((a, b) => b.risk - a.risk || a.id.localeCompare(b.id));
+const aById = (id) => state.assumptions.find((a) => a.id === id);
+const round = (id) => (state.rounds[id] ||= { questions: null, answers: [], known: null, test: null, evidence: { text: "", files: [] }, result: null });
+const curA = () => aById(state.current);
+const dots = (n) => `<span class="dots">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`;
+const bars = (n) => `<span class="bars ${n <= 2 ? "weak" : ""}">${[1, 2, 3, 4].map((i) => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`;
+const pill = (status, extra = "") => `<span class="st ${STATUS[status][1]} ${extra}">${STATUS[status][0]}</span>`;
+const tagOf = (t) => ({ podatak: ["t-data", "Podatak"], ai_procjena: ["t-ai", "AI procjena"], dokaz: ["t-proof", "Dokaz"], pretpostavka: ["t-assume", "Pretpostavka"] }[t] || ["t-verify", t]);
+const tag = (t) => { const [c, l] = tagOf(t); return `<span class="tag ${c}">${esc(l)}</span>`; };
+const nextUntested = () => byRisk(state.assumptions).find((a) => a.status === "untested") || byRisk(state.assumptions).find((a) => a.status === "unclear") || null;
+const progress = () => {
+  const c = { untested: 0, unclear: 0, proven: 0, refuted: 0 };
+  for (const a of state.assumptions) c[a.status] = (c[a.status] || 0) + 1;
+  return c;
 };
 
-// ------------------------------------------------------------- session wiring
-function reset() {
-  state.es?.close();
-  player.reset();
-  Object.assign(state, { session: null, options: [], weights: {}, active: [], round: 0, cards: { 1: {}, 2: {}, 3: {} }, replaying: false, verdict: null, links: [], speaking: null, setup: null, wait: null });
-  hideWait();
-  $("#stage").classList.remove("live");
-  $("#topic").hidden = true;
-  $("#composer").hidden = state.runner !== "api";
-  $("#waiting").hidden = state.runner === "api";
-  $("#caption").hidden = true;
-  $("#cruxes").hidden = true;
-  $("#plate").hidden = true;
-  $("#playbar").hidden = true;
-  $("#newBtn").hidden = true;
-  $("#verdictSheet").hidden = true;
-  $("#panelHead").textContent = "Getting started";
-  $("#feed").innerHTML = GUIDE;
-  $$(".vote").forEach((b) => b.remove());
-  renderSeats(state.board);
-  $$(".seat").forEach((el) => { el.classList.remove("absent", "speaking", "thinking", "addressed"); $(".bust", el).dataset.shape = "base"; });
-  $$(".nameplate").forEach((el) => { el.classList.remove("absent", "speaking"); $(".chip", el).hidden = true; $(".score", el).hidden = true; $(".pips", el).innerHTML = ""; });
-  $("#spot").classList.remove("on");
-  $$(".stepper li").forEach((li) => li.classList.remove("active", "done"));
-  drawLinks();
-}
-
-function begin(id) {
-  reset();
-  state.session = id;
-  $("#composer").hidden = true;
-  $("#waiting").hidden = true;
-  $("#newBtn").hidden = false;
-  $("#playbar").hidden = false;
-  $("#panelHead").textContent = "Key points";
-  $("#feed").innerHTML = '<div class="empty">One line per seat as the council talks. Click a seat to read its full card.</div>';
-  $("#stage").classList.add("live");
-  chairSays("The council is taking their seats", { dots: true });
-}
-
-function attach(id) {
-  begin(id);
-  const es = new EventSource(`/api/stream/${id}`);
-  state.es = es;
-  es.onmessage = (m) => {
-    const ev = JSON.parse(m.data);
-    if (ev.type === "end") { es.close(); refreshUsage(); return; }
-    if (ev.type === "delta") return; // seats speak from their finished cards
-    if (ev.type === "usage") return refreshUsage();
-    if (ev.type === "seat_error") return toast(`${state.byKey[ev.seat].short} hit an error: ${ev.error}`);
-    player.push(ev);
-  };
-  es.onerror = () => { /* the browser retries; the server replays from the start */ };
-}
-
-// ------------------------------------------------------------- event handling
-const STEP_OF = { setup: "setup", round1: "round1", cruxes: "cruxes", round2: "round2", draft: "round3", round3: "round3", skip3: "round3", verdict: "verdict" };
-const ORDER = ["setup", "round1", "cruxes", "round2", "round3", "verdict"];
-
-function setStep(step) {
-  const idx = ORDER.indexOf(step);
-  $$(".stepper li").forEach((li) => {
-    const i = ORDER.indexOf(li.dataset.step);
-    li.classList.toggle("done", i < idx);
-    li.classList.toggle("active", i === idx);
-  });
-}
-
-async function handle(ev) {
-  switch (ev.type) {
-    case "phase": {
-      state.wait = { phase: ev.phase, at: ev.at || Date.now() };
-      setStep(STEP_OF[ev.phase] || "setup");
-      feedPhase(ev.label);
-      const thinking = ["setup", "cruxes", "draft", "verdict"].includes(ev.phase);
-      if (thinking || ev.phase === "skip3") {
-        chairSays(ev.label.replace(/^The Chair is /, "").replace(/^./, (c) => c.toUpperCase()), { dots: thinking });
-        await player.sleep(1400);
-      }
-      break;
-    }
-    case "setup": state.setup = ev; await onSetup(ev); await player.sleep(1800); break;
-    case "round_start": onRoundStart(ev.round); break;
-    case "seat_start": $(`#seat-${ev.seat}`)?.classList.add("thinking"); break;
-    case "seat_done": await onSeatDone(ev); break;
-    case "round_done": state.wait = null; updateOptions(ev.scores); break;
-    case "cruxes": await onCruxes(ev); break;
-    case "draft": await onDraft(ev.draft); break;
-    case "verdict": state.wait = null; onVerdict(ev); break;
-    case "error": state.wait = null; toast(`The council stopped: ${ev.error}`); chairSays(`The council stopped: ${ev.error}`); break;
-  }
-}
-
-async function onSetup(ev) {
-  if (ev.seats.some((k) => !state.byKey[k])) await refreshSeats(); // a seat added since the page loaded
-  // seat the default board plus anyone this council called in; past the table's limit, only this council
-  const both = [...new Set([...state.board, ...ev.seats])];
-  renderSeats(both.length <= MAX_TABLE ? both : ev.seats);
-  state.options = ev.options;
-  state.weights = ev.weights;
-  state.active = ev.seats;
-  $("#topic").hidden = false;
-  $("#topicTitle").textContent = ev.title;
-  typeIn($("#topicTitle"));
-  $("#options").innerHTML = ev.options.map((o) => `
-    <div class="opt" data-opt="${o.id}"><span class="id">${o.id}</span><span class="label">${esc(o.label)}</span><span class="val">-</span><span class="bar"><i></i></span></div>`).join("");
-  for (const s of state.table.map((k) => state.byKey[k])) {
-    const absent = !ev.seats.includes(s.key);
-    $(`#seat-${s.key}`).classList.toggle("absent", absent);
-    const pl = $(`#plate-${s.key}`);
-    pl.classList.toggle("absent", absent);
-    const w = ev.weights[s.key]?.weight || 1;
-    pl.title = `Weight ${w} of 3: ${ev.weights[s.key]?.reason || ""}`;
-  }
-  chairSays(ev.title, { tag: ev.mode === "quick" ? "Quick council" : "Full council" });
-}
-
-function updateOptions(scores) {
-  const best = Object.entries(scores).sort((a, b) => (b[1].score ?? 0) - (a[1].score ?? 0))[0]?.[0];
-  for (const [id, v] of Object.entries(scores)) {
-    const el = $(`.opt[data-opt="${id}"]`); if (!el) continue;
-    $(".val", el).textContent = v.score ?? "-";
-    $(".bar i", el).style.width = `${(v.score || 0) * 10}%`;
-    el.classList.toggle("lead", id === best);
-    el.title = v.math;
-  }
-}
-
-function onRoundStart(round) {
-  state.round = round;
-  state.links = [];
-  drawLinks();
-  $("#cruxes").hidden = true;
-  chairSays(`${["", "Round 1: opening positions", "Round 2: the debate", "Round 3: the vote"][round]}`, { dots: true, tag: "The floor is open" });
-}
-
-// ------------------------------------------------------------- talking
-const clean = (t) => String(t || "").replace(/\s*\((?:S\d+|source[^)]*)[^)]*\)/gi, "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
-
-function firstSentences(t, max) {
-  const parts = t.match(/[^.!?]+[.!?]+["”)]?\s*|[^.!?]+$/g) || [t];
-  let out = "";
-  for (const p of parts) { if (out && (out + p).length > max) break; out += p; }
-  return shorten(out.trim(), max + 40);
-}
-
-/** The line a seat says out loud: the headline of its card, not the whole card. */
-function lineFor(round, p, max = 170) {
-  if (round === 1) return firstSentences(clean(p.call || p.stance), max);
-  if (round === 2) {
-    let t = clean(p.disagreeLine || p.stance);
-    // "Graham. His argument..." reads as talking to him: "Graham, his argument..."
-    t = t.replace(/^([A-Za-z][\w.' ]{0,24})[.:,]\s+(\S+)/, (m, name, next) => !seatKey(name) ? m : `${state.byKey[seatKey(name)].short}, ${/^I('|$)/.test(next) ? next : next[0].toLowerCase() + next.slice(1)}`);
-    return firstSentences(t, max);
-  }
-  return firstSentences(clean(p.oneLine || p.amendment), max);
-}
-
-function shapesFor(word) {
-  const out = [];
-  for (const ch of word.toLowerCase()) {
-    const s = "aei".includes(ch) ? "open" : "ouwy".includes(ch) ? "mid" : "mbpf".includes(ch) ? "base" : null;
-    if (s && s !== out[out.length - 1]) out.push(s);
-  }
-  return out.length ? out : ["mid"];
-}
-
-function setShape(key, shape) { const b = $(`#seat-${key} .bust`); if (b) b.dataset.shape = shape; }
-
-function setSpeaker(key, target) {
-  state.speaking = key;
-  $$(".seat").forEach((el) => { el.classList.toggle("speaking", el.dataset.seat === key); el.classList.toggle("addressed", el.dataset.seat === target); });
-  $$(".nameplate").forEach((el) => el.classList.toggle("speaking", el.dataset.seat === key));
-  const el = key && $(`#seat-${key}`);
-  if (el) {
-    el.classList.remove("thinking");
-    // lean toward whoever they're answering
-    const g = state.geo[key], tg = target && state.geo[target];
-    el.style.transform = tg ? `translateX(${Math.sign(tg.x - g.x) * g.size * 0.04}px) rotate(${Math.sign(tg.x - g.x) * 2.5}deg) scale(1.05)` : "scale(1.05)";
-    moveSpot(key);
-  } else $("#spot").classList.remove("on");
-  $$(".seat").forEach((s) => { if (s.dataset.seat !== key) s.style.transform = ""; });
-}
-
-function captionFor(who) {
-  $("#cruxes").hidden = true;
-  $("#plate").hidden = true;
-  const c = $("#caption");
-  c.hidden = false;
-  c.style.animation = "none"; void c.offsetWidth; c.style.animation = "";
-  const s = state.byKey[who];
-  $("#capAv").className = `cap-av${s ? "" : " chair"}`;
-  $("#capAv").innerHTML = `<img src="${s ? portrait(who) : "/brand/ais-symbol.png"}" alt="">`;
-  $("#capWho").textContent = s ? s.name : "The Chair";
-}
-
-function chairSays(text, { dots = false, tag = "" } = {}) {
-  setSpeaker(null);
-  captionFor(null);
-  $("#capTag").textContent = tag;
-  const p = $("#capText");
-  p.className = "cap-text chair";
-  p.innerHTML = esc(text) + (dots ? '<span class="dots"><i></i><i></i><i></i></span>' : "");
-  $("#capSub").textContent = "";
-}
-
-async function speak(key, text, { tag = "", target = null, sub = "" } = {}) {
-  setSpeaker(key, target);
-  captionFor(key);
-  $("#capTag").textContent = tag;
-  $("#capSub").textContent = "";
-  const p = $("#capText");
-  p.className = "cap-text";
-  const words = text.split(" ").filter(Boolean);
-  p.innerHTML = words.map((w) => `<span class="w">${esc(w)}</span> `).join("");
-  const spans = $$(".w", p);
-  for (let i = 0; i < words.length; i++) {
-    if (player.fast) break;
-    const w = words[i];
-    spans[i].classList.add("on");
-    const shapes = shapesFor(w.replace(/[^a-z]/gi, ""));
-    const dur = Math.max(170, w.length * 52);
-    const per = dur / (shapes.length + 1);
-    for (const sh of shapes) { setShape(key, sh); await player.sleep(per); }
-    setShape(key, "base");
-    await player.sleep(per + (/[.!?]["”)]?$/.test(w) ? 340 : /[,;:]$/.test(w) ? 170 : 25));
-  }
-  spans.forEach((s) => s.classList.add("on"));
-  setShape(key, "base");
-  $("#capSub").innerHTML = sub;
-  await player.sleep(1300);
-}
-
-// idle blinking for everyone, so the room feels alive between lines
-const blinking = new Set();
-function startBlinking() {
-  const blink = (key) => {
-    const b = $(`#seat-${key} .bust`);
-    if (b && b.dataset.shape === "base") {
-      b.dataset.shape = "blink";
-      setTimeout(() => { if (b.dataset.shape === "blink") b.dataset.shape = "base"; }, 130);
-    }
-    setTimeout(() => blink(key), 2400 + Math.random() * 4200);
-  };
-  state.table.filter((k) => !blinking.has(k)).forEach((k, i) => { blinking.add(k); setTimeout(() => blink(k), 600 + i * 530); });
-}
-
-async function onSeatDone(ev) {
-  const { round, seat, text, parsed, quotes } = ev;
-  state.cards[round][seat] = { text, parsed, quotes };
-  const s = state.byKey[seat];
-  const top = topOption(parsed.optionScores);
-  const line = lineFor(round, parsed);
-  let tag = ROUND_NAME[round], sub = "", target = null;
-  if (round === 1) {
-    tag = `${stanceWord(parsed.stance)}${top ? ` · backs ${top.id} (${top.v}/10)` : ""}`;
-  } else if (round === 2) {
-    const tgt = parsed.disagreeWith ? state.byKey[parsed.disagreeWith] : null;
-    if (tgt) {
-      target = tgt.key;
-      tag = `Pushes back on ${tgt.short}`;
-      state.links = state.links.filter((l) => l.from !== seat);
-      state.links.push({ from: seat, to: tgt.key });
-      drawLinks();
-    }
-    sub = /^yes/i.test(parsed.moved) ? "Changed position" : "";
-  } else {
-    const v = parsed.vote || "endorse";
-    tag = `Votes ${v}`;
-
-  }
-  feedCard(round, seat, parsed);
-  await speak(seat, line || "I'll put it in my card.", { tag, target, sub });
-
-  const pl = $(`#plate-${seat}`);
-  const chip = $(".chip", pl);
-  chip.hidden = round === 3; // the vote stamp says it
-  chip.className = "chip";
-  if (round === 3) {
-    const v = parsed.vote || "endorse";
-    chip.textContent = v;
-    chip.classList.add(v);
-    $(`#seat-${seat} .vote`)?.remove();
-    const stamp = document.createElement("div");
-    stamp.className = `vote ${v}`;
-    stamp.textContent = v.toUpperCase();
-    $(`#seat-${seat}`).appendChild(stamp);
-  } else chip.textContent = stanceWord(parsed.stance);
-  if (top) { const sc = $(".score", pl); sc.hidden = false; sc.textContent = `${top.id} ${top.v}`; sc.title = `Highest score: option ${top.id}`; }
-  setSpeaker(null);
-  void s;
-}
-
-function stanceWord(t = "") {
-  const m = t.match(/strong yes|conditional yes|strong no|yes|no/i);
-  if (!m) return "Spoke";
-  const w = m[0].toLowerCase();
-  return w === "conditional yes" ? "Yes, if" : w[0].toUpperCase() + w.slice(1);
-}
-
-function topOption(scores = {}) {
-  const e = Object.entries(scores).sort((a, b) => b[1] - a[1])[0];
-  return e ? { id: e[0], v: e[1] } : null;
-}
-const shorten = (t, n) => (t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : t);
-const face = (k) => `<img src="${portrait(k)}" alt="${esc(state.byKey[k]?.short || k)}" title="${esc(state.byKey[k]?.short || k)}">`;
-
-async function onCruxes(ev) {
-  setSpeaker(null);
-  $("#caption").hidden = true;
-  const c = $("#cruxes");
-  c.hidden = false;
-  c.innerHTML = `<div class="head">${ev.unanimous ? "Too much agreement. The Chair pushes back." : "What they're fighting about"}</div>` +
-    ev.cruxes.map((x, i) => `<div class="crux" style="animation-delay:${i * 0.18}s"><b>${esc(x.question)}</b><div class="sides">${x.sides.map((sd) => `<span class="side"><span class="faces">${sd.seats.filter((k) => state.byKey[k]).map(face).join("")}</span>${esc(shorten(sd.position, 48))}</span>`).join("")}</div></div>`).join("");
-  const f = document.createElement("div");
-  f.className = "feed-note";
-  f.innerHTML = `<b>The fight:</b> ${ev.cruxes.map((x) => esc(x.question)).join(" ")}`;
-  feedAppend(f);
-  await player.sleep(3500 + 1800 * ev.cruxes.length);
-}
-
-async function onDraft(d) {
-  chairSays(`Proposal: ${d.label} on option ${d.option}. ${firstSentences(clean(d.recommendation), 140)}`, { tag: "Up for a vote" });
-  const f = document.createElement("div");
-  f.className = "feed-note";
-  f.innerHTML = `<b>Up for a vote:</b> ${esc(d.label)} on option ${esc(d.option)}.`;
-  feedAppend(f);
-  await player.sleep(4200);
-}
-
-// ------------------------------------------------------------- rebuttal arcs
-function drawLinks() {
-  const svg = $("#links");
-  const stage = $("#stage");
-  const w = stage.clientWidth, h = stage.clientHeight;
-  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-  const links = state.links || [];
-  const col = "#38bdf8";
-  svg.innerHTML = `<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker></defs>` +
-    links.map(({ from, to }, i) => {
-      const a = state.geo[from], b = state.geo[to];
-      if (!a || !b) return "";
-      const y1 = a.top - 6, y2 = b.top - 6;
-      const mx = (a.x + b.x) / 2, my = Math.min(y1, y2) - Math.min(90, Math.abs(a.x - b.x) * 0.22) - 10;
-      return `<path class="${i < links.length - 1 ? "old" : ""}" d="M${a.x},${y1} Q${mx},${my} ${b.x},${y2}" stroke="${col}" marker-end="url(#arrow)"/>`;
-    }).join("");
-}
-
-// ------------------------------------------------------------- feed + cards
-function feedAppend(node) {
-  const feed = $("#feed");
-  $(".empty", feed)?.remove();
-  feed.appendChild(node);
-  feed.scrollTop = feed.scrollHeight;
-}
-function feedPhase(label) {
-  const d = document.createElement("div");
-  d.className = "feed-phase";
-  d.textContent = label.replace(/^The Chair is /, "Chair: ");
-  feedAppend(d);
-}
-function feedCard(round, seat, parsed) {
-  const s = state.byKey[seat];
-  const d = document.createElement("div");
-  d.className = "feed-card";
-  d.dataset.seat = seat;
-  d.dataset.round = round;
-  const top = topOption(parsed.optionScores);
-  const tgt = parsed.disagreeWith ? state.byKey[parsed.disagreeWith]?.short : "";
-  const what = round === 1 ? `${stanceWord(parsed.stance)}${top ? `, backs ${top.id}` : ""}` : round === 2 ? (tgt ? `vs ${tgt}` : "Debate") : `Votes ${parsed.vote || "endorse"}`;
-  d.innerHTML = `<img class="av" src="${portrait(seat)}" alt=""><div><div class="h">${esc(s.short)}<span class="r">${esc(what)}</span></div><p>${esc(lineFor(round, parsed, 105))}</p></div>`;
-  feedAppend(d);
-}
-
-function openCard(seat, round) {
-  const s = state.byKey[seat];
-  const rounds = [3, 2, 1].filter((r) => state.cards[r][seat]);
-  const r = round || rounds[0];
-  const c = state.cards[r]?.[seat];
-  $("#cardBody").innerHTML = `
-    <div class="card-head"><img src="${portrait(seat)}" alt=""><div><div class="label">${esc(s.pillar)}</div><h3>${esc(s.name)}</h3><p class="muted" style="margin:0">Owns the question: ${esc(s.question)}</p></div></div>
-    ${rounds.length > 1 ? `<p style="margin:0 0 6px">${rounds.slice().reverse().map((x) => `<button class="ghost" data-r="${x}" style="margin-right:6px">${ROUND_NAME[x]}</button>`).join("")}</p>` : ""}
-    ${c ? `<pre>${esc(c.text)}</pre>${c.quotes.length ? `<ul class="qcheck">${c.quotes.map((q) => `<li class="${q.verified ? "" : "bad"}">"${esc(shorten(q.quote, 110))}" (${q.source}) ${q.verified ? "verified in the brain" : "not found in the brain"}</li>`).join("")}</ul>` : ""}` : `<p class="muted">This seat has not spoken yet.</p>`}
-    <p class="muted" style="font-size:12px">A simulated advisor built from ${esc(s.name)}'s public work. Not the person.</p>`;
-  $$("#cardBody [data-r]").forEach((b) => b.addEventListener("click", () => openCard(seat, Number(b.dataset.r))));
-  const dlg = $("#cardDialog");
-  if (!dlg.open) dlg.showModal();
-}
-
-// ------------------------------------------------------------- verdict
-// the Chair should write display names; map any raw seat key just in case
-const seatKey = (x) => { const k = String(x).toLowerCase().replace(/\s+/g, ""); return state.byKey[k] ? k : state.seats.find((s) => s.short.toLowerCase() === String(x).toLowerCase() || s.name.toLowerCase() === String(x).toLowerCase())?.key; };
-const seatName = (x) => state.byKey[seatKey(x)]?.short || x;
-
-function labelClass(l) { return /DON'T/.test(l) ? "dont" : /RESHAPE/.test(l) ? "reshape" : /WAIT/.test(l) ? "wait" : "go"; }
-
-function onVerdict(ev) {
-  const v = ev.verdict;
-  state.verdict = ev;
-  setStep("verdict");
-  setSpeaker(null);
-  $("#caption").hidden = true;
-  $("#cruxes").hidden = true;
-  state.links = [];
-  drawLinks();
-  $("#stage").classList.remove("live");
-  updateOptions(v.scores);
-  const opt = (id) => state.options.find((o) => o.id === id)?.label || id;
-  const seats = ev.seats;
-  const mk = seatKey(v.minority.seat);
-  const short = (t, n) => esc(shorten(clean(t || ""), n));
-  const html = `
-    <div class="v-top">
-      <div><div class="label">The council's verdict</div><span class="v-label ${labelClass(v.label)}">${esc(v.label)}</span></div>
-      <div class="actions"><button class="pill" type="button" data-pdf>Download PDF</button><button class="ghost" data-close>Back to the table</button></div>
-    </div>
-    <p class="v-call">${esc(v.call)}</p>
-    <div class="v-grid">
-      <div class="v-sec"><h3>Scores</h3><div class="v-opts">${state.options.map((o) => `
-        <div class="opt ${o.id === v.recommended ? "lead" : ""}"><span class="id">${o.id}</span><span class="label">${esc(o.label)}</span><span class="val">${v.scores[o.id]?.score ?? "-"}</span><span class="bar"><i style="width:${(v.scores[o.id]?.score || 0) * 10}%"></i></span></div>`).join("")}</div>
-        <p class="v-meta">Confidence ${v.confidence ?? "-"}/10${v.votes ? ` · ${v.votes.endorse || 0} endorse, ${v.votes.amend || 0} amend, ${v.votes.dissent || 0} dissent` : ""}</p>
-      </div>
-      <div class="v-sec"><h3>Why</h3><ul class="v-why">${v.why.slice(0, 3).map((w) => { const k = seatKey(w.seat); return `<li>${k ? `<img class="av" src="${portrait(k)}" alt="">` : ""}<span>${short(w.point, 150)}</span></li>`; }).join("")}</ul></div>
-      <div class="v-sec"><h3>Watch out</h3><div class="minority"><div class="who">${mk ? `<img class="av" src="${portrait(mk)}" alt="">` : ""}${esc(seatName(v.minority.seat))}</div><q>${short(v.minority.quote, 170)}</q></div></div>
-      <div class="v-sec"><h3>Next steps</h3><ul class="v-steps">${v.next_steps.slice(0, 3).map((n) => `<li><b>${esc(n.when)}</b> ${short(n.action, 120)}</li>`).join("")}</ul>
-        <p class="v-meta"><b>Kill it if:</b> ${short(v.kill_criteria, 140)}</p></div>
-    </div>
-    <details class="v-more"><summary>Full detail</summary>
-      <div class="v-grid">
-        <div class="v-sec"><h3>Where they fought</h3><ul>${v.fights.map((f) => `<li><b>${esc(f.crux)}</b> ${esc(f.story)}</li>`).join("")}</ul></div>
-        <div class="v-sec"><h3>Conditions</h3><ol>${v.conditions.map((c) => `<li>${esc(c)}</li>`).join("")}</ol></div>
-        <div class="v-sec v-wide"><h3>Scorecard</h3>
-          <table class="scorecard"><thead><tr><th>Seat</th><th>Weight</th>${state.options.map((o) => `<th>${o.id}</th>`).join("")}<th>Their line</th></tr></thead><tbody>
-          ${seats.map((x) => { const s = state.byKey[x.key]; return `<tr><td><span class="who"><img class="av" src="${portrait(x.key)}" alt="">${esc(s.short)}</span></td><td class="n">${x.weight}</td>${state.options.map((o) => `<td class="n">${x.optionScores?.[o.id] ?? "-"}</td>`).join("")}<td class="line">${short(x.oneLine, 150)}</td></tr>`; }).join("")}
-          </tbody></table>
-          <p class="muted" style="font-size:11.5px;margin-top:8px">Weighted by how much each pillar matters here. ${state.options.map((o) => `${o.id}: ${esc(v.scores[o.id]?.math || "")}`).join(" · ")}</p></div>
-        <div class="v-sec"><h3>Cheapest test</h3><p>${esc(v.cheapest_test)}</p><h3>Revisit</h3><p>${esc(v.revisit)}</p></div>
-        <div class="v-sec"><h3>The strongest objection in full</h3><p>${esc(v.minority.quote)}</p><p class="muted">For this to be right: ${esc(v.minority.would_have_to_be_true)}</p></div>
-        ${v.amendments?.length ? `<div class="v-sec v-wide"><h3>Amendments</h3><ul>${v.amendments.map((a) => `<li><b>${esc(seatName(a.seat))}:</b> ${esc(a.amendment)} <span class="tag">${a.adopted ? "Adopted" : "Not adopted"}: ${esc(a.reason)}</span></li>`).join("")}</ul></div>` : ""}
-      </div>
-    </details>
-    <div class="v-foot"><span class="muted">${esc(v.disclaimer)}</span><button class="ghost" data-close>Back to the table</button></div>`;
-  $("#verdictBody").innerHTML = html;
-  const plate = $("#plate");
-  plate.hidden = false;
-  plate.innerHTML = `<div class="label">The council's verdict</div><span class="v-label ${labelClass(v.label)}">${esc(v.label)}</span><p>${esc(firstSentences(clean(v.call), 150))}</p><div class="row"><button type="button" id="plateOpen">Read the verdict</button><button type="button" data-pdf>Download PDF</button><button type="button" class="alt" id="plateReplay">Replay this council</button></div>`;
-  $("#plateOpen").addEventListener("click", () => ($("#verdictSheet").hidden = false));
-  $("#plateReplay").addEventListener("click", () => replay(state.session));
-  $("#playbar").hidden = true;
-  const f = document.createElement("div");
-  f.className = "feed-note";
-  f.innerHTML = `<b>Verdict: ${esc(v.label)}.</b> ${esc(firstSentences(clean(v.call), 160))}`;
-  feedAppend(f);
-  setTimeout(() => { if (state.verdict === ev) $("#verdictSheet").hidden = false; }, 1600);
-}
-
-// ------------------------------------------------------------- history + replay
-async function openHistory() {
-  const { sessions } = await fetch("/api/sessions").then((x) => x.json());
-  $("#historyList").innerHTML = sessions.length
-    ? sessions.map((s) => `<li><button data-id="${esc(s.id)}"><b>${esc(s.title)}</b><small>${esc(s.id.slice(0, 10))} · ${esc(s.mode)} · ${esc(s.status)}</small></button>${s.status === "done" ? `<button class="pdf" type="button" data-pdf="${esc(s.id)}" title="Download the verdict as a PDF">PDF</button>` : ""}</li>`).join("")
-    : '<li class="muted">No sessions yet. Convene the council once and it shows up here.</li>';
-  $$("#historyList button[data-id]").forEach((b) => b.addEventListener("click", () => { $("#historyDialog").close(); replay(b.dataset.id); }));
-  $("#historyDialog").showModal();
-}
-
-async function replay(id) {
-  const j = await fetch(`/api/sessions/${encodeURIComponent(id)}`).then((x) => x.json());
-  begin(id);
-  state.replaying = true;
-  for (const ev of j.events) {
-    if (["delta", "usage", "seat_error", "end"].includes(ev.type)) continue;
-    player.push(ev);
-  }
-}
-
-// ------------------------------------------------------------- waiting on Claude Code
-// A live council goes quiet for minutes while the seats write in parallel. Instead of a
-// frozen table, say what is happening, how long it has been, and what each seat is weighing.
-const SAME_TIME = "The advisors all write at the same time in Claude Code. Their lines play here as soon as the round is in.";
-function waitCopy(phase) {
-  const n = state.setup?.mode === "quick" ? 2 : 3;
-  return {
-    setup: ["Setting the table", "The Chair is seating the council.", ""],
-    round1: ["Round 1 of " + n, "The advisors are writing their opening positions.", SAME_TIME],
-    round2: ["Round 2 of " + n, "The advisors are reading each other's openings and firing back.", SAME_TIME],
-    round3: ["Round 3 of " + n, "The advisors are voting on the Chair's proposal.", SAME_TIME],
-    cruxes: ["Between rounds", "The Chair is reading the openings and finding where they disagree.", "The fight shows up here next, then the debate starts."],
-    draft: ["Between rounds", "The Chair is turning the debate into a proposal for the vote.", "Next, every advisor votes on it."],
-    skip3: ["Last step", "The Chair is scoring the room and writing the verdict.", "When it lands, you can download it as a PDF."],
-    verdict: ["Last step", "The Chair is scoring the room and writing the verdict.", "When it lands, you can download it as a PDF."],
-  }[phase] || ["Working", "The council is working.", ""];
-}
-const clock = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
-
-function hideWait() {
-  const w = $("#waitcard");
-  if (w.hidden) return;
-  w.hidden = true;
-  $$(".seat.musing").forEach((e) => e.classList.remove("musing"));
-  if (state.capWasShown) $("#caption").hidden = false;
-  if (state.playbarWasShown) $("#playbar").hidden = false;
-}
-
-function tickWait() {
-  const w = state.wait;
-  const idle = !player.busy && !player.q.length;
-  if (!w || !idle || state.replaying || !state.session || state.verdict) return hideWait();
-  const card = $("#waitcard");
-  if (card.hidden) {
-    state.capWasShown = !$("#caption").hidden;
-    $("#caption").hidden = true;
-    $("#cruxes").hidden = true;
-    // speed controls do nothing while the room waits, and they would cover the card
-    state.playbarWasShown = !$("#playbar").hidden;
-    $("#playbar").hidden = true;
-    card.hidden = false;
-    state.museAt = 0;
-  }
-  const [step, head, sub] = waitCopy(w.phase);
-  const elapsed = Date.now() - w.at;
-  $("#wcStep").textContent = step;
-  $("#wcTime").textContent = clock(elapsed);
-  $("#wcHead").textContent = head;
-  $("#wcSub").textContent = sub;
-  $("#wcNudge").hidden = elapsed < 4 * 60 * 1000;
-  const round = Number((w.phase.match(/^round(\d)$/) || [])[1]) || 0;
-  const bar = $("#wcBar").parentElement;
-  const muse = $("#wcMuse");
-  if (round) {
-    const seats = state.active.length ? state.active : state.table;
-    const done = seats.filter((k) => state.cards[round][k]).length;
-    bar.classList.toggle("indeterminate", done === 0);
-    $("#wcBar").style.width = done ? Math.round((done / seats.length) * 100) + "%" : "";
-    // every few seconds, show what one of the still-thinking seats is weighing
-    const pending = seats.filter((k) => !state.cards[round][k]);
-    if (pending.length && Date.now() - (state.museAt || 0) > 5200) {
-      state.museAt = Date.now();
-      state.museIdx = ((state.museIdx ?? -1) + 1) % pending.length;
-      const s = state.byKey[pending[state.museIdx]];
-      muse.classList.add("fade");
-      setTimeout(() => {
-        muse.innerHTML = "<b>" + esc(s.short) + "</b> is weighing: " + esc(s.question.replace(/^./, (c) => c.toLowerCase())) + (done ? " · " + done + " of " + seats.length + " in" : "");
-        muse.classList.remove("fade");
-        $$(".seat").forEach((el) => el.classList.toggle("musing", el.dataset.seat === s.key));
-      }, 300);
-    }
-  } else {
-    bar.classList.add("indeterminate");
-    $("#wcBar").style.width = "";
-    muse.textContent = "";
-    $$(".seat.musing").forEach((e) => e.classList.remove("musing"));
-  }
-}
-
-function openGuide() {
-  $("#guideBody").innerHTML = GUIDE;
-  const d = $("#guideDialog");
-  if (!d.open) d.showModal();
-}
-
-// ------------------------------------------------------------- PDF
-async function savePdf(btn) {
-  const id = btn.dataset.pdf;
-  btn.disabled = true;
-  const old = btn.textContent;
-  btn.textContent = "Making PDF...";
-  try {
-    let setup = state.setup, verdict = state.verdict;
-    if (id) { // a past session from the history list
-      const j = await fetch("/api/sessions/" + encodeURIComponent(id)).then((x) => x.json());
-      setup = j.events.find((e) => e.type === "setup");
-      verdict = [...j.events].reverse().find((e) => e.type === "verdict");
-    }
-    if (!setup || !verdict) throw new Error("This council has no verdict yet.");
-    await downloadVerdictPdf({ setup, verdict, byKey: state.byKey, id: id || state.session });
-  } catch (e) {
-    console.error(e);
-    toast("Couldn't make the PDF: " + (e.message || e));
-  } finally {
-    btn.disabled = false;
-    btn.textContent = old;
-  }
-}
-
-// ------------------------------------------------------------- misc
-let toastTimer;
-function toast(msg) {
+function toast(msg, err = false) {
   const t = $("#toast");
   t.textContent = msg;
+  t.className = `toast ${err ? "err" : ""}`;
   t.hidden = false;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => (t.hidden = true), 6000);
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => (t.hidden = true), err ? 6000 : 3200);
 }
-async function refreshUsage() {
-  const u = await fetch("/api/usage").then((x) => x.json()).catch(() => null);
-  if (!u || !u.calls) { $("#usage").textContent = ""; return; }
-  const k = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : `${Math.round(n / 1000)}k`);
-  $("#usage").textContent = `${u.calls} calls · ${k(u.input + u.cacheRead + u.cacheWrite)} in · ${k(u.output)} out`;
+
+// ------------------------------------------------------------- navigation
+function furthest() {
+  // how far the loop is unlocked for the current assumption
+  if (!state.assumptions.length) return 0;
+  const a = curA();
+  if (!a) return 1;
+  const r = round(a.id);
+  if (r.result) return 5;
+  if (r.test) return 4;
+  if (r.questions) return 2;
+  return 1;
+}
+
+function go(step) {
+  state.step = step;
+  STEPS.forEach((s) => { const v = $(`#v-${s}`); if (v) v.hidden = s !== step; });
+  const f = furthest();
+  $$("#loop li").forEach((li, i) => {
+    const s = li.dataset.step;
+    li.classList.toggle("active", s === step);
+    li.classList.toggle("done", i <= f && s !== step);
+    li.classList.toggle("locked", i > f);
+    li.setAttribute("aria-current", s === step ? "step" : "false");
+  });
+  $("#work").scrollIntoView({ block: "start", behavior: "smooth" });
+  save();
+}
+
+function render() {
+  renderPanel();
+  const step = state.step;
+  if (step === "assumptions") renderAssumptions();
+  if (step === "roast") renderRoast();
+  if (step === "test") renderTest();
+  if (step === "locked") renderLocked();
+  if (step === "light") renderLight();
+  if (step === "idea") $("#ideaText").value = state.idea || "";
+  go(step);
+}
+
+// ------------------------------------------------------------- step 1: idea
+function renderSamples() {
+  $("#samples").innerHTML = SAMPLES.map((s, i) => `<button type="button" data-i="${i}" class="${s.showcase ? "showcase" : ""}">${esc(s.label)}</button>`).join("");
+}
+
+async function onIdea(e) {
+  e.preventDefault();
+  const idea = $("#ideaText").value.trim();
+  if (idea.length < 20) return toast("Napiši bar dvije rečenice: tko, koji problem, što nudiš.", true);
+  if (state.assumptions.length && idea !== state.idea) {
+    // a new idea starts a new session; the old one stays saved on the server
+    const lang = state.lang;
+    state = { ...fresh(), lang };
+  }
+  state.idea = idea;
+  try {
+    const r = await api("assumptions", { idea, lang: state.lang }, "assumptions");
+    state.title = r.title; state.oneLiner = r.oneLiner; state.customer = r.customer;
+    state.assumptions = byRisk(r.assumptions).map((a) => ({ ...a, status: "untested" }));
+    state.current = null; state.rounds = {}; state.log = []; state.id = null;
+    renderAssumptions(); renderPanel(); go("assumptions");
+  } catch (err) { toast(err.message, true); }
+}
+
+// ------------------------------------------------------------- step 2: assumptions
+function renderAssumptions() {
+  $("#aTitle").textContent = state.title || "Pretpostavke";
+  $("#aOneLiner").textContent = state.oneLiner ? `${state.oneLiner}${state.customer ? ` Kupac: ${state.customer}.` : ""}` : "";
+  $$(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(String(b.dataset.show) === String(state.show))));
+  const list = byRisk(state.assumptions);
+  const shown = state.show === "all" ? list : list.slice(0, 3);
+  $("#alist").innerHTML = shown.map((a, i) => `
+    <li class="acard ${i === 0 ? "top" : ""}" data-id="${a.id}">
+      <div class="rank">${i + 1}<small>RIZIK ${a.risk}</small></div>
+      <div class="body">
+        <div class="text">${esc(a.text)}</div>
+        <div class="why">${esc(a.why)}</div>
+        <div class="meta"><span class="type">${esc(TYPE_LABEL[a.type] || a.type)}</span>${pill(a.status)}</div>
+      </div>
+      <div class="side">
+        <div class="risk">
+          <div class="row"><span>utjecaj</span>${dots(a.impact)}</div>
+          <div class="row"><span>nesigurnost</span>${dots(a.uncertainty)}</div>
+        </div>
+        <button class="ghost small" type="button" data-roast="${a.id}">${a.status === "untested" ? "Roastaj ovu" : "Roastaj ponovno"}</button>
+      </div>
+    </li>`).join("");
+  const n = nextUntested();
+  $("#roastTop").disabled = !n;
+  $("#roastTop").textContent = n ? (n.status === "untested" ? "Roastaj najrizičniju" : "Pojačaj najslabiji dokaz") : "Sve je provjereno";
+}
+
+async function startRound(id) {
+  const a = aById(id);
+  if (!a) return;
+  state.current = id;
+  const r = round(id);
+  if (!r.questions) {
+    try {
+      const j = await api("questions", { idea: state.idea, assumption: a, lang: state.lang }, "questions");
+      r.questions = j.questions;
+      r.answers = j.questions.map((q) => ({ q: q.q, a: "" }));
+    } catch (err) { return toast(err.message, true); }
+  }
+  renderRoast(); renderPanel(); go("roast");
+}
+
+// ------------------------------------------------------------- step 3: roast
+function renderRoast() {
+  const a = curA(); if (!a) return;
+  const r = round(a.id);
+  $("#rTitle").textContent = `Roast: ${TYPE_LABEL[a.type] || "pretpostavka"} #${byRisk(state.assumptions).indexOf(a) + 1}`;
+  $("#rAssumption").textContent = a.text;
+  $("#roastForm").innerHTML = (r.questions || []).map((q, i) => `
+    <div class="q">
+      <span class="qn">PITANJE ${i + 1}</span>
+      <label>
+        <span class="qt">${esc(q.q)}</span>
+        <span class="qw">${esc(q.why)}</span>
+        <textarea data-i="${i}" rows="3" placeholder="Što se stvarno dogodilo? Kad, tko, koliko…">${esc(r.answers[i]?.a || "")}</textarea>
+      </label>
+    </div>`).join("");
+}
+
+async function onRoastGo() {
+  const a = curA(); if (!a) return;
+  const r = round(a.id);
+  $$("#roastForm textarea").forEach((t) => { r.answers[Number(t.dataset.i)].a = t.value.trim(); });
+  if (!r.answers.some((x) => x.a)) return toast("Odgovori bar na jedno pitanje. „Ne znam” je valjan odgovor.", true);
+  try {
+    const j = await api("test", { idea: state.idea, assumption: a, answers: r.answers, lang: state.lang }, "test");
+    r.known = j.known; r.test = j.test; r.result = null;
+    renderTest(); go("test");
+  } catch (err) { toast(err.message, true); }
+}
+
+// ------------------------------------------------------------- step 4: test
+function renderTest() {
+  const a = curA(); if (!a) return;
+  const r = round(a.id);
+  const t = r.test; if (!t) return;
+  $("#tTitle").textContent = t.title;
+  $("#tAssumption").textContent = a.text;
+  $("#known").innerHTML = `
+    <h3>Što tvoji odgovori stvarno pokazuju</h3>
+    <ul>${(r.known || []).map((k) => `<li>${tag(k.tag)}<span>${esc(k.text)}</span></li>`).join("")}</ul>`;
+  $("#testcard").innerHTML = `
+    <div class="tc-head">
+      <div><h3>Predloženi test</h3><h2>${esc(KIND_LABEL[t.kind] || t.kind)}</h2></div>
+      <div class="kind"><span class="k">Snaga dokaza</span>${bars(t.strength)}<small>${esc(STRENGTH_LABEL[t.strength] || "")}</small></div>
+    </div>
+    <div class="tc-grid">
+      <div class="wide"><h3>Zašto baš ovaj test</h3><p>${esc(t.why)}</p></div>
+      <div><h3>Koraci</h3><ol>${(t.steps || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ol></div>
+      <div>
+        <h3>Koga tražiš</h3><p>${esc(t.who)}</p>
+        <h3>Gdje ih možeš naći <span class="tag t-verify">provjeri, nije činjenica</span></h3>
+        <ul class="where">${(t.where || []).map((w) => `<li><b>${esc(w.category)}</b><span>${esc((w.examples || []).join(" · "))}</span></li>`).join("")}</ul>
+        <p class="where-note">Ovo su kategorije za traženje, ne potvrđena mjesta. Prvo provjeri postoje li i jesu li aktivna.</p>
+      </div>
+      <div class="wide">
+        <h3>Skripta na jeziku: ${esc((config.langs || []).find((l) => l.code === state.lang)?.label || state.lang)}</h3>
+        <ol class="script">${(t.script || []).map((s, i) => `<li><b>${i + 1}.</b><span>${esc(s)}</span></li>`).join("")}</ol>
+        <button class="ghost small copybtn" type="button" id="copyScript">Kopiraj skriptu</button>
+      </div>
+      <div>
+        <div class="crit"><b>Kriterij prolaza, zapisan prije testa</b>${esc(t.criterion)}</div>
+      </div>
+      <div>
+        <dl class="kv">
+          <dt>uzorak</dt><dd>${esc(String(t.sample))}</dd>
+          <dt>rok</dt><dd>${esc(String(t.deadlineDays))} dana</dd>
+          <dt>trošak</dt><dd>0 € i tvoje vrijeme</dd>
+        </dl>
+      </div>
+    </div>
+    <details class="alts">
+      <summary>Drugi testovi, rangirani po snazi</summary>
+      <ul>${(t.alternatives || []).map((x) => `<li>${bars(x.strength)}<b>${esc(KIND_LABEL[x.kind] || x.kind)}</b><span>${esc(x.why)}</span></li>`).join("")}</ul>
+    </details>`;
+  $("#copyScript")?.addEventListener("click", () => copy((t.script || []).map((s, i) => `${i + 1}. ${s}`).join("\n"), "Skripta kopirana."));
+}
+
+// ------------------------------------------------------------- step 5: locked until evidence
+function renderLocked() {
+  const a = curA(); if (!a) return;
+  const r = round(a.id);
+  $("#lAssumption").textContent = a.text;
+  $("#lCriterion").innerHTML = r.test ? `<div class="crit"><b>Kriterij prolaza, zapisan prije testa</b>${esc(r.test.criterion)}</div>` : "";
+  $("#evText").value = r.evidence.text || "";
+  renderFiles();
+  const done = Boolean(r.result);
+  $("#evidenceForm").hidden = done;
+  $("#verdict").hidden = !done;
+  $("#lockbar").classList.toggle("open", done);
+  $("#lockbar b").textContent = done ? "Otključano: dokazi su predani." : "Sljedeća pretpostavka je zaključana.";
+  $("#lockbar .lock-text").textContent = done ? "Rezultat je upisan u dnevnik dokaza. Semafor se osvježio." : "Otključava se tek kad učitaš što su rekli ili napravili stvarni ljudi. Tvoje mišljenje i AI procjene ne otključavaju.";
+  if (done) renderVerdict();
+  updateEvCount();
+}
+
+function renderFiles() {
+  const r = round(state.current);
+  $("#fileList").innerHTML = r.evidence.files.map((f, i) => `<li><span>${esc(f.name)} <small>${Math.max(1, Math.round(f.text.length / 1024))} KB</small></span><button type="button" data-rm="${i}" aria-label="Ukloni ${esc(f.name)}">×</button></li>`).join("");
+}
+
+function updateEvCount() {
+  const r = round(state.current);
+  const text = $("#evText").value.trim();
+  r.evidence.text = text;
+  const chars = text.length + r.evidence.files.reduce((n, f) => n + f.text.length, 0);
+  const ok = text.length >= 40 || r.evidence.files.length > 0;
+  const el = $("#evCount");
+  el.textContent = ok ? `${r.evidence.files.length} datoteka · ${chars.toLocaleString("hr")} znakova dokaza` : (chars ? "Premalo. Bar jedan cijeli razgovor ili jedna datoteka." : "Nema dokaza.");
+  el.classList.toggle("ok", ok);
+  $("#evGo").disabled = !ok;
+}
+
+async function onFiles(files) {
+  const r = round(state.current);
+  for (const f of files) {
+    if (f.size > 1.5e6) { toast(`${f.name} je prevelika (max 1,5 MB).`, true); continue; }
+    const text = await f.text();
+    r.evidence.files.push({ name: f.name, text });
+  }
+  renderFiles(); updateEvCount(); save();
+}
+
+async function onEvidence() {
+  const a = curA(); if (!a) return;
+  const r = round(a.id);
+  updateEvCount();
+  try {
+    const j = await api("evaluate", { idea: state.idea, assumption: a, test: r.test, evidence: r.evidence, lang: state.lang }, "evaluate");
+    r.result = { ...j, at: new Date().toISOString() };
+    a.status = statusFrom(j);
+    state.log.unshift({ at: r.result.at, aid: a.id, kind: r.test.kind, strength: j.strength, verdict: j.verdict, criterionMet: j.criterionMet, summary: j.summary, files: r.evidence.files.length, chars: r.evidence.text.length + r.evidence.files.reduce((n, f) => n + f.text.length, 0) });
+    renderLocked(); renderPanel(); save();
+  } catch (err) { toast(err.message, true); }
+}
+
+// A light turns green only when the pre-registered criterion was met by a strong enough test.
+function statusFrom(j) {
+  if (j.verdict === "opovrgnuto") return "refuted";
+  if (j.verdict === "potvrdjeno" && j.criterionMet && (j.strength || 0) >= 3) return "proven";
+  return "unclear";
+}
+
+function renderVerdict() {
+  const a = curA(); const r = round(a.id); const j = r.result;
+  const [vl, vc] = VERDICT[j.verdict] || ["Nejasno", "amber"];
+  const weakOk = j.verdict === "potvrdjeno" && a.status !== "proven";
+  $("#verdict").innerHTML = `
+    <div class="vd-head">
+      <div><h3>Rezultat za pretpostavku</h3><h2>${esc(vl)}${j.criterionMet ? " · kriterij ispunjen" : " · kriterij nije ispunjen"}</h2></div>
+      <div class="kind"><span class="k">Snaga dokaza</span>${bars(j.strength)}<small>${esc(STRENGTH_LABEL[j.strength] || "")}</small></div>
+    </div>
+    <p class="vd-sum">${esc(j.summary)}</p>
+    ${weakOk ? `<div class="caveat"><b>Zašto nije zeleno</b>Odgovori idu u prilog pretpostavci, ali test je preslab ili kriterij nije ispunjen. Semafor ostaje žut dok ne doneseš jači dokaz.</div>` : ""}
+    ${j.verdict === "opovrgnuto" ? `<div class="caveat" style="border-color:rgba(157,140,255,.4);background:var(--violet-soft)"><b style="color:var(--violet)">Dobar ishod</b>Opovrgnuta pretpostavka sad, a ne nakon šest mjeseci gradnje. Promijeni ideju ili kupca i vrati se.</div>` : ""}
+    <div><h3>Zaključci iz dokaza</h3>
+      <ul class="concl">${(j.conclusions || []).map((c) => `<li>${tag(c.tag)}<span>${esc(c.text)}${c.source ? `<small>izvor: ${esc(c.source)}</small>` : ""}</span></li>`).join("")}</ul>
+    </div>
+    <div class="caveat"><b>Što ovi dokazi ne mogu pokazati</b>${esc(j.caveat)}</div>
+    <div class="form-row">
+      <p class="hint"><b style="color:var(--ink)">Sljedeći korak:</b> ${esc(j.nextStep)}</p>
+      <span class="st ${vc}">${esc(vl)}</span>
+      <button class="primary" type="button" id="toLight">Upiši u semafor</button>
+    </div>`;
+  $("#toLight").addEventListener("click", () => { renderLight(); go("light"); });
+}
+
+// ------------------------------------------------------------- step 6: traffic light
+function renderLight() {
+  const p = progress();
+  $("#gTitle").textContent = state.title ? `${state.title}: što je još neprovjereno` : "Što je još neprovjereno";
+  $("#lights").innerHTML = `
+    <div class="lightbox red"><div class="n"><i></i>${p.untested}</div><div class="l">Neprovjereno</div><div class="d">Nitko stvaran još nije pitan.</div></div>
+    <div class="lightbox amber"><div class="n"><i></i>${p.unclear}</div><div class="l">Slabo ili nejasno</div><div class="d">Ima dokaza, ali ne dovoljno jakih.</div></div>
+    <div class="lightbox green"><div class="n"><i></i>${p.proven}</div><div class="l">Potvrđeno</div><div class="d">Kriterij ispunjen stvarnim ponašanjem.</div></div>
+    <div class="lightbox violet"><div class="n"><i></i>${p.refuted}</div><div class="l">Opovrgnuto</div><div class="d">Ušteđeni mjeseci. Promijeni smjer.</div></div>`;
+  const n = nextUntested();
+  $("#board").innerHTML = byRisk(state.assumptions).map((a, i) => {
+    const r = state.rounds[a.id];
+    const sub = r?.result ? `${KIND_LABEL[r.test?.kind] || ""} · snaga ${r.result.strength}/4 · ${r.result.criterionMet ? "kriterij ispunjen" : "kriterij nije ispunjen"}` : `rizik ${a.risk} · ${TYPE_LABEL[a.type] || a.type}`;
+    return `<li class="brow ${n && n.id === a.id ? "next" : ""}">
+      <span class="st ${STATUS[a.status][1]}">${i + 1}</span>
+      <div><div class="text">${esc(a.text)}</div><div class="sub">${esc(sub)}</div></div>
+      <div class="act">${pill(a.status)}<button class="ghost small" type="button" data-roast="${a.id}">${a.status === "untested" ? "Roastaj" : "Novi test"}</button></div>
+    </li>`;
+  }).join("");
+  $("#nextBtn").disabled = !n;
+  $("#nextBtn").textContent = n ? (n.status === "untested" ? "Sljedeća najrizičnija" : "Pojačaj najslabiji dokaz") : "Sve pretpostavke su provjerene";
+}
+
+// ------------------------------------------------------------- side panel
+function renderPanel() {
+  const list = byRisk(state.assumptions);
+  $("#pCount").textContent = list.length ? `${progress().proven}/${list.length} zeleno` : "";
+  $("#pLights").innerHTML = list.length ? list.map((a, i) => `<li class="${STATUS[a.status][1]} ${a.id === state.current ? "now" : ""}"><i></i><span>${esc(a.text)}<small>#${i + 1} · ${esc(STATUS[a.status][0])}${a.id === state.current ? " · u obradi" : ""}</small></span></li>`).join("") : `<li class="empty">Pretpostavke se pojave nakon 2. koraka.</li>`;
+  $("#pLogCount").textContent = state.log.length ? `${state.log.length} ${state.log.length === 1 ? "zapis" : "zapisa"}` : "";
+  $("#pLog").innerHTML = state.log.length ? state.log.map((e) => {
+    const a = aById(e.aid);
+    const [vl] = VERDICT[e.verdict] || ["Nejasno"];
+    return `<li><b>${esc(a?.text || "")}</b><span>${esc(e.summary)}</span><span class="m"><span>${new Date(e.at).toLocaleString("hr", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" })}</span><span>${esc(KIND_LABEL[e.kind] || e.kind)}</span>${bars(e.strength)}<span>${esc(vl)}</span><span>${e.files} dat. · ${Math.round(e.chars / 1000)}k zn.</span></span></li>`;
+  }).join("") : `<li class="empty">Svaki predani dokaz ostaje zapisan ovdje: tko, što, koliko jak.</li>`;
+}
+
+// ------------------------------------------------------------- export, saved, misc
+function summaryMarkdown() {
+  const p = progress();
+  const lines = [`# ${state.title || "Ideja"}`, "", state.oneLiner || "", "", `Semafor: ${p.proven} zeleno · ${p.unclear} žuto · ${p.untested} crveno · ${p.refuted} opovrgnuto`, "", "## Pretpostavke po riziku", ""];
+  byRisk(state.assumptions).forEach((a, i) => {
+    lines.push(`${i + 1}. [${STATUS[a.status][0]}] ${a.text} (rizik ${a.risk}: utjecaj ${a.impact} × nesigurnost ${a.uncertainty})`);
+    const r = state.rounds[a.id];
+    if (r?.test) lines.push(`   - Test: ${KIND_LABEL[r.test.kind] || r.test.kind}, snaga ${r.test.strength}/4. Kriterij: ${r.test.criterion}`);
+    if (r?.result) {
+      lines.push(`   - Rezultat: ${VERDICT[r.result.verdict]?.[0] || r.result.verdict}, kriterij ${r.result.criterionMet ? "ispunjen" : "nije ispunjen"}. ${r.result.summary}`);
+      for (const c of r.result.conclusions || []) lines.push(`     - [${tagOf(c.tag)[1]}] ${c.text}${c.source ? ` (izvor: ${c.source})` : ""}`);
+      lines.push(`   - Što dokazi ne pokazuju: ${r.result.caveat}`);
+    }
+  });
+  lines.push("", "## Dnevnik dokaza", "");
+  for (const e of state.log) lines.push(`- ${new Date(e.at).toLocaleString("hr")} · ${aById(e.aid)?.text || ""} · ${KIND_LABEL[e.kind] || e.kind} · snaga ${e.strength}/4 · ${VERDICT[e.verdict]?.[0] || e.verdict}`);
+  lines.push("", "Oznake: Podatak = pročitano iz dokaza. AI procjena = zaključak modela, nije dokaz. Dokaz = iz dokaza i broji se za kriterij. AI nikad nije dokaz potražnje.");
+  return lines.join("\n");
+}
+
+async function copy(text, msg) {
+  try { await navigator.clipboard.writeText(text); toast(msg); }
+  catch { toast("Kopiranje nije uspjelo. Označi tekst ručno.", true); }
+}
+
+async function openSaved() {
+  const ul = $("#savedList");
+  ul.innerHTML = `<li class="empty">Učitavam…</li>`;
+  $("#savedDialog").showModal();
+  try {
+    const r = await fetch("/api/roast/sessions").then((x) => x.json());
+    const items = r.sessions || [];
+    ul.innerHTML = items.length ? items.map((s) => `<li><div><b>${esc(s.title || s.id)}</b><small>${esc(s.id)} · ${s.done}/${s.total} provjereno · ${new Date(s.updated).toLocaleString("hr")}</small></div><button class="ghost small" type="button" data-open="${esc(s.id)}">Otvori</button></li>`).join("") : `<li class="empty">Još nema spremljenih ideja na ovom računalu.</li>`;
+  } catch { ul.innerHTML = `<li class="empty">Poslužitelj nije dostupan.</li>`; }
+}
+
+async function openSession(id) {
+  try {
+    const s = await fetch(`/api/roast/sessions/${encodeURIComponent(id)}`).then((x) => { if (!x.ok) throw new Error("Nema te ideje."); return x.json(); });
+    state = { ...fresh(), ...s, id };
+    $("#savedDialog").close();
+    $("#lang").value = state.lang;
+    render();
+    toast(`Otvoreno: ${state.title || id}`);
+  } catch (err) { toast(err.message, true); }
+}
+
+let newArmed = null;
+function onNew() {
+  const b = $("#newBtn");
+  if (!state.assumptions.length) { state = { ...fresh(), lang: state.lang }; render(); return; }
+  if (newArmed) {
+    clearTimeout(newArmed); newArmed = null;
+    b.textContent = "Nova ideja";
+    state = { ...fresh(), lang: state.lang };
+    save(); render(); toast("Prethodna ideja ostaje u Spremljenima.");
+    return;
+  }
+  b.textContent = "Sigurno? Klikni opet";
+  newArmed = setTimeout(() => { newArmed = null; b.textContent = "Nova ideja"; }, 4000);
+}
+
+// ------------------------------------------------------------- bind
+function bind() {
+  $("#ideaForm").addEventListener("submit", onIdea);
+  $("#samples").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; $("#ideaText").value = SAMPLES[b.dataset.i].text; $("#ideaText").focus(); });
+  $("#lang").addEventListener("change", (e) => { state.lang = e.target.value; save(); });
+  $("#newBtn").addEventListener("click", onNew);
+  $("#savedBtn").addEventListener("click", openSaved);
+  $("#savedList").addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (b) openSession(b.dataset.open); });
+  $$(".seg button").forEach((b) => b.addEventListener("click", () => { state.show = b.dataset.show === "all" ? "all" : 3; renderAssumptions(); save(); }));
+  $("#alist").addEventListener("click", (e) => { const b = e.target.closest("[data-roast]"); if (b) startRound(b.dataset.roast); });
+  $("#board").addEventListener("click", (e) => { const b = e.target.closest("[data-roast]"); if (b) { const r = round(b.dataset.roast); r.questions = null; r.test = null; r.result = null; r.evidence = { text: "", files: [] }; startRound(b.dataset.roast); } });
+  $("#roastTop").addEventListener("click", () => { const n = nextUntested(); if (n) startRound(n.id); });
+  $("#roastBack").addEventListener("click", () => { renderAssumptions(); go("assumptions"); });
+  $("#roastGo").addEventListener("click", onRoastGo);
+  $("#testBack").addEventListener("click", () => { renderRoast(); go("roast"); });
+  $("#testGo").addEventListener("click", () => { renderLocked(); go("locked"); });
+  $("#lockBack").addEventListener("click", () => { renderTest(); go("test"); });
+  $("#evText").addEventListener("input", () => { updateEvCount(); });
+  $("#evText").addEventListener("change", save);
+  $("#evFiles").addEventListener("change", (e) => onFiles([...e.target.files]));
+  const dz = $("#dropzone");
+  ["dragenter", "dragover"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add("over"); }));
+  ["dragleave", "drop"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove("over"); }));
+  dz.addEventListener("drop", (e) => onFiles([...e.dataTransfer.files]));
+  $("#fileList").addEventListener("click", (e) => { const b = e.target.closest("[data-rm]"); if (!b) return; round(state.current).evidence.files.splice(Number(b.dataset.rm), 1); renderFiles(); updateEvCount(); save(); });
+  $("#evGo").addEventListener("click", onEvidence);
+  $("#nextBtn").addEventListener("click", () => { const n = nextUntested(); if (n) startRound(n.id); });
+  $("#exportBtn").addEventListener("click", () => copy(summaryMarkdown(), "Sažetak kopiran kao Markdown."));
+  $("#loop").addEventListener("click", (e) => {
+    const li = e.target.closest("li"); if (!li || !li.classList.contains("done")) return;
+    const s = li.dataset.step;
+    if (s === "idea") { $("#ideaText").value = state.idea; go("idea"); }
+    else if (s === "assumptions") { renderAssumptions(); go("assumptions"); }
+    else if (s === "roast") { renderRoast(); go("roast"); }
+    else if (s === "test") { renderTest(); go("test"); }
+    else if (s === "locked") { renderLocked(); go("locked"); }
+    else if (s === "light") { renderLight(); go("light"); }
+  });
+  $$("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
 }
 
 boot();

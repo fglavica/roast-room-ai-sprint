@@ -1,4 +1,30 @@
-# Roast Room
+# Roast Room · Algebra Sprint AI
+
+**AI peče tvoju ideju, ali ne možeš dalje dok ne doneseš dokaze iz stvarnog svijeta.**
+
+Re-work of the open-source Roast Room for hackathon challenge 10, *Is My Business Idea Any Good?* Young founders in Croatia bring an idea; the app extracts the assumptions it stands on, ranks them by risk, roasts the riskiest one with Mom-Test questions, generates the strongest cheap test in their language with a pass criterion written *before* the test, and then **locks** until they upload what real people said or did. A traffic light shows what is still untested. AI never counts as proof of demand.
+
+```
+1. Ideja → 2. Pretpostavke (po riziku) → 3. Roast → 4. Test (na tvom jeziku) → 5. 🔒 Dokazi → 6. Semafor
+                                              ↑ ─────────── sljedeća najrizičnija ─────────── ┘
+```
+
+## Run it
+
+```bash
+npm start            # http://localhost:4730 — demo mode, no key needed
+npm run smoke:roast  # checks the loop end to end in demo mode
+```
+
+For real generation copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY` (model `claude-opus-5-5` by default; `ROAST_MODEL`, `ROAST_EFFORT`, `ROAST_RUNNER=demo|api` override).
+
+Every conclusion the app shows is tagged **Podatak** (read from your evidence), **AI procjena** (the model's inference, never a proof) or **Dokaz** (from the evidence and counts toward your criterion). Test strength is fixed: 5 past-behaviour interviews > pre-orders > landing-page signups > survey (last).
+
+The original advisor council that this repo started from still runs at http://localhost:4730/council/ and is documented below.
+
+---
+
+# Roast Room (original advisor council)
 
 ![The Roast Room](docs/room.jpg)
 

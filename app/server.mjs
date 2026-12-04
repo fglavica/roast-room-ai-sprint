@@ -6,6 +6,7 @@ import { loadRoster, BOARD } from "./lib/seats.mjs";
 import { startCouncil, getSession, subscribe, listSaved, loadSaved, MODELS } from "./lib/council.mjs";
 import { usage } from "./lib/anthropic.mjs";
 import * as watch from "./lib/watch.mjs";
+import * as roast from "./lib/roast.mjs";
 
 const PORT = Number(process.env.PORT) || 4730;
 const PUBLIC = path.join(APP_ROOT, "public");
@@ -23,11 +24,12 @@ function send(res, code, body, type = "application/json") {
   res.end(typeof body === "string" ? body : JSON.stringify(body));
 }
 
-async function readJson(req) {
+async function readJson(req, limit = 1e5) {
   let raw = "";
-  for await (const c of req) { raw += c; if (raw.length > 1e5) throw new Error("body too large"); }
+  for await (const c of req) { raw += c; if (raw.length > limit) throw Object.assign(new Error("body too large"), { status: 413 }); }
   return raw ? JSON.parse(raw) : {};
 }
+const ROAST_BODY = 2e6; // pasted notes and Forms CSVs
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
@@ -70,13 +72,29 @@ const server = http.createServer(async (req, res) => {
       const j = loadSaved(id) || (x && { id, title: x.title, mode: x.mode, status: x.status, events: x.events });
       return j ? send(res, 200, j) : send(res, 404, { error: "not found" });
     }
+    // ---- the Roast Room loop (idea → assumptions → roast → test → evidence → traffic light)
+    if (p === "/api/roast/config") return send(res, 200, roast.config());
+    if (p === "/api/roast/assumptions" && req.method === "POST") return send(res, 200, await roast.assumptions(await readJson(req, ROAST_BODY)));
+    if (p === "/api/roast/questions" && req.method === "POST") return send(res, 200, await roast.questions(await readJson(req, ROAST_BODY)));
+    if (p === "/api/roast/test" && req.method === "POST") return send(res, 200, await roast.test(await readJson(req, ROAST_BODY)));
+    if (p === "/api/roast/evaluate" && req.method === "POST") return send(res, 200, await roast.evaluate(await readJson(req, ROAST_BODY)));
+    if (p === "/api/roast/sessions" && req.method === "GET") return send(res, 200, { sessions: roast.listSessions() });
+    if (p === "/api/roast/sessions" && req.method === "POST") {
+      const { id, state } = await readJson(req, ROAST_BODY);
+      return send(res, 200, { id: roast.saveSession(id, state) });
+    }
+    if (p.startsWith("/api/roast/sessions/")) {
+      const s = roast.loadSession(decodeURIComponent(p.split("/").pop()));
+      return s ? send(res, 200, s) : send(res, 404, { error: "not found" });
+    }
     // static
-    const file = path.normalize(path.join(PUBLIC, p === "/" ? "index.html" : p));
+    const file = path.normalize(path.join(PUBLIC, p.endsWith("/") ? p + "index.html" : p));
     if (!file.startsWith(PUBLIC) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return send(res, 404, "Not found", "text/plain");
     res.writeHead(200, { "content-type": TYPES[path.extname(file)] || "application/octet-stream", "cache-control": "no-store" });
     fs.createReadStream(file).pipe(res);
   } catch (e) {
-    send(res, 500, { error: String(e.message || e) });
+    const status = Number(e?.status) || (e instanceof SyntaxError ? 400 : 500);
+    send(res, status, { error: String(e.message || e) });
   }
 });
 

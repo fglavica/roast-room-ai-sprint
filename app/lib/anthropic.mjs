@@ -4,13 +4,18 @@ const URL = "https://api.anthropic.com/v1/messages";
 const RETRY = new Set([429, 500, 502, 503, 529]);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function headers() {
+function headers(extra = {}) {
   return {
     "x-api-key": env("ANTHROPIC_API_KEY"),
     "anthropic-version": "2023-06-01",
     "content-type": "application/json",
+    ...extra,
   };
 }
+
+// Server-side refusal fallback: if a safety classifier declines, the API re-runs the
+// request on a fallback model inside the same call. Default routing, no model list to keep.
+const FALLBACK_BETA = "server-side-fallback-2026-07-01";
 
 // Running token tally for the whole app, shown in the UI.
 export const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, calls: 0 };
@@ -64,14 +69,15 @@ export async function stream({ model, system, messages, maxTokens = 2000, onText
 }
 
 /** One call with structured JSON output matching `schema`. */
-export async function json({ model, system, prompt, schema, maxTokens = 4000 }) {
+export async function json({ model, system, prompt, schema, maxTokens = 4000, effort }) {
   for (let attempt = 0; attempt < 6; attempt++) {
     const res = await fetch(URL, {
       method: "POST",
-      headers: headers(),
+      headers: headers({ "anthropic-beta": FALLBACK_BETA }),
       body: JSON.stringify({
         model, system, max_tokens: maxTokens,
-        output_config: { format: { type: "json_schema", schema } },
+        output_config: { format: { type: "json_schema", schema }, ...(effort ? { effort } : {}) },
+        fallbacks: "default",
         messages: [{ role: "user", content: prompt }],
       }),
     });

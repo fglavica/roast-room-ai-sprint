@@ -1,144 +1,213 @@
 <!doctype html>
-<html lang="en">
+<html lang="hr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Roast Room · AI Automation Society</title>
-  <link rel="icon" href="/brand/favicon-ais.png" type="image/png">
+  <title>Roast Room</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F1114'/%3E%3Ccircle cx='16' cy='9' r='3.2' fill='%23FF5C5C'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23FFBE3D'/%3E%3Ccircle cx='16' cy='23' r='3.2' fill='%233FD68C'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <img class="brand-logo" src="/brand/ais-horizontal.svg" alt="AI Automation Society">
-      <span class="brand-rule" aria-hidden="true"></span>
+    <a class="brand" href="/" aria-label="Roast Room, početna">
+      <span class="brand-light" aria-hidden="true"><i class="r"></i><i class="a"></i><i class="g"></i></span>
       <span class="brand-name">Roast Room</span>
-    </div>
-    <ol class="stepper" id="stepper" aria-label="Council progress">
-      <li data-step="setup">Brief</li>
-      <li data-step="round1">Openings</li>
-      <li data-step="cruxes">Fault lines</li>
-      <li data-step="round2">Debate</li>
-      <li data-step="round3">Vote</li>
-      <li data-step="verdict">Verdict</li>
-    </ol>
+      <span class="brand-tag">AI peče ideju. Dokaze donosiš ti.</span>
+    </a>
     <div class="top-actions">
-      <span class="usage" id="usage" title="Tokens used by this app since it started"></span>
-      <button class="ghost" id="guideBtn" type="button">How it works</button>
-      <button class="ghost" id="historyBtn" type="button">Past sessions</button>
-      <button class="ghost" id="newBtn" type="button" hidden>New question</button>
+      <span class="runner" id="runner" title="Kako se generira sadržaj">…</span>
+      <label class="lang">
+        <span>Jezik materijala</span>
+        <select id="lang" aria-label="Jezik generiranih materijala"></select>
+      </label>
+      <button class="ghost" id="savedBtn" type="button">Spremljene ideje</button>
+      <button class="ghost" id="newBtn" type="button">Nova ideja</button>
     </div>
   </header>
 
-  <div class="topic" id="topic" hidden>
-    <div class="topic-main">
-      <div class="label">On the table</div>
-      <h1 id="topicTitle"></h1>
-    </div>
-    <div class="options" id="options"></div>
-  </div>
-
   <main class="layout">
-    <section class="stage-wrap" aria-label="The council table">
-      <div class="stage" id="stage">
-        <div class="wall" aria-hidden="true"></div>
-        <div class="spot" id="spot" aria-hidden="true"></div>
-        <div id="seats"></div>
-        <div class="table" id="table" aria-hidden="true"><img class="etch" src="/brand/ais-symbol.png" alt=""></div>
-        <div id="plates"></div>
-        <svg class="links" id="links" aria-hidden="true"></svg>
+    <!-- the loop -->
+    <nav class="rail" aria-label="Koraci petlje">
+      <ol class="loop" id="loop">
+        <li data-step="idea"><b>1</b><span><strong>Ideja</strong><small>Što gradiš i za koga</small></span></li>
+        <li data-step="assumptions"><b>2</b><span><strong>Pretpostavke</strong><small>Rangirane po riziku</small></span></li>
+        <li data-step="roast"><b>3</b><span><strong>Roast</strong><small>Pitanja o najrizičnijoj</small></span></li>
+        <li data-step="test"><b>4</b><span><strong>Test</strong><small>Na tvom jeziku</small></span></li>
+        <li data-step="locked" class="lock"><b>5</b><span><strong>Dokazi</strong><small>Zaključano dok ih ne doneseš</small></span></li>
+        <li data-step="light"><b>6</b><span><strong>Semafor</strong><small>Što je još neprovjereno</small></span></li>
+      </ol>
+      <p class="loop-back" aria-hidden="true">↺ sljedeća najrizičnija pretpostavka</p>
+      <div class="rail-note">
+        <b>Pravilo kuće</b>
+        AI nikad nije dokaz potražnje. Zeleno svjetlo pale samo stvarni ljudi.
+      </div>
+    </nav>
 
-        <div class="center" id="center">
-          <div class="waiting" id="waiting" hidden>
-            <span class="pulse"><i></i>The room is open</span>
-            <h2 data-type>Bring a decision to the Roast Room</h2>
-            <p>In Claude Code, type the line below with your decision. The council shows up here and argues it out live.</p>
-            <code>/roast-room should I ...</code>
-            <div class="row"><button class="ghost" type="button" id="waitGuide">What to put in your question</button><button class="ghost" type="button" id="waitHistory">Watch a past council</button></div>
+    <!-- the workspace -->
+    <section class="work" id="work" aria-live="polite">
+
+      <!-- 1 idea -->
+      <article class="view" id="v-idea">
+        <header class="vh">
+          <span class="eyebrow">Korak 1 od 6</span>
+          <h1>Koju ideju pečemo?</h1>
+          <p>Napiši je kao da objašnjavaš prijatelju: tko ima problem, kako ga danas rješava, što ti nudiš i tko bi to platio. Ne mora biti uredno.</p>
+        </header>
+        <form id="ideaForm" class="idea-form">
+          <textarea id="ideaText" rows="7" minlength="20" required placeholder="Npr. Studenti u Zagrebu koji žive u podstanarstvu teško nalaze cimera kojem vjeruju. Danas pitaju po grupama na Facebooku. Ja bih napravio..."></textarea>
+          <div class="samples" id="samples" aria-label="Primjeri ideja"></div>
+          <div class="form-row">
+            <p class="hint">Trajanje: oko minute. Dobit ćeš 5 do 7 pretpostavki na kojima ideja stoji ili pada.</p>
+            <button class="primary" type="submit" id="ideaGo">Rastavi na pretpostavke</button>
           </div>
+        </form>
+      </article>
 
-          <form class="composer" id="composer" hidden>
-            <h2 data-type>What decision do you need help with?</h2>
-            <textarea id="prompt" rows="3" placeholder="Give them the decision, your options, a few numbers (revenue, cash, team), and which way you're leaning." required minlength="10"></textarea>
-            <div class="samples" id="samples"></div>
-            <div class="composer-row">
-              <div class="mode" role="radiogroup" aria-label="Council size">
-                <label><input type="radio" name="mode" value="full" checked><span>Full council <small>7 seats, 3 rounds</small></span></label>
-                <label><input type="radio" name="mode" value="quick"><span>Quick <small>4 seats, 2 rounds</small></span></label>
-              </div>
-              <button class="convene" type="submit" id="convene">Convene the council</button>
-            </div>
-          </form>
-
-          <div class="caption" id="caption" hidden>
-            <div class="cap-head">
-              <span class="cap-av" id="capAv"></span>
-              <span class="cap-who" id="capWho"></span>
-              <span class="cap-tag" id="capTag"></span>
-            </div>
-            <p class="cap-text" id="capText"></p>
-            <div class="cap-sub" id="capSub"></div>
+      <!-- 2 assumptions -->
+      <article class="view" id="v-assumptions" hidden>
+        <header class="vh">
+          <span class="eyebrow">Korak 2 od 6</span>
+          <h1 id="aTitle">Pretpostavke</h1>
+          <p id="aOneLiner"></p>
+        </header>
+        <div class="a-tools">
+          <div class="seg" role="radiogroup" aria-label="Koliko pretpostavki prikazati">
+            <button type="button" data-show="3" aria-pressed="true">Top 3</button>
+            <button type="button" data-show="all" aria-pressed="false">Sve</button>
           </div>
-
-          <div class="waitcard" id="waitcard" hidden aria-live="polite">
-            <div class="wc-top"><span class="wc-step" id="wcStep"></span><span class="wc-time" id="wcTime"></span></div>
-            <p class="wc-head" id="wcHead"></p>
-            <p class="wc-sub" id="wcSub"></p>
-            <p class="wc-muse" id="wcMuse"></p>
-            <div class="wc-bar"><i id="wcBar"></i></div>
-            <p class="wc-nudge" id="wcNudge" hidden>Nothing new for a while? Check Claude Code. It may be waiting for you to answer or approve something.</p>
-          </div>
-
-          <div class="cruxes" id="cruxes" hidden></div>
-          <div class="plate" id="plate" hidden></div>
+          <span class="hint">Rizik = utjecaj × nesigurnost. Krećemo od najveće.</span>
         </div>
-
-        <div class="playbar" id="playbar" hidden>
-          <span class="queue" id="queueInfo"></span>
-          <div class="speed" role="radiogroup" aria-label="Playback speed">
-            <button type="button" data-speed="1" aria-pressed="true">1x</button>
-            <button type="button" data-speed="1.6" aria-pressed="false">1.6x</button>
-            <button type="button" data-speed="2.5" aria-pressed="false">2.5x</button>
-          </div>
-          <button type="button" class="skip" id="skipBtn">Skip ahead</button>
+        <ol class="alist" id="alist"></ol>
+        <div class="form-row">
+          <p class="hint">Možeš birati bilo koju, ali najrizičnija ti najbrže štedi vrijeme.</p>
+          <button class="primary" type="button" id="roastTop">Roastaj najrizičniju</button>
         </div>
+      </article>
+
+      <!-- 3 roast -->
+      <article class="view" id="v-roast" hidden>
+        <header class="vh">
+          <span class="eyebrow">Korak 3 od 6 · roast pretpostavke</span>
+          <h1 id="rTitle"></h1>
+          <p class="focus" id="rAssumption"></p>
+        </header>
+        <div class="tip">Odgovaraj onim što se <b>stvarno dogodilo</b>, s brojkama i imenima gdje ih imaš. „Mislim da bi…” ne prolazi. Ako ne znaš, napiši „ne znam”. To je koristan odgovor.</div>
+        <form id="roastForm" class="qlist" aria-label="Roast pitanja"></form>
+        <div class="form-row">
+          <button class="ghost" type="button" id="roastBack">Natrag na pretpostavke</button>
+          <button class="primary" type="button" id="roastGo">Složi test</button>
+        </div>
+      </article>
+
+      <!-- 4 test -->
+      <article class="view" id="v-test" hidden>
+        <header class="vh">
+          <span class="eyebrow">Korak 4 od 6 · test</span>
+          <h1 id="tTitle"></h1>
+          <p class="focus" id="tAssumption"></p>
+        </header>
+        <section class="known" id="known"></section>
+        <section class="testcard" id="testcard"></section>
+        <div class="form-row">
+          <button class="ghost" type="button" id="testBack">Promijeni odgovore</button>
+          <button class="primary" type="button" id="testGo">Krećem u test</button>
+        </div>
+      </article>
+
+      <!-- 5 locked / evidence -->
+      <article class="view" id="v-locked" hidden>
+        <header class="vh">
+          <span class="eyebrow">Korak 5 od 6 · dokazi</span>
+          <h1>Zaključano dok ne doneseš dokaze.</h1>
+          <p class="focus" id="lAssumption"></p>
+        </header>
+        <div class="lockbar" id="lockbar">
+          <span class="lock-ico" aria-hidden="true"></span>
+          <div>
+            <b>Sljedeća pretpostavka je zaključana.</b>
+            <span class="lock-text">Otključava se tek kad učitaš što su rekli ili napravili stvarni ljudi. Tvoje mišljenje i AI procjene ne otključavaju.</span>
+          </div>
+        </div>
+        <div class="criterion" id="lCriterion"></div>
+        <div class="evidence" id="evidenceForm">
+          <div class="ev-grid">
+            <label class="ev-field">
+              <span>Zalijepi bilješke s razgovora ili odgovore</span>
+              <textarea id="evText" rows="9" placeholder="Jedan razgovor po odlomku. Tko je osoba (uloga, ne ime), što je rekla, što je napravila, što je platila…"></textarea>
+            </label>
+            <div class="ev-side">
+              <label class="dropzone" id="dropzone">
+                <input type="file" id="evFiles" accept=".csv,.txt,.md,.tsv,.json" multiple>
+                <b>Dodaj datoteke</b>
+                <span>CSV iz Google Formsa, .txt ili .md bilješke</span>
+              </label>
+              <ul class="files" id="fileList"></ul>
+              <div class="ev-count" id="evCount">Nema dokaza.</div>
+            </div>
+          </div>
+          <div class="form-row">
+            <button class="ghost" type="button" id="lockBack">Pogledaj test</button>
+            <button class="primary" type="button" id="evGo" disabled>Predaj dokaze</button>
+          </div>
+        </div>
+        <section class="verdict" id="verdict" hidden></section>
+      </article>
+
+      <!-- 6 traffic light -->
+      <article class="view" id="v-light" hidden>
+        <header class="vh">
+          <span class="eyebrow">Korak 6 od 6 · semafor</span>
+          <h1 id="gTitle">Što je još neprovjereno</h1>
+          <p>Zeleno znači da su stvarni ljudi zadovoljili kriterij koji si zapisao prije testa. Sve ostalo je još mišljenje.</p>
+        </header>
+        <div class="lights" id="lights"></div>
+        <ol class="board" id="board"></ol>
+        <div class="form-row">
+          <button class="ghost" type="button" id="exportBtn">Kopiraj sažetak</button>
+          <button class="primary" type="button" id="nextBtn">Sljedeća najrizičnija</button>
+        </div>
+      </article>
+
+      <!-- busy -->
+      <div class="busy" id="busy" hidden>
+        <div class="flame" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p id="busyText">AI peče…</p>
+        <small id="busySub"></small>
       </div>
     </section>
 
-    <aside class="panel" aria-label="Key points">
-      <div class="panel-head" id="panelHead">Key points</div>
-      <div class="tabpanel" id="feed">
-        <div class="empty">One line per seat as the council talks. Click a seat to read its full card.</div>
-      </div>
+    <!-- side panel -->
+    <aside class="panel" aria-label="Semafor i dnevnik dokaza">
+      <section class="pbox">
+        <div class="ph"><b>Semafor</b><span id="pCount"></span></div>
+        <ul class="plist" id="pLights"><li class="empty">Pretpostavke se pojave nakon 2. koraka.</li></ul>
+      </section>
+      <section class="pbox">
+        <div class="ph"><b>Dnevnik dokaza</b><span id="pLogCount"></span></div>
+        <ul class="plog" id="pLog"><li class="empty">Svaki predani dokaz ostaje zapisan ovdje: tko, što, koliko jak.</li></ul>
+      </section>
+      <section class="pbox legend">
+        <div class="ph"><b>Oznake</b></div>
+        <dl>
+          <dt><span class="tag t-data">Podatak</span></dt><dd>činjenica pročitana iz dokaza</dd>
+          <dt><span class="tag t-ai">AI procjena</span></dt><dd>zaključak modela, nije dokaz</dd>
+          <dt><span class="tag t-proof">Dokaz</span></dt><dd>iz dokaza i broji se za kriterij</dd>
+        </dl>
+      </section>
     </aside>
   </main>
 
-  <div class="sheet" id="verdictSheet" hidden>
-    <div class="sheet-inner" id="verdictBody"></div>
-  </div>
-
-  <dialog id="cardDialog" class="card-dialog">
-    <div id="cardBody"></div>
-    <form method="dialog"><button class="ghost">Close</button></form>
-  </dialog>
-
-  <dialog id="guideDialog" class="card-dialog">
-    <div id="guideBody"></div>
-    <form method="dialog"><button class="ghost">Close</button></form>
-  </dialog>
-
-  <dialog id="historyDialog" class="card-dialog">
-    <h3>Past sessions</h3>
-    <p class="muted">Replay a council exactly as it happened.</p>
-    <ul class="history" id="historyList"></ul>
-    <form method="dialog"><button class="ghost">Close</button></form>
+  <dialog id="savedDialog" class="dlg">
+    <h3>Spremljene ideje</h3>
+    <p class="muted">Svaka ideja i njezin dnevnik dokaza spremaju se na ovom računalu.</p>
+    <ul class="saved" id="savedList"></ul>
+    <form method="dialog"><button class="ghost">Zatvori</button></form>
   </dialog>
 
   <div class="toast" id="toast" hidden></div>
-  <p class="disclaimer">Simulated advisors built from each person's public work and drawn as caricatures. They are not the people and do not speak for them.</p>
 
   <script src="/app.js" type="module"></script>
 </body>
