@@ -19,7 +19,6 @@
       <span class="brand-tag">AI nije dokaz. Kupac je.</span>
     </a>
     <div class="top-actions">
-      <span class="runner" id="runner" title="Kako se generira sadržaj">…</span>
       <label class="lang">
         <span>Jezik materijala</span>
         <select id="lang" aria-label="Jezik generiranih materijala"></select>
@@ -35,7 +34,7 @@
       <ol class="loop" id="loop">
         <li data-step="idea"><b>1</b><span><strong>Ideja</strong><small>Što gradiš i za koga</small></span></li>
         <li data-step="assumptions"><b>2</b><span><strong>Pretpostavke</strong><small>Rangirane po riziku</small></span></li>
-        <li data-step="roast"><b>3</b><span><strong>Roast</strong><small>Pitanja o najrizičnijoj</small></span></li>
+        <li data-step="roast"><b>3</b><span><strong>Problemi</strong><small>Pitanja o najrizičnijoj</small></span></li>
         <li data-step="test"><b>4</b><span><strong>Test</strong><small>Na tvom jeziku</small></span></li>
         <li data-step="locked" class="lock"><b>5</b><span><strong>Dokazi</strong><small>Zaključano dok ih ne doneseš</small></span></li>
         <li data-step="light"><b>6</b><span><strong>Semafor</strong><small>Što je još neprovjereno</small></span></li>
@@ -73,7 +72,7 @@
           <textarea id="ideaText" rows="7" minlength="20" required placeholder="Npr. Studenti u Zagrebu koji žive u podstanarstvu teško nalaze cimera kojem vjeruju. Danas pitaju po grupama na Facebooku. Ja bih napravio..."></textarea>
           <div class="samples" id="samples" aria-label="Primjeri ideja"></div>
           <div class="form-row">
-            <p class="hint">Odabereš tko sjedi za stolom, panel raspravlja oko minute. Iz rasprave dobiješ 5 do 7 pretpostavki na kojima ideja stoji ili pada.</p>
+            <p class="hint">Biraš panel. Panel raspravlja. Dobiješ 5 do 7 pretpostavki.</p>
             <button class="primary" type="submit" id="ideaGo">Pošalji ideju panelu</button>
           </div>
         </form>
@@ -89,7 +88,7 @@
         <header class="vh">
           <span class="eyebrow">Korak 2 od 6 · sastavi panel</span>
           <h1>Tko sjedi za stolom?</h1>
-          <p>Voditelj je predložio panel za ovu ideju. Dodaj ili makni koga hoćeš, od 3 do 9 savjetnika. Svaki donosi svoju leću i pitanje koje nikad ne pušta.</p>
+          <p>Voditelj je predložio panel. Dodaj ili makni, 3 do 9.</p>
         </header>
         <div class="btools">
           <button class="ghost small" type="button" data-pick="rec">Preporučeni</button>
@@ -137,7 +136,7 @@
             </div>
             <button type="button" class="skip" id="skipBtn">Preskoči raspravu</button>
           </div>
-        <p class="room-note">Simulirani savjetnici izgrađeni iz javnog rada stvarnih ljudi. Nisu te osobe i ne govore u njihovo ime. Njihovo mišljenje je polazište za pretpostavke, nikad dokaz potražnje.</p>
+        <p class="room-note">Simulirani savjetnici iz javnog rada stvarnih ljudi. Nisu te osobe. Polazište za pretpostavke, nikad dokaz.</p>
       </article>
 
       <!-- 2 assumptions -->
@@ -156,20 +155,20 @@
         </div>
         <ol class="alist" id="alist"></ol>
         <div class="form-row">
-          <p class="hint">Možeš birati bilo koju, ali najrizičnija ti najbrže štedi vrijeme.</p>
-          <button class="primary" type="button" id="roastTop">Roastaj najrizičniju</button>
+          <p class="hint">Najrizičnija prva štedi najviše vremena.</p>
+          <button class="primary" type="button" id="roastTop">Kreni na najrizičniju</button>
         </div>
       </article>
 
       <!-- 3 roast -->
       <article class="view" id="v-roast" hidden>
         <header class="vh">
-          <span class="eyebrow">Korak 3 od 6 · roast pretpostavke</span>
+          <span class="eyebrow">Korak 3 od 6 · problemi</span>
           <h1 id="rTitle"></h1>
           <p class="focus" id="rAssumption"></p>
         </header>
-        <div class="tip">Odgovaraj onim što se <b>stvarno dogodilo</b>, s brojkama i imenima gdje ih imaš. „Mislim da bi…” ne prolazi. Ako ne znaš, napiši „ne znam”. To je koristan odgovor.</div>
-        <form id="roastForm" class="qlist" aria-label="Roast pitanja"></form>
+        <div class="tip">Samo što se <b>stvarno dogodilo</b>. Brojke i imena. „Ne znam” je dobar odgovor.</div>
+        <form id="roastForm" class="qlist" aria-label="Pitanja"></form>
         <div class="form-row">
           <button class="ghost" type="button" id="roastBack">Natrag na pretpostavke</button>
           <button class="primary" type="button" id="roastGo">Složi test</button>
@@ -183,8 +182,8 @@
           <h1 id="tTitle"></h1>
           <p class="focus" id="tAssumption"></p>
         </header>
-        <section class="known" id="known"></section>
         <section class="testcard" id="testcard"></section>
+        <section class="known" id="known"></section>
         <div class="form-row">
           <button class="ghost" type="button" id="testBack">Promijeni odgovore</button>
           <button class="primary" type="button" id="testGo">Krećem u test</button>
@@ -202,7 +201,7 @@
           <img class="lock-ico" src="/brand/opravdai-mark-180.png" alt="" width="180" height="180">
           <div>
             <b>Sljedeća pretpostavka je zaključana.</b>
-            <span class="lock-text">Otključava se tek kad učitaš što su rekli ili napravili stvarni ljudi. Tvoje mišljenje i AI procjene ne otključavaju.</span>
+            <span class="lock-text">Otključavaju ga samo stvarni ljudi: što su rekli ili napravili.</span>
           </div>
         </div>
         <div class="criterion" id="lCriterion"></div>
@@ -210,7 +209,7 @@
           <div class="ev-grid">
             <label class="ev-field">
               <span>Zalijepi bilješke s razgovora ili odgovore</span>
-              <textarea id="evText" rows="9" placeholder="Jedan razgovor po odlomku. Tko je osoba (uloga, ne ime), što je rekla, što je napravila, što je platila…"></textarea>
+              <textarea id="evText" rows="9" placeholder="Jedan razgovor po odlomku: tko (uloga), što je rekao, što napravio, što platio."></textarea>
             </label>
             <div class="ev-side">
               <label class="dropzone" id="dropzone">
@@ -235,7 +234,7 @@
         <header class="vh">
           <span class="eyebrow">Korak 6 od 6 · semafor</span>
           <h1 id="gTitle">Što je još neprovjereno</h1>
-          <p>Zeleno znači da su stvarni ljudi zadovoljili kriterij koji si zapisao prije testa. Sve ostalo je još mišljenje.</p>
+          <p>Zeleno pale samo stvarni ljudi koji su prošli tvoj kriterij. Ostalo je mišljenje.</p>
         </header>
         <div class="lights" id="lights"></div>
         <ol class="board" id="board"></ol>

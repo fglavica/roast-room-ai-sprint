@@ -48,7 +48,7 @@ const VERDICT = { potvrdjeno: ["Potvrđeno", "green"], opovrgnuto: ["Opovrgnuto"
 const STATUS = { untested: ["Neprovjereno", "red"], unclear: ["Slab ili nejasan dokaz", "amber"], proven: ["Potvrđeno dokazima", "green"], refuted: ["Opovrgnuto", "violet"] };
 const BUSY = {
   assumptions: ["Rastavljam ideju na pretpostavke…", "Tražim na čemu ideja stoji ili pada, pa rangiram po riziku."],
-  questions: ["Slažem roast pitanja…", "Pitanja o onome što se već dogodilo, ne o onome što bi moglo."],
+  questions: ["Slažem pitanja…", "Pitanja o onome što se već dogodilo, ne o onome što bi moglo."],
   test: ["Biram najjači test koji možeš napraviti u tjedan dana…", "Kriterij prolaza zapisujemo prije testa, ne poslije."],
   evaluate: ["Čitam dokaze…", "Svaki zaključak dobiva oznaku: podatak, AI procjena ili dokaz."],
   board: ["Voditelj bira panel za tvoju ideju…", "Tko ima pravu leću za ovog kupca, ovu naplatu i ovaj kanal."],
@@ -71,7 +71,7 @@ async function boot() {
   try {
     config = await fetch("/api/roast/config").then((r) => r.json());
   } catch { /* the UI still works for reading a saved session */ }
-  const badge = $("#runner");
+  const badge = $("#runner") || document.createElement("span"); // the runner badge is not shown any more
   const names = { api: `Claude · ${config.model || ""}`.trim(), cli: `Claude Code · ${config.model || ""}`.trim(), demo: "Demo način" };
   badge.textContent = names[config.runner] || "Demo način";
   badge.className = `runner ${config.runner === "demo" ? "demo" : "api"}`;
@@ -232,8 +232,8 @@ function setListening(on, { focus = true } = {}) {
   const n = office ? Math.min(9, (board.length || seats.length)) : 0;
   $("#ideaH1").textContent = on ? "Slušaju. Koju ideju provjeravamo?" : "Panel je u uredu.";
   $("#ideaP").textContent = on
-    ? "Napiši je kao da objašnjavaš prijatelju: tko ima problem, kako ga danas rješava, što ti nudiš i tko bi to platio. Ne mora biti uredno."
-    : `${n ? `${n} savjetnika` : "Savjetnici"} brblja o tuđim idejama. Kad si spreman, utihnu i slušaju samo tebe.`;
+    ? "Tko ima problem, kako ga danas rješava, što nudiš, tko plaća. Ne mora biti uredno."
+    : `${n ? `${n} savjetnika` : "Savjetnici"} čeka. Kad si spreman, slušaju samo tebe.`;
   if (on && focus) setTimeout(() => $("#ideaText").focus({ preventScroll: true }), 400);
 }
 
@@ -412,12 +412,12 @@ function renderAssumptions() {
           <div class="row"><span>utjecaj</span>${dots(a.impact)}</div>
           <div class="row"><span>nesigurnost</span>${dots(a.uncertainty)}</div>
         </div>
-        <button class="ghost small" type="button" data-roast="${a.id}">${a.status === "untested" ? "Roastaj ovu" : "Roastaj ponovno"}</button>
+        <button class="ghost small" type="button" data-roast="${a.id}">${a.status === "untested" ? "Provjeri ovu" : "Provjeri ponovno"}</button>
       </div>
     </li>`).join("");
   const n = nextUntested();
   $("#roastTop").disabled = !n;
-  $("#roastTop").textContent = n ? (n.status === "untested" ? "Roastaj najrizičniju" : "Pojačaj najslabiji dokaz") : "Sve je provjereno";
+  $("#roastTop").textContent = n ? (n.status === "untested" ? "Kreni na najrizičniju" : "Pojačaj najslabiji dokaz") : "Sve je provjereno";
 }
 
 async function startRound(id) {
@@ -439,23 +439,47 @@ async function startRound(id) {
 function renderRoast() {
   const a = curA(); if (!a) return;
   const r = round(a.id);
-  $("#rTitle").textContent = `Roast: ${TYPE_LABEL[a.type] || "pretpostavka"} #${byRisk(state.assumptions).indexOf(a) + 1}`;
+  const qs = r.questions || [];
+  $("#rTitle").textContent = `Problemi: ${TYPE_LABEL[a.type] || "pretpostavka"} #${byRisk(state.assumptions).indexOf(a) + 1}`;
   $("#rAssumption").textContent = a.text;
-  $("#roastForm").innerHTML = (r.questions || []).map((q, i) => `
-    <div class="q">
-      <div class="qtop"><span class="qn">PITANJE ${i + 1}${q.rule ? ` <span class="rule">${esc(q.rule)}</span>` : ""}</span>${q.seat && stage?.byKey[q.seat] ? `<span class="who">${face(q.seat)}<span>pita <b>${esc(short(q.seat))}</b></span></span>` : ""}</div>
-      <label>
-        <span class="qt">${esc(q.q)}</span>
-        <span class="qw">${esc(q.why)}</span>
-        <textarea data-i="${i}" rows="3" placeholder="Što se stvarno dogodilo? Kad, tko, koliko…">${esc(r.answers[i]?.a || "")}</textarea>
-      </label>
-    </div>`).join("");
+  // one question at a time: the next one opens once this one has an answer (a picked option or "Drugo")
+  const answered = qs.map((q, i) => Boolean(r.answers[i]?.a) || r.answers[i]?.pick === "other");
+  const firstOpen = answered.indexOf(false);
+  const visible = firstOpen < 0 ? qs.length : firstOpen + 1;
+  const done = answered.filter(Boolean).length;
+  const hasOptions = qs.some((q) => q.options?.length);
+  $("#roastForm").innerHTML = `<div class="qprogress"><span>${done} od ${qs.length}</span><i style="--p:${qs.length ? (100 * done) / qs.length : 0}%"></i></div>` + qs.map((q, i) => {
+    const ans = r.answers[i] || {};
+    const other = ans.pick === "other" || !hasOptions;
+    const opts = (q.options || []).slice(0, 4);
+    return `
+    <div class="q ${i >= visible ? "later" : ""} ${answered[i] ? "done" : ""}" data-i="${i}">
+      <div class="qtop"><span class="qn">${i + 1} / ${qs.length}</span>${q.seat && stage?.byKey[q.seat] ? `<span class="who">${face(q.seat)}<span>pita <b>${esc(short(q.seat))}</b></span></span>` : ""}</div>
+      <div class="qt">${esc(q.q)}</div>
+      ${opts.length ? `<div class="opts" role="group" aria-label="Odgovori">
+        ${opts.map((o, j) => `<button type="button" class="opt ${ans.pick === j ? "on" : ""}" data-i="${i}" data-opt="${j}">${esc(o)}</button>`).join("")}
+        <button type="button" class="opt other ${ans.pick === "other" ? "on" : ""}" data-i="${i}" data-opt="other">Drugo…</button>
+      </div>` : ""}
+      <textarea data-i="${i}" rows="2" placeholder="Svojim riječima: kad, tko, koliko…" ${other ? "" : "hidden"}>${other ? esc(ans.a || "") : ""}</textarea>
+    </div>`;
+  }).join("");
+}
+
+function pickAnswer(i, opt) {
+  const a = curA(); if (!a) return;
+  const r = round(a.id);
+  const q = (r.questions || [])[i]; if (!q) return;
+  const ans = r.answers[i] || (r.answers[i] = { ...q, a: "" });
+  if (opt === "other") { ans.pick = "other"; ans.a = ""; renderRoast(); $(`#roastForm textarea[data-i="${i}"]`)?.focus(); return; }
+  ans.pick = Number(opt); ans.a = (q.options || [])[ans.pick] || "";
+  renderRoast(); save();
+  $(`#roastForm .q[data-i="${i + 1}"]`)?.scrollIntoView({ block: "center", behavior: "smooth" });
 }
 
 async function onRoastGo() {
   const a = curA(); if (!a) return;
   const r = round(a.id);
-  $$("#roastForm textarea").forEach((t) => { r.answers[Number(t.dataset.i)].a = t.value.trim(); });
+  $$("#roastForm textarea").forEach((t) => { const x = r.answers[Number(t.dataset.i)]; if (x && (x.pick === "other" || x.pick === undefined)) x.a = t.value.trim(); });
   if (!r.answers.some((x) => x.a)) return toast("Odgovori bar na jedno pitanje. „Ne znam” je valjan odgovor.", true);
   try {
     const j = await api("test", { idea: state.idea, assumption: a, answers: r.answers, lang: state.lang, council: { takes: state.takes }, board }, "test");
@@ -476,17 +500,17 @@ function renderTest() {
     const sc = (n) => `<span class="score ${n <= 1 ? "low" : n === 2 ? "mid" : ""}">${[1, 2, 3].map((i) => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}<small>${n}/3</small></span>`;
     const chips = (list) => (list || []).map((x) => `<span class="rule">${esc(x)}</span>`).join("");
     $("#known").innerHTML = `
-      <h3>Roast tvojih odgovora</h3>
+      <details class="grades"><summary>Ocjena tvojih odgovora${r.overall?.score != null ? ` · ${esc(String(r.overall.score))}/3` : ""}</summary>
       ${r.overall ? `<div class="overall"><span class="n">${esc(String(r.overall.score ?? ""))}<small>/3</small></span><span>${esc(r.overall.summary || "")}</span>${r.overall.flags?.length ? `<span class="rules">${chips(r.overall.flags)}</span>` : ""}</div>` : ""}
       <div class="graded">${g.map((x) => `
         <div class="gcard">
           <div class="gtop"><span class="gq">${esc(x.q)}</span>${sc(Math.max(0, Math.min(3, Number(x.score) || 0)))}</div>
           <div class="ga">„${esc(x.a || "—")}”</div>
           ${x.read ? `<div class="gread">${esc(x.read)}</div>` : ""}
-          ${x.roast ? `<div class="roastline"><b>Roast</b>${esc(x.roast)}</div>` : ""}
+          ${x.roast ? `<div class="roastline"><b>Problem</b>${esc(x.roast)}</div>` : ""}
           ${x.lesson ? `<div class="lesson"><b>Lekcija:</b> ${esc(x.lesson)}</div>` : ""}
           ${x.rule || x.flags?.length ? `<span class="rules">${x.rule ? `<span class="rule">${esc(x.rule)}</span>` : ""}${chips(x.flags)}</span>` : ""}
-        </div>`).join("")}</div>`;
+        </div>`).join("")}</div></details>`;
   } else {
     $("#known").innerHTML = `
       <h3>Što tvoji odgovori stvarno pokazuju</h3>
@@ -498,20 +522,10 @@ function renderTest() {
       <div class="kind"><span class="k">Snaga dokaza</span>${bars(t.strength)}<small>${esc(STRENGTH_LABEL[t.strength] || "")}</small>${t.evidenceRung ? `<small>cilj: ${esc(RUNG_LABEL[t.evidenceRung] || t.evidenceRung)}</small>` : ""}</div>
     </div>
     <div class="tc-grid">
-      <div class="wide"><h3>Zašto baš ovaj test ${t.rules?.length ? `<span class="rules">${t.rules.map((x) => `<span class="rule">${esc(x)}</span>`).join("")}</span>` : ""}</h3><p>${esc(t.why)}</p>
-        ${(t.proposedBy && stage?.byKey[t.proposedBy]) || t.boardNote ? `<div class="boardnote">${t.proposedBy && stage?.byKey[t.proposedBy] ? `<span class="who">${face(t.proposedBy)}<span>predlaže <b>${esc(short(t.proposedBy))}</b></span></span>` : ""}${t.boardNote ? `<span>${esc(t.boardNote)}</span>` : ""}</div>` : ""}
-      </div>
-      <div><h3>Koraci</h3><ol>${(t.steps || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ol></div>
-      <div>
-        <h3>Koga tražiš</h3><p>${esc(t.who)}</p>
-        <h3>Gdje ih možeš naći <span class="tag t-verify">provjeri, nije činjenica</span></h3>
-        <ul class="where">${(t.where || []).map((w) => `<li><b>${esc(w.category)}</b><span>${esc((w.examples || []).join(" · "))}</span></li>`).join("")}</ul>
-        <p class="where-note">Ovo su kategorije za traženje, ne potvrđena mjesta. Prvo provjeri postoje li i jesu li aktivna.</p>
-      </div>
       <div class="wide">
-        <h3>Skripta na jeziku: ${esc((config.langs || []).find((l) => l.code === state.lang)?.label || state.lang)}</h3>
+        <h3>Pitanja za razgovor · ${esc((config.langs || []).find((l) => l.code === state.lang)?.label || state.lang)}</h3>
         <ol class="script">${(t.script || []).map((s, i) => `<li><b>${i + 1}.</b><span>${esc(s)}</span></li>`).join("")}</ol>
-        <button class="ghost small copybtn" type="button" id="copyScript">Kopiraj skriptu</button>
+        <button class="ghost small copybtn" type="button" id="copyScript">Kopiraj pitanja</button>
       </div>
       <div>
         <div class="crit"><b>Kriterij prolaza, zapisan prije testa</b>${esc(t.criterion)}</div>
@@ -523,12 +537,22 @@ function renderTest() {
           <dt>trošak</dt><dd>0 € i tvoje vrijeme</dd>
         </dl>
       </div>
+      <div><h3>Koraci</h3><ol>${(t.steps || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ol></div>
+      <div>
+        <h3>Koga tražiš</h3><p>${esc(t.who)}</p>
+        <h3>Gdje ih naći <span class="tag t-verify">provjeri</span></h3>
+        <ul class="where">${(t.where || []).map((w) => `<li><b>${esc(w.category)}</b><span>${esc((w.examples || []).join(" · "))}</span></li>`).join("")}</ul>
+        <p class="where-note">Prijedlozi, ne potvrđena mjesta.</p>
+      </div>
+      <div class="wide"><details class="whytest"><summary>Zašto baš ovaj test ${t.rules?.length ? `<span class="rules">${t.rules.map((x) => `<span class="rule">${esc(x)}</span>`).join("")}</span>` : ""}</summary><p>${esc(t.why)}</p>
+        ${(t.proposedBy && stage?.byKey[t.proposedBy]) || t.boardNote ? `<div class="boardnote">${t.proposedBy && stage?.byKey[t.proposedBy] ? `<span class="who">${face(t.proposedBy)}<span>predlaže <b>${esc(short(t.proposedBy))}</b></span></span>` : ""}${t.boardNote ? `<span>${esc(t.boardNote)}</span>` : ""}</div>` : ""}</details>
+      </div>
     </div>
     <details class="alts">
       <summary>Drugi testovi, rangirani po snazi</summary>
       <ul>${(t.alternatives || []).map((x) => `<li>${bars(x.strength)}<b>${esc(KIND_LABEL[x.kind] || x.kind)}</b><span>${esc(x.why)}</span></li>`).join("")}</ul>
     </details>`;
-  $("#copyScript")?.addEventListener("click", () => copy((t.script || []).map((s, i) => `${i + 1}. ${s}`).join("\n"), "Skripta kopirana."));
+  $("#copyScript")?.addEventListener("click", () => copy((t.script || []).map((s, i) => `${i + 1}. ${s}`).join("\n"), "Pitanja kopirana."));
 }
 
 // ------------------------------------------------------------- step 5: locked until evidence
@@ -544,7 +568,7 @@ function renderLocked() {
   $("#verdict").hidden = !done;
   $("#lockbar").classList.toggle("open", done);
   $("#lockbar b").textContent = done ? "Otključano: dokazi su predani." : "Sljedeća pretpostavka je zaključana.";
-  $("#lockbar .lock-text").textContent = done ? "Rezultat je upisan u dnevnik dokaza. Semafor se osvježio." : "Otključava se tek kad učitaš što su rekli ili napravili stvarni ljudi. Tvoje mišljenje i AI procjene ne otključavaju.";
+  $("#lockbar .lock-text").textContent = done ? "Upisano u dnevnik. Semafor osvježen." : "Otključavaju ga samo stvarni ljudi: što su rekli ili napravili.";
   if (done) renderVerdict();
   updateEvCount();
 }
@@ -637,7 +661,7 @@ function renderLight() {
     return `<li class="brow ${n && n.id === a.id ? "next" : ""}">
       <span class="st ${STATUS[a.status][1]}">${i + 1}</span>
       <div><div class="text">${esc(a.text)}</div><div class="sub">${esc(sub)}</div></div>
-      <div class="act">${pill(a.status)}<button class="ghost small" type="button" data-roast="${a.id}">${a.status === "untested" ? "Roastaj" : "Novi test"}</button></div>
+      <div class="act">${pill(a.status)}<button class="ghost small" type="button" data-roast="${a.id}">${a.status === "untested" ? "Provjeri" : "Novi test"}</button></div>
     </li>`;
   }).join("");
   $("#nextBtn").disabled = !n;
@@ -754,6 +778,13 @@ function bind() {
   $("#roastTop").addEventListener("click", () => { const n = nextUntested(); if (n) startRound(n.id); });
   $("#roastBack").addEventListener("click", () => { renderAssumptions(); go("assumptions"); });
   $("#roastGo").addEventListener("click", onRoastGo);
+  $("#roastForm").addEventListener("click", (e) => { const b = e.target.closest(".opt"); if (b) pickAnswer(Number(b.dataset.i), b.dataset.opt); });
+  $("#roastForm").addEventListener("input", (e) => {
+    const ta = e.target.closest("textarea"); if (!ta) return;
+    const r = round(state.current); const i = Number(ta.dataset.i); const x = r.answers[i]; if (!x) return;
+    x.a = ta.value.trim(); if (x.pick === undefined) x.pick = "other";
+    const next = $(`#roastForm .q[data-i="${i + 1}"]`); if (next && x.a) next.classList.remove("later");
+  });
   $("#testBack").addEventListener("click", () => { renderRoast(); go("roast"); });
   $("#testGo").addEventListener("click", () => { renderLocked(); go("locked"); });
   $("#lockBack").addEventListener("click", () => { renderTest(); go("test"); });

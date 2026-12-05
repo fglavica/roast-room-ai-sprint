@@ -28,6 +28,7 @@ for (const [label, idea, lang] of [
   const Q = await roast.questions({ idea, assumption: top, lang });
   ok(Q.questions.length >= 3 && Q.questions.length <= 5, `questions: 3..5 (${Q.questions.length})`);
   ok(Q.questions.every((q, i) => q.id === `q${i + 1}` && isStr(q.q) && isStr(q.why)), "questions: fields");
+  ok(Q.questions.every((q) => Array.isArray(q.options) && q.options.length >= 3 && q.options.length <= 4), "questions: 3..4 answer options each");
   ok(Q.questions.every((q) => q.seat === null || council.boardKeys().includes(q.seat)) && Q.questions.some((q) => q.seat), "questions: seat attribution from the board");
   ok(!Q.questions.some((q) => /\bbi li (koristio|platio)|would you (use|pay)/i.test(q.q)), "questions: no 'would you use/pay'");
 

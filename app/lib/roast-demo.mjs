@@ -162,11 +162,39 @@ function bankItem(id, lang) {
     : { id, module: b.module, rule: b.rule, type: b.type, stage: b.stage, q: h.q || b.question, roast: h.roast || b.roast, lesson: h.lesson || b.lesson, eval: h.eval || evalBlock };
 }
 
+const OPTIONS = {
+  hr: {
+    M1: ["Nemam dokaza, imam uvjerenje", "Par razgovora, bez bilješki", "Bilješke s 3 ili više razgovora", "Netko je već platio ili se obvezao"],
+    M2: ["Opisao bih ga dobi i zanimanjem", "Znam što radi, ne znam kad", "Napravio je to u zadnja 3 mjeseca, znam imena"],
+    M3: ["Nula razgovora", "1 do 2, uglavnom poznanici", "3 do 5 nepoznatih ljudi", "Više od 5, s bilješkama"],
+    M4: ["Još ništa konkretno", "Opće dojmove", "Obrazac potvrđen kod više ljudi, znam tko"],
+    M5: ["Komplimente i lajkove", "Netko je dao vrijeme ili podatke", "Netko je dao polog ili platio"],
+    M6: ["Nemamo konkurenciju", "Veliki igrači", "Tablica, WhatsApp ili ništa, znam točno"],
+    M8: ["Još ne znam gdje su", "Društvene mreže, općenito", "Imenovane grupe, udruge, newsletteri"],
+    M9: ["Nisam računao", "Imam cijenu, bez računice", "Imam trošak, alternativu i vrijednost"],
+    M10: ["Nemam popis", "Imam kategorije, ne imena", "Imam 20 imena i 5 toplih uvoda"],
+    default: ["Ne znam", "Imam dojam, ne podatak", "Imam konkretan slučaj", "Imam broj i ime"],
+  },
+  en: {
+    M1: ["No evidence, a belief", "A few chats, no notes", "Notes from 3 or more conversations", "Someone already paid or committed"],
+    M2: ["I'd describe them by age and job", "I know what they do, not when", "They did it in the last 3 months, I know names"],
+    M3: ["Zero conversations", "1 to 2, mostly people I know", "3 to 5 strangers", "More than 5, with notes"],
+    M4: ["Nothing concrete yet", "General impressions", "A pattern confirmed by several people, I know who"],
+    M5: ["Compliments and likes", "Someone gave time or data", "Someone paid or left a deposit"],
+    M6: ["We have no competition", "The big players", "A spreadsheet, WhatsApp or nothing, I know exactly"],
+    M8: ["I don't know where they are yet", "Social media, in general", "Named groups, associations, newsletters"],
+    M9: ["I haven't done the math", "I have a price, no math", "I have cost, alternative and value"],
+    M10: ["No list", "Categories, not names", "20 names and 5 warm intros"],
+    default: ["I don't know", "An impression, not data", "One concrete case", "A number and a name"],
+  },
+};
+const optionsFor = (module, lang) => { const o = en(lang) ? OPTIONS.en : OPTIONS.hr; return (o[module] || o.default).slice(0, 4); };
+
 export async function questions({ idea, assumption, lang, board }) {
   await delay();
   const seats = boardOf(board);
   const E = en(lang);
-  if (isShowcase(idea) && assumption?.type === "customer" && /test|razgovor/i.test(assumption?.text || "")) return { questions: showcaseQuestions(seats) };
+  if (isShowcase(idea) && assumption?.type === "customer" && /test|razgovor/i.test(assumption?.text || "")) return { questions: showcaseQuestions(seats).map((q) => ({ ...q, options: optionsFor(q.module, lang) })) };
   const x = extract(idea, lang);
   const seg = x.segment || (E ? "your customer" : "tvoj kupac");
   const order = [...new Set([...(MODULES_BY_TYPE[assumption?.type] || MODULES_BY_TYPE.other), "M1", "M5", "M9", x.stage === "idea" ? "M3" : "M10", "M2", "M6", "M8"])];
@@ -185,7 +213,7 @@ export async function questions({ idea, assumption, lang, board }) {
   const why = (mod) => (E
     ? ({ M1: "Shows whether the risk is named and how thin the evidence is.", M2: "A behaviour-based customer makes the test precise.", M3: "Past conversations are evidence; plans are not.", M4: "Reveals whether learning is traceable to people.", M5: "Commitment separates demand from politeness.", M6: "If a stranger can't repeat it, nobody can.", M8: "Access decides whether the test can even run.", M9: "A price without the three numbers is a guess.", M10: "Names and messages show whether selling has started." })[mod]
     : ({ M1: "Pokazuje je li rizik imenovan i koliko su dokazi tanki.", M2: "Kupac opisan ponašanjem čini test preciznim.", M3: "Prošli razgovori su dokaz, planovi nisu.", M4: "Otkriva je li učenje sljedivo do ljudi.", M5: "Obveza razdvaja potražnju od pristojnosti.", M6: "Ako nepoznata osoba ne može ponoviti, nitko ne može.", M8: "Pristup odlučuje može li se test uopće održati.", M9: "Cijena bez tri broja je nagađanje.", M10: "Imena i poruke pokazuju je li prodaja počela." })[mod]) || "";
-  return { questions: out.map((it, i) => ({ id: `q${i + 1}`, q: `${intro(it.module)} ${it.q}`.trim(), why: why(it.module), module: it.module, rule: it.rule, eval: it.eval, roast: it.roast, lesson: it.lesson, seat: seatFor(it.module, seats, i), bank: it.id })) };
+  return { questions: out.map((it, i) => ({ id: `q${i + 1}`, q: `${intro(it.module)} ${it.q}`.trim(), why: why(it.module), module: it.module, rule: it.rule, options: optionsFor(it.module, lang), eval: it.eval, roast: it.roast, lesson: it.lesson, seat: seatFor(it.module, seats, i), bank: it.id })) };
 }
 
 function showcaseQuestions(seats) {

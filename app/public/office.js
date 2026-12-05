@@ -40,6 +40,7 @@ export function createOffice(root, { seats, portrait, onPersonClick } = {}) {
       <div class="of-clock"><i></i><i></i></div>
     </div>
     <div class="of-floor"></div>
+    <div class="of-rug"></div>
     <div class="of-desk"><i class="lap"></i><i class="mug"></i><i class="paper"></i></div>
     <div class="of-plant"><i></i><i></i><i></i><i></i></div>
     <div class="of-cooler"><i></i></div>
@@ -82,9 +83,9 @@ export function createOffice(root, { seats, portrait, onPersonClick } = {}) {
   function measure() { W = root.clientWidth; H = root.clientHeight; }
   function geom(p) {
     const narrow = W < 640;
-    const floorTop = H * 0.5;
+    const floorTop = H * 0.4;
     const y = floorTop + p.d * (H - floorTop);
-    const size = W * (narrow ? 0.17 : 0.105) * (0.62 + 0.55 * p.d);
+    const size = W * (narrow ? 0.17 : 0.105) * (0.5 + 0.72 * p.d);
     return { x: p.x * W, y, size };
   }
   function place() {

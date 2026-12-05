@@ -573,22 +573,22 @@ details.alts li b { color: var(--ink); font-weight: 600; }
 
 /* ---------------- the office: advisors milling about before the pitch ---------------- */
 .office {
-  position: relative; height: clamp(280px, 38vw, 420px); border-radius: 16px; overflow: hidden; border: 1px solid var(--line);
+  position: relative; height: clamp(300px, 40vw, 440px); border-radius: 16px; overflow: hidden; border: 1px solid var(--line);
   background: #111318; user-select: none; transition: height 0.7s var(--ease);
 }
-.office.listening { height: clamp(220px, 28vw, 300px); }
+.office.listening { height: clamp(240px, 30vw, 320px); }
 .of-scene { position: absolute; inset: 0; }
 .of-wall {
-  position: absolute; inset: 0 0 50%;
+  position: absolute; inset: 0 0 60%;
   background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 140px), linear-gradient(180deg, #15171d 0%, #111318 100%);
 }
 .of-wall::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: #1d1f26; border-top: 1px solid rgba(255, 255, 255, 0.07); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
-.of-floor { position: absolute; inset: 50% 0 0; overflow: hidden; background: linear-gradient(180deg, #0f1116 0%, #0a0c11 100%); }
+.of-floor { position: absolute; inset: 40% 0 0; overflow: hidden; background: linear-gradient(180deg, #0f1116 0%, #0a0c11 100%); }
 .of-floor::before {
-  content: ""; position: absolute; left: -45%; right: -45%; top: 0; height: 400%;
-  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 7.5%);
-  transform: perspective(260px) rotateX(58deg); transform-origin: 50% 0;
-  mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 40%, transparent 60%);
+  content: ""; position: absolute; left: -60%; right: -60%; top: 0; height: 420%;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 6.5%), repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 7%);
+  transform: perspective(300px) rotateX(62deg); transform-origin: 50% 0;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0, #000 28%, transparent 64%);
 }
 .of-floor::after {
   content: ""; position: absolute; inset: 0; transition: opacity 0.7s;
@@ -630,19 +630,19 @@ details.alts li b { color: var(--ink); font-weight: 600; }
 .of-clock i:nth-child(2) { height: 22%; transform: rotate(290deg); }
 
 /* floor furniture: a desk with a laptop, a plant, a water cooler */
-.of-desk { position: absolute; left: 44%; top: 45%; width: 22%; height: 8%; z-index: 5; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, #3d332a, #2a241e); box-shadow: 0 10px 18px rgba(0, 0, 0, 0.45); }
+.of-desk { position: absolute; left: 44%; top: 46%; width: 22%; height: 9%; z-index: 5; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, #3d332a, #2a241e); box-shadow: 0 10px 18px rgba(0, 0, 0, 0.45); }
 .of-desk::before, .of-desk::after { content: ""; position: absolute; top: 100%; width: 4%; height: 70%; background: #1f1b17; }
 .of-desk::before { left: 6%; } .of-desk::after { right: 6%; }
 .of-desk .lap { position: absolute; left: 12%; bottom: 100%; width: 24%; height: 110%; border-radius: 3px 3px 0 0; background: #22242b; box-shadow: inset 0 0 0 2px #3a404b; }
 .of-desk .lap::before { content: ""; position: absolute; inset: 14% 10% 10%; border-radius: 1px; background: linear-gradient(180deg, rgba(95, 211, 243, 0.55), rgba(95, 211, 243, 0.2)); box-shadow: 0 0 14px rgba(95, 211, 243, 0.25); }
 .of-desk .mug { position: absolute; right: 16%; bottom: 100%; width: 6%; height: 55%; border-radius: 2px 2px 3px 3px; background: var(--ember); }
 .of-desk .paper { position: absolute; right: 30%; bottom: 100%; width: 14%; height: 14%; background: #e9e6df; rotate: -6deg; }
-.of-plant { position: absolute; right: 3%; top: 32%; width: 7%; height: 27%; z-index: 6; }
+.of-plant { position: absolute; right: 3%; top: 28%; width: 7%; height: 27%; z-index: 6; }
 .of-plant::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 0; height: 38%; border-radius: 3px 3px 9px 9px; background: linear-gradient(180deg, #8a5440, #6d4132); }
 .of-plant i { position: absolute; left: 50%; bottom: 34%; width: 44%; height: 62%; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: linear-gradient(180deg, #3f9a66, #2a6d49); transform-origin: 50% 100%; }
 .of-plant i:nth-child(1) { transform: translateX(-50%) rotate(-38deg); } .of-plant i:nth-child(2) { transform: translateX(-50%) rotate(-12deg); height: 72%; }
 .of-plant i:nth-child(3) { transform: translateX(-50%) rotate(14deg); height: 68%; } .of-plant i:nth-child(4) { transform: translateX(-50%) rotate(40deg); }
-.of-cooler { position: absolute; left: 30%; top: 38%; width: 4%; height: 22%; z-index: 6; border-radius: 4px; background: linear-gradient(180deg, #e2e6ea, #c3c9d0); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4); }
+.of-cooler { position: absolute; left: 30%; top: 27%; width: 4%; height: 22%; z-index: 6; border-radius: 4px; background: linear-gradient(180deg, #e2e6ea, #c3c9d0); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4); }
 .of-cooler::after { content: ""; position: absolute; left: 30%; top: 22%; width: 18%; height: 10%; border-radius: 2px; background: var(--red); }
 .of-cooler i { position: absolute; left: 12%; right: 12%; bottom: 100%; height: 55%; border-radius: 40% 40% 4px 4px; background: linear-gradient(180deg, rgba(95, 211, 243, 0.55), rgba(95, 211, 243, 0.85)); }
 
@@ -721,3 +721,23 @@ details.alts li b { color: var(--ink); font-weight: 600; }
 img.lock-ico { display: block; width: 44px; height: 44px; margin: 0 auto; border-radius: 11px; }
 .lockbar.open img.lock-ico { box-shadow: 0 0 0 2px var(--green); }
 @media (max-width: 760px) { .brand-logo { height: 20px; } }
+
+/* step 3: answers as options, one question at a time */
+.qprogress { display: flex; align-items: center; gap: 10px; font: 600 11.5px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.qprogress i { flex: 1; height: 3px; border-radius: 2px; background: var(--line); position: relative; overflow: hidden; }
+.qprogress i::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--p, 0%); background: var(--ember); transition: width 0.3s; }
+.q.later { display: none; }
+.q.done .qt { color: var(--ink-2); }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { background: var(--panel); border: 1px solid var(--line-2); color: var(--ink-2); border-radius: 999px; padding: 8px 13px; font: 600 13.5px/1.3 var(--font); text-align: left; cursor: pointer; transition: border-color 0.15s, background 0.15s, color 0.15s; }
+.opt:hover { border-color: var(--ember); color: var(--ink); }
+.opt.on { border-color: var(--ember); background: var(--ember-soft); color: var(--ink); }
+.opt.other { border-style: dashed; }
+.q textarea[hidden] { display: none; }
+/* step 4: questions first, the grade folded away */
+details.whytest summary { cursor: pointer; font: 700 11.5px/1.3 var(--mono); letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink-2); }
+details.whytest[open] summary { margin-bottom: 6px; }
+.known details.grades summary { cursor: pointer; font: 700 13px/1.3 var(--font); color: var(--ink); padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
+.known details.grades[open] summary { margin-bottom: 8px; }
+/* office: a rug on the floor, seen from above */
+.of-rug { position: absolute; left: 27%; top: 56%; width: 46%; height: 28%; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.015) 70%, transparent 72%); border: 1px solid rgba(255, 255, 255, 0.05); }

@@ -17,7 +17,7 @@
 //                       rules: ["M1.R2", …] (1..3 KB rule ids), module: "M1".."M12" }          // 5..7, sorted by risk desc
 //   POST /api/roast/council       { idea, lang, seats? } → { id }; GET /api/roast/council/:id streams the board's takes (see roast-council.mjs)
 //   POST /api/roast/questions     { idea, assumption, lang, council?: { takes }, board?: [key] }
-//     → { questions: [{ id: "q1".., q, why, module, rule, eval: { good[], bad[] }, roast (≤140), lesson (≤140), seat: key|null }] }  // 4..6
+//     → { questions: [{ id: "q1".., q, options: [3..4 short answers the founder can pick; "other" is typed], why, module, rule, eval: { good[], bad[] }, roast (≤140), lesson (≤140), seat: key|null }] }  // 4..6
 //   POST /api/roast/test          { idea, assumption, answers: [{ q, a, id?, rule?, module?, eval?, roast?, lesson? }], lang, council?, board? }
 //     → { graded: [{ id, q, a, score 0..3, read, roast|"" (only when score ≤ 1, quotes the founder), lesson|"", rule, flags: ["RF-07"] }],
 //         overall: { score (avg, 1 decimal), flags: [RF ids], summary (≤200) },
@@ -89,7 +89,7 @@ const SCHEMA = {
     title: S.str, oneLiner: S.str, customer: S.str, stage: STAGE, payer: PAYER,
     assumptions: S.arr(S.obj({ text: S.str, type: TYPES, impact: S.int, uncertainty: S.int, why: S.str, rules: S.arr(S.str), module: S.str })),
   }),
-  questions: S.obj({ questions: S.arr(S.obj({ q: S.str, why: S.str, module: S.str, rule: S.str, eval: EVAL, roast: S.str, lesson: S.str, seat: S.str })) }),
+  questions: S.obj({ questions: S.arr(S.obj({ q: S.str, options: S.arr(S.str), why: S.str, module: S.str, rule: S.str, eval: EVAL, roast: S.str, lesson: S.str, seat: S.str })) }),
   test: S.obj({
     graded: S.arr(S.obj({ id: S.str, score: S.int, read: S.str, roast: S.str, lesson: S.str, rule: S.str, flags: S.arr(S.str) })),
     overall: S.obj({ score: S.num, flags: S.arr(S.str), summary: S.str }),
@@ -193,6 +193,7 @@ Follow §0.4 of the knowledge base. Pick the rules this one assumption depends o
 
 - 4 to 6 questions, all aimed at this assumption. Include at least one question each from M1, M5, M9 and M10 when the stage allows it (M10 needs validating or selling; at the idea stage use M3 instead). Never two questions on the same rule.
 - Only past behaviour and specifics (M3.R1). No hypotheticals, no "would you", no leading or double questions, no pitching (M3.R7). Each question can be answered in two or three sentences.
+- options: 3 or 4 answer choices in ${L.name}, each at most 90 characters, written as concrete things a founder at this stage could truthfully say about what already happened, ranging from nothing done to strong evidence (for example: no conversations yet; asked two friends; talked to three strangers and took notes; someone already paid or left a deposit). Put them in the founder's own context (their customer, their price), never as "would" statements, and never mark which one is good. The founder can also type their own answer.
 - Per question: q; why (one sentence on what a real answer reveals about the assumption); module; rule (one exact id); eval.good (2 to 4 markers of a strong answer); eval.bad (2 to 4 markers of a weak answer, including the matching red-flag triggers from §15); roast (at most 140 characters, used only if the answer later scores 0 or 1: roast the habit, quote the kind of words the founder would use, never the person, §16); lesson (at most 140 characters: the rule in one sentence); seat: the board key whose lens this question comes from (one of: ${keys.join(", ")}), or "" when none fits. When board takes are given above, let them shape the questions.`,
     SCHEMA.questions,
   );
@@ -200,7 +201,7 @@ Follow §0.4 of the knowledge base. Pick the rules this one assumption depends o
   const qs = (out.questions || []).slice(0, 6).map((q) => {
     const rule = K.hasRule(q.rule) ? String(q.rule).trim() : (a.rules[0] || RULE_FALLBACK[a.type][0]);
     return {
-      q: String(q.q || "").trim(), why: String(q.why || "").trim(),
+      q: String(q.q || "").trim(), options: (q.options || []).map((o) => String(o).trim()).filter(Boolean).slice(0, 4), why: String(q.why || "").trim(),
       module: (K.moduleOf(rule) !== "M0" && K.moduleOf(rule)) || (/^M\d{1,2}$/.test(String(q.module || "")) ? q.module : "M1"), rule,
       eval: { good: (q.eval?.good || []).map(String).filter(Boolean).slice(0, 5), bad: (q.eval?.bad || []).map(String).filter(Boolean).slice(0, 5) },
       roast: String(q.roast || "").trim().slice(0, 140), lesson: String(q.lesson || "").trim().slice(0, 140),
