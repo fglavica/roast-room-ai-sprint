@@ -34,6 +34,7 @@ export function createOffice(root, { seats, portrait, onPersonClick } = {}) {
   scene.innerHTML = `
     <div class="of-wall">
       <div class="of-window"><i></i></div>
+      <div class="of-brand"><span>Algebra</span> office</div>
       <div class="of-sign"><span>AI nije dokaz.<br>Kupac je.</span></div>
       <div class="of-board"><i></i><i></i><i></i><em><u class="r"></u><u class="a"></u><u class="g"></u></em></div>
       <div class="of-clock"><i></i><i></i></div>
@@ -57,7 +58,7 @@ export function createOffice(root, { seats, portrait, onPersonClick } = {}) {
       return `
       <div class="person" data-seat="${k}" role="button" tabindex="0" aria-label="${esc(s.name)}, ${esc(s.pillar)}" style="--d:-${rnd(0, 3).toFixed(2)}s">
         <div class="bubble" hidden></div>
-        <div class="tag"><b>${esc(s.short || s.name)}</b><small>${esc(shortPillar(s.pillar))}</small></div>
+        <div class="tag"><b>${esc(s.name || s.short)}</b><small>${esc(shortPillar(s.pillar))}</small></div>
         <div class="bob"><div class="bust" data-shape="base">${SHAPES.map((sh) => `<img class="${sh}" src="${portrait(k, sh)}" alt="" draggable="false">`).join("")}</div></div>
       </div>`;
     }).join("");
@@ -221,7 +222,9 @@ export function createOffice(root, { seats, portrait, onPersonClick } = {}) {
     const n = people.length;
     people.forEach((p, i) => {
       p.tx = n === 1 ? 0.5 : 0.1 + (0.8 * i) / (n - 1);
-      p.td = n > 5 ? (i % 2 ? 0.9 : 0.66) : 0.82;
+      const back = n > 5 && i % 2 === 0; // two rows: even seats stand behind, odd seats in front
+      p.td = n > 5 ? (back ? 0.6 : 0.9) : 0.82;
+      p.el.classList.toggle("back", back);
       p.mode = "gather"; p.el.classList.add("walk"); p.el.classList.remove("nod");
       if (reduce) { p.x = p.tx; p.d = p.td; arrive(p); }
     });
@@ -231,7 +234,7 @@ export function createOffice(root, { seats, portrait, onPersonClick } = {}) {
     root.classList.toggle("listening", on);
     for (const id of [...convs.keys()]) endConv(id);
     if (on) gather();
-    else people.forEach((p) => { p.el.classList.remove("nod"); p.mode = "idle"; p.until = rnd(0.2, 2.2); p.cool = rnd(3, 10); });
+    else people.forEach((p) => { p.el.classList.remove("nod", "back"); p.mode = "idle"; p.until = rnd(0.2, 2.2); p.cool = rnd(3, 10); });
     place();
     scheduleIdle();
   }

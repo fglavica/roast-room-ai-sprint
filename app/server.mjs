@@ -75,7 +75,7 @@ const server = http.createServer(async (req, res) => {
       const j = loadSaved(id) || (x && { id, title: x.title, mode: x.mode, status: x.status, events: x.events });
       return j ? send(res, 200, j) : send(res, 404, { error: "not found" });
     }
-    // ---- the Dokaži loop (idea → assumptions → roast → test → evidence → traffic light)
+    // ---- the opravd.ai loop (idea → assumptions → roast → test → evidence → traffic light)
     if (p === "/api/roast/config") {
       const bin = findCli();
       return send(res, 200, { ...roast.config(), runner: runnerMode(), model: ROAST_MODEL, cli: { available: Boolean(bin), bin: bin || null, usage: cliUsage }, board: council.boardKeys() });
@@ -126,4 +126,4 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, "127.0.0.1", () => console.log(`Dokaži on http://localhost:${PORT} (${RUNNER === "api" ? "viewer + API runner" : "viewer: run /roast-room in Claude Code"})`));
+server.listen(PORT, "127.0.0.1", () => console.log(`opravd.ai on http://localhost:${PORT} (${RUNNER === "api" ? "viewer + API runner" : "viewer: run /roast-room in Claude Code"})`));

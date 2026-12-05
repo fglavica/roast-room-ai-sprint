@@ -1,4 +1,4 @@
-// Dokaži: the loop. Idea → assumptions ranked by risk → roast the riskiest → a test in your
+// opravd.ai: the loop. Idea → assumptions ranked by risk → roast the riskiest → a test in your
 // language → locked until real evidence is uploaded → traffic light → next riskiest assumption.
 // The AI extracts, asks, designs and tags. It never turns a light green; only evidence does.
 import { createStage } from "./stage.js";
@@ -14,8 +14,8 @@ const STORE = "roastroom:state:v1";
 
 const SAMPLES = [
   {
-    label: "Dokaži (ovaj alat)", showcase: true,
-    text: "Dokaži: web alat za studente i mlade u Hrvatskoj koji imaju poslovnu ideju. AI rastavi ideju na pretpostavke, postavlja neugodna pitanja o najrizičnijoj i generira test (npr. 5 razgovora s potencijalnim kupcima) na hrvatskom. Korisnik ne može dalje dok ne učita stvarne dokaze: bilješke s razgovora ili CSV iz ankete. Semafor pokazuje što je još neprovjereno. Danas ti ljudi ideju provjeravaju tako da pitaju prijatelje i ChatGPT. Kupci bi mogli biti fakulteti i studentski inkubatori koji plaćaju licencu, ili sami studenti.",
+    label: "opravd.ai (ovaj alat)", showcase: true,
+    text: "opravd.ai: web alat za studente i mlade u Hrvatskoj koji imaju poslovnu ideju. AI rastavi ideju na pretpostavke, postavlja neugodna pitanja o najrizičnijoj i generira test (npr. 5 razgovora s potencijalnim kupcima) na hrvatskom. Korisnik ne može dalje dok ne učita stvarne dokaze: bilješke s razgovora ili CSV iz ankete. Semafor pokazuje što je još neprovjereno. Danas ti ljudi ideju provjeravaju tako da pitaju prijatelje i ChatGPT. Kupci bi mogli biti fakulteti i studentski inkubatori koji plaćaju licencu, ili sami studenti.",
   },
   {
     label: "Cimer kojem vjeruješ",
@@ -230,7 +230,7 @@ function setListening(on, { focus = true } = {}) {
   $("#officeCta").hidden = on;
   office?.listen(on);
   const n = office ? Math.min(9, (board.length || seats.length)) : 0;
-  $("#ideaH1").textContent = on ? "Slušaju. Koju ideju pečemo?" : "Panel je u uredu.";
+  $("#ideaH1").textContent = on ? "Slušaju. Koju ideju provjeravamo?" : "Panel je u uredu.";
   $("#ideaP").textContent = on
     ? "Napiši je kao da objašnjavaš prijatelju: tko ima problem, kako ga danas rješava, što ti nudiš i tko bi to platio. Ne mora biti uredno."
     : `${n ? `${n} savjetnika` : "Savjetnici"} brblja o tuđim idejama. Kad si spreman, utihnu i slušaju samo tebe.`;

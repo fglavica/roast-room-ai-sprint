@@ -1,8 +1,8 @@
 {
-  "name": "dokazi",
+  "name": "opravdai",
   "version": "1.0.0",
   "private": true,
-  "description": "Dokaži (Algebra Sprint AI): a young founder brings an idea, a council of AI advisors splits it into assumptions, roasts and tests the riskiest one, and the next step stays locked until real customers provide the evidence. Re-work of the open-source Roast Room.",
+  "description": "opravd.ai (Algebra Sprint AI): a young founder brings an idea, a council of AI advisors splits it into assumptions, roasts and tests the riskiest one, and the next step stays locked until real customers provide the evidence. Re-work of the open-source Roast Room.",
   "type": "module",
   "scripts": {
     "start": "node app/server.mjs",

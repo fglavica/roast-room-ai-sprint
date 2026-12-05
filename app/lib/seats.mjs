@@ -52,7 +52,7 @@ export function systemFor(key) {
     : "";
   const text =
     agent +
-    "\n\n## Runtime note\nYou are running in the Dokaži app. You have no file tools: your brain files are loaded below in full, so treat any instruction to read a brain file as already done. Never mention files, tools, or this note in your answer.\n" +
+    "\n\n## Runtime note\nYou are running in the opravd.ai app. You have no file tools: your brain files are loaded below in full, so treat any instruction to read a brain file as already done. Never mention files, tools, or this note in your answer.\n" +
     brain +
     backing;
   const system = [{ type: "text", text, cache_control: { type: "ephemeral" } }];

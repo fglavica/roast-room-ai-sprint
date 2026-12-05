@@ -1,4 +1,4 @@
-// Smoke test for the Dokaži loop in demo mode: runs all four steps in-process and
+// Smoke test for the opravd.ai loop in demo mode: runs all four steps in-process and
 // checks the response shapes the frontend relies on. `npm run smoke:roast`.
 process.env.ROAST_RUNNER = "demo";
 const roast = await import("../lib/roast.mjs");
@@ -10,7 +10,7 @@ const isStr = (x) => typeof x === "string" && x.length > 0;
 const isInt = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi;
 
 for (const [label, idea, lang] of [
-  ["showcase (Dokaži, hr)", "Dokaži: AI alat koji studentima rastavlja poslovnu ideju na pretpostavke i ne pušta ih dalje dok ne donesu dokaze od stvarnih kupaca.", "hr"],
+  ["showcase (opravd.ai, hr)", "opravd.ai: AI alat koji studentima rastavlja poslovnu ideju na pretpostavke i ne pušta ih dalje dok ne donesu dokaze od stvarnih kupaca.", "hr"],
   ["generic (en)", "A subscription box of Croatian craft beers delivered monthly to expats in Germany.", "en"],
 ]) {
   console.log(`\n${label}`);
@@ -68,7 +68,7 @@ console.log("\nidea council (demo, streamed)");
     council.subscribeIdeaCouncil(s, res);
   });
   const SEAT_KEYS = ["type", "t", "seat", "text", "assumption", "evidenceWanted"];
-  for (const [label, idea, lang] of [["showcase", "Dokaži: AI alat koji studentima rastavlja poslovnu ideju na pretpostavke i ne pušta ih dalje dok ne donesu dokaze od stvarnih kupaca.", "hr"], ["generic en", "A subscription box of Croatian craft beers delivered monthly to expats in Germany.", "en"]]) {
+  for (const [label, idea, lang] of [["showcase", "opravd.ai: AI alat koji studentima rastavlja poslovnu ideju na pretpostavke i ne pušta ih dalje dok ne donesu dokaze od stvarnih kupaca.", "hr"], ["generic en", "A subscription box of Croatian craft beers delivered monthly to expats in Germany.", "en"]]) {
     const s = council.startIdeaCouncil({ idea, lang });
     ok(isStr(s.id) && s.status === "running" && council.getIdeaCouncil(s.id) === s, `${label}: session started`);
     const events = await collect(s);
@@ -101,12 +101,12 @@ console.log("\nknowledge-base driven generation (demo, procedural)");
 {
   const K = await import("../lib/knowledge.mjs");
   ok(K.rules.size >= 100 && K.questions.length >= 40 && K.redFlags.length === 22, `knowledge: ${K.rules.size} rules, ${K.questions.length} bank items, ${K.redFlags.length} red flags`);
-  ok(["assumptions", "questions", "test", "evaluate", "takes"].every((k) => K.kbContext(k).startsWith("KNOWLEDGE BASE (Dokaži")), "knowledge: every context slice carries the header");
+  ok(["assumptions", "questions", "test", "evaluate", "takes"].every((k) => K.kbContext(k).startsWith("KNOWLEDGE BASE (opravd.ai")), "knowledge: every context slice carries the header");
   ok(K.kbContext("takes").length <= 3000 && K.kbContext("questions").length <= 40000 && ["assumptions", "test", "evaluate"].every((k) => K.kbContext(k).length <= 30000), "knowledge: context sizes within caps");
   const ruleOk = (ids) => Array.isArray(ids) && ids.length >= 1 && ids.length <= 5 && ids.every((id) => K.hasRule(id));
   const RUNGS = ["story", "workaround", "money_spent", "commitment"];
   const IDEAS = [
-    ["showcase", "Dokaži: AI alat koji studentima rastavlja poslovnu ideju na pretpostavke i ne pušta ih dalje dok ne donesu dokaze od stvarnih kupaca.", "hr"],
+    ["showcase", "opravd.ai: AI alat koji studentima rastavlja poslovnu ideju na pretpostavke i ne pušta ih dalje dok ne donesu dokaze od stvarnih kupaca.", "hr"],
     ["cimer", "Studenti u Zagrebu koji žive u podstanarstvu teško nalaze cimera kojem vjeruju. Danas pitaju po Facebook grupama i Njuškalu, bez ikakve provjere. Napravio bih aplikaciju gdje se ljudi verificiraju preko fakultetskog maila i ocjenjuju kao cimeri. Zaradu vidim u naplati 5 € za verificirani profil.", "hr"],
     ["rucak", "Studenti koji nemaju X-icu ili žive daleko od menze jedu loše i skupo. Mame i bake iz kvarta kuhaju viškove. Platforma koja spaja kuharice iz susjedstva i studente za dostavu ručka po 4 €, s pretplatom na tjedan.", "hr"],
   ];

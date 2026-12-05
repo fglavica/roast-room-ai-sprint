@@ -1,8 +1,8 @@
-# Dokaži · Algebra Sprint AI
+# opravd.ai · Algebra Sprint AI
 
-**AI nije dokaz. Kupac je.** AI peče tvoju ideju, ali ne možeš dalje dok ne doneseš dokaze iz stvarnog svijeta.
+**AI nije dokaz. Kupac je.** AI propituje tvoju ideju, ali ne možeš dalje dok ne doneseš dokaze iz stvarnog svijeta.
 
-Dokaži is a re-work of the open-source Roast Room for hackathon challenge 10, *Is My Business Idea Any Good?* Young founders in Croatia bring an idea; the app extracts the assumptions it stands on, ranks them by risk, roasts the riskiest one with Mom-Test questions, generates the strongest cheap test in their language with a pass criterion written *before* the test, and then **locks** until they upload what real people said or did. A traffic light shows what is still untested. AI never counts as proof of demand.
+opravd.ai (as in „opravdaj”, rebranded from „Dokaži” on 2026-12-05) is a re-work of the open-source Roast Room for hackathon challenge 10, *Is My Business Idea Any Good?* Young founders in Croatia bring an idea; the app extracts the assumptions it stands on, ranks them by risk, roasts the riskiest one with Mom-Test questions, generates the strongest cheap test in their language with a pass criterion written *before* the test, and then **locks** until they upload what real people said or did. A traffic light shows what is still untested. AI never counts as proof of demand.
 
 ```
 1. Ideja → 2. Pretpostavke (po riziku) → 3. Roast → 4. Test (na tvom jeziku) → 5. 🔒 Dokazi → 6. Semafor

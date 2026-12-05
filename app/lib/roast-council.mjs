@@ -151,7 +151,7 @@ You speak after these seats. This is a discussion, not a poll: open by disagreei
 You speak first, before the other seats. Set "reactsTo" to "".`;
   const out = await generate({
     system: systemFor(key), schema: SEAT_SCHEMA, maxTokens: 2000, label: `take:${key}`,
-    prompt: `DOKAŽI, IDEA COUNCIL: FIRST READ
+    prompt: `OPRAVD.AI, IDEA COUNCIL: FIRST READ
 
 A young founder in Croatia brought an idea for a first read by the board. You hold the ${seat.short.toUpperCase()} seat (${seat.pillar}). The founder has not invested much yet; the board's job is to find the assumption to test first, not to judge the idea.${kb}
 
@@ -372,7 +372,7 @@ function heuristicBoard(idea, L) {
 // ------------------------------------------------------------------ demo mode: a scripted table
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const pace = () => sleep(600 + Math.floor(Math.random() * 300));
-const isShowcase = (idea = "") => /^\s*doka[žz]i\b|doka[žz]i\s*:|roast ?room/i.test(idea);
+const isShowcase = (idea = "") => /^\s*doka[žz]i\b|doka[žz]i\s*:|opravd\.?ai|roast ?room/i.test(idea);
 const subject = (idea = "") => String(idea).replace(/\s+/g, " ").trim().slice(0, 70).replace(/[.,;:]+$/, "");
 
 const SHOWCASE_TAKES = {

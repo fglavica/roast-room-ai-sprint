@@ -1,4 +1,4 @@
-// The Dokaži loop: idea → assumptions ranked by risk → roast questions on the riskiest
+// The opravd.ai loop: idea → assumptions ranked by risk → roast questions on the riskiest
 // → a graded roast + a test in the founder's language → locked until real evidence → tagged verdict.
 // Every step is generated from THIS idea with the knowledge base (app/knowledge/…) as its mindset,
 // and every output is traceable to rule ids from it. Runs on the Anthropic API, on headless
@@ -68,7 +68,7 @@ export function config() {
 }
 
 // ------------------------------------------------------------------ prompts
-export const BASE = (lang) => `You are the engine of Dokaži, a tool that helps young founders in Croatia test a business idea before they invest time and money. The knowledge base above is your mindset: apply its rules, cite its rule ids exactly, and never contradict it.
+export const BASE = (lang) => `You are the engine of opravd.ai, a tool that helps young founders in Croatia test a business idea before they invest time and money. The knowledge base above is your mindset: apply its rules, cite its rule ids exactly, and never contradict it.
 
 Rules you never break:
 - Write every user-facing string in ${lang.name}. Plain, short sentences. No hype, no filler, no em dashes. Rule ids (M3.R2), flag ids (RF-05) and enum values stay exactly as written, untranslated.
