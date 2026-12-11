@@ -9,6 +9,13 @@ const ok = (cond, msg) => { if (!cond) { failed++; console.error("  FAIL", msg);
 const isStr = (x) => typeof x === "string" && x.length > 0;
 const isInt = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi;
 
+{
+  const thin = await roast.clarify({ idea: "Aplikacija za rezervaciju termina kod frizera.", lang: "hr" });
+  console.log("\nthin idea (hr)");
+  ok(thin.questions.length === 3, `clarify: a thin idea gets 3 questions (${thin.questions.length})`);
+  ok(thin.questions.every((q) => q.options.length >= 3), "clarify: every question has answer chips");
+}
+
 for (const [label, idea, lang] of [
   ["showcase (opravd.ai, hr)", "opravd.ai: AI alat koji studentima rastavlja poslovnu ideju na pretpostavke i ne pušta ih dalje dok ne donesu dokaze od stvarnih kupaca.", "hr"],
   ["generic (en)", "A subscription box of Croatian craft beers delivered monthly to expats in Germany.", "en"],
@@ -16,6 +23,12 @@ for (const [label, idea, lang] of [
   console.log(`\n${label}`);
   const cfg = roast.config();
   ok(cfg.runner === "demo" && Array.isArray(cfg.langs) && cfg.langs.length === 8 && cfg.langs[0].code === "hr", "config shape");
+
+  const C = await roast.clarify({ idea, lang });
+  ok(Array.isArray(C.questions) && C.questions.length <= 3, `clarify: 0..3 questions (${C.questions.length})`);
+  ok(C.questions.every((q, i) => q.id === `c${i + 1}` && isStr(q.q) && q.q.length <= 140 && ["customer", "today", "pay", "done", "trigger", "other"].includes(q.field) && Array.isArray(q.options) && (q.options.length === 0 || (q.options.length >= 2 && q.options.length <= 4))), "clarify: fields, one field each, 0 or 2..4 options");
+  ok(new Set(C.questions.map((q) => q.field)).size === C.questions.length, "clarify: no two questions on one field");
+  ok(!C.questions.some((q) => /\bbi li|would you/i.test(q.q)), "clarify: no 'would you'");
 
   const A = await roast.assumptions({ idea, lang });
   ok(isStr(A.title) && A.title.length <= 60 && isStr(A.oneLiner) && isStr(A.customer), "assumptions: title/oneLiner/customer");

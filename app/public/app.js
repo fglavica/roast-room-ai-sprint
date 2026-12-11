@@ -8,7 +8,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const STEPS = ["idea", "board", "room", "assumptions", "roast", "test", "locked", "light"];
+const STEPS = ["idea", "clarify", "board", "room", "assumptions", "roast", "test", "locked", "light"];
 const RUNG_LABEL = { compliment: "kompliment", story: "priča iz prošlosti", workaround: "postojeće zaobilaženje", money_spent: "već potrošen novac", commitment: "obveza: termin, polog ili uplata" };
 const STORE = "roastroom:state:v1";
 
@@ -46,7 +46,10 @@ const KIND_LABEL = { interviews: "Razgovori o prošlom ponašanju", preorder: "P
 const STRENGTH_LABEL = { 4: "najjači test", 3: "jak test", 2: "slab test", 1: "najslabiji test" };
 const VERDICT = { potvrdjeno: ["Potvrđeno", "green"], opovrgnuto: ["Opovrgnuto", "violet"], nejasno: ["Nejasno", "amber"] };
 const STATUS = { untested: ["Neprovjereno", "red"], unclear: ["Slab ili nejasan dokaz", "amber"], proven: ["Potvrđeno dokazima", "green"], refuted: ["Opovrgnuto", "violet"] };
+const FIELD_LABEL = { customer: "tko", today: "danas", pay: "tko plaća", done: "što si već napravio", trigger: "okidač" };
+const BRIEF_HEAD = { hr: "Dodatno, odgovori osnivača na pitanja prije panela:", en: "In addition, the founder's answers to the questions asked before the panel:" };
 const BUSY = {
+  clarify: ["Čitam ideju…", "Najviše 3 pitanja o onome što panelu još nedostaje."],
   assumptions: ["Rastavljam ideju na pretpostavke…", "Tražim na čemu ideja stoji ili pada, pa rangiram po riziku."],
   questions: ["Slažem pitanja…", "Pitanja o onome što se već dogodilo, ne o onome što bi moglo."],
   test: ["Biram najjači test koji možeš napraviti u tjedan dana…", "Kriterij prolaza zapisujemo prije testa, ne poslije."],
@@ -58,6 +61,7 @@ const fresh = () => ({
   id: null, lang: "hr", idea: "", title: "", oneLiner: "", customer: "",
   assumptions: [], current: null, rounds: {}, log: [], step: "idea", show: 3, updated: null, config: null,
   takes: [], councilId: null, board: [], recommended: [],
+  brief: "", clarify: null, // brief = the idea plus the founder's answers to the pre-panel questions; what the room reads
 });
 let state = fresh();
 let config = { runner: "demo", langs: [{ code: "hr", label: "Hrvatski" }] };
@@ -65,6 +69,7 @@ let seats = [], board = [], stage = null, office = null, es = null;
 let ready = false; // the founder clicked "Spreman sam": the office listens and the form is out
 const short = (k) => stage?.byKey[k]?.short || k;
 const face = (k) => (stage ? `<img src="${stage.portrait(k)}" alt="${esc(short(k))}" title="${esc(stage.byKey[k]?.name || k)}">` : "");
+const briefed = () => state.brief || state.idea; // what every generation step reads
 
 // ------------------------------------------------------------- boot
 async function boot() {
@@ -130,16 +135,60 @@ async function api(path, body, busyKey) {
     if (!r.ok) throw new Error(j.error || `Greška ${r.status}`);
     return j;
   } finally {
-    hideBusy();
+    await hideBusy();
   }
 }
+// The wait is filled with what the room has already said: the assumption on the table, who raised it,
+// the founder's own answers, the pre-registered criterion. Cards rotate; nothing new is claimed here.
+let busyTimer = null, busyAt = 0;
 function showBusy(key) {
   const [t, s] = BUSY[key] || ["Radim…", ""];
   $("#busyText").textContent = t;
   $("#busySub").textContent = s;
+  const cards = recapCards(key);
+  const box = $("#busyRecap");
+  clearInterval(busyTimer); busyTimer = null;
+  box.hidden = !cards.length;
+  box.innerHTML = "";
+  if (cards.length) {
+    let i = 0;
+    const show = () => { const k = i % cards.length; box.innerHTML = cards[k] + (cards.length > 1 ? `<div class="rdots">${cards.map((_, j) => `<i class="${j === k ? "on" : ""}"></i>`).join("")}</div>` : ""); i++; };
+    show();
+    if (cards.length > 1) busyTimer = setInterval(show, 3400);
+  }
+  busyAt = Date.now();
   $("#busy").hidden = false;
 }
-function hideBusy() { $("#busy").hidden = true; }
+async function hideBusy() {
+  const left = ($("#busyRecap").hidden ? 0 : 1400) - (Date.now() - busyAt); // a recap that just appeared stays long enough to be read
+  if (left > 0) await wait(left);
+  clearInterval(busyTimer); busyTimer = null;
+  $("#busy").hidden = true;
+}
+const cut = (s, n) => { const t = String(s || "").replace(/\s+/g, " ").trim(); return t.length <= n ? t : t.slice(0, n - 1).replace(/\s+\S*$/, "") + "…"; };
+function recapCards(key) {
+  if (!["questions", "test", "evaluate"].includes(key)) return []; // the first steps have nothing to recap yet
+  const a = curA(); const r = a ? round(a.id) : null;
+  const cards = [];
+  const card = (label, html) => cards.push(`<div class="recap"><span class="eyebrow">${esc(label)}</span>${html}</div>`);
+  const who = (k) => `<div class="rwho">${face(k)}<span>${esc(short(k))}</span></div>`;
+  if (a) {
+    card(`Na stolu · rizik ${a.risk}`, `<p class="strong">${esc(a.text)}</p>${a.why ? `<small>${esc(cut(a.why, 140))}</small>` : ""}`);
+    if (a.quote?.text && stage?.byKey[a.quote.seat]) card("Tko ju je digao", `${who(a.quote.seat)}<p>„${esc(cut(a.quote.text, 200))}”</p>`);
+  }
+  if (key === "evaluate" && r?.test) {
+    card("Kriterij prolaza, zapisan prije testa", `<p class="strong">${esc(r.test.criterion)}</p>`);
+    card("Test", `<p>${esc(KIND_LABEL[r.test.kind] || r.test.kind)} · ${esc(String(r.test.sample))} ljudi · ${esc(String(r.test.deadlineDays))} dana</p><small>Zeleno pale samo dokazi koji prođu kriterij. Ne ja.</small>`);
+    for (const k of (r.known || []).slice(0, 3)) card("Što tvoji odgovori pokazuju", `<p>${tag(k.tag)}${esc(cut(k.text, 160))}</p>`);
+  }
+  if (key === "test") for (const x of (r?.answers || []).filter((x) => x.a).slice(0, 3)) card("Tvoj odgovor", `<small>${esc(cut(x.q, 110))}</small><p>„${esc(cut(x.a, 160))}”</p>`);
+  const mine = new Set(a?.seats || []); // the seats behind this assumption speak first
+  [...state.takes].filter((t) => stage?.byKey[t.seat]).sort((x, y) => Number(mine.has(y.seat)) - Number(mine.has(x.seat))).slice(0, key === "evaluate" ? 2 : 4)
+    .forEach((t) => card("Panel je rekao", `${who(t.seat)}<p>${esc(cut(t.text, 200))}</p>`));
+  if (key !== "evaluate" && state.assumptions.length > 1) card("Rangirano po riziku", `<ol class="rlist">${byRisk(state.assumptions).slice(0, 3).map((x) => `<li><span class="st ${STATUS[x.status][1]}">${esc(String(x.risk))}</span><span>${esc(cut(x.text, 90))}</span></li>`).join("")}</ol>`);
+  for (const e of state.log.slice(0, 2)) card("Dnevnik dokaza", `<p>${esc(cut(aById(e.aid)?.text || "", 90))}</p><small>${esc(VERDICT[e.verdict]?.[0] || "")} · ${esc(KIND_LABEL[e.kind] || e.kind)} · snaga ${esc(String(e.strength))}/4</small>`);
+  return cards;
+}
 
 // ------------------------------------------------------------- helpers
 const byRisk = (list) => [...list].sort((a, b) => b.risk - a.risk || a.id.localeCompare(b.id));
@@ -182,7 +231,7 @@ function furthest() {
 
 function go(step) {
   state.step = step;
-  const rail = step === "room" || step === "board" ? "assumptions" : step; // picking the board and the room are how step 2 gets made
+  const rail = step === "room" || step === "board" ? "assumptions" : step === "clarify" ? "idea" : step; // picking the board and the room are how step 2 gets made; the pre-panel questions are still step 1
   STEPS.forEach((s) => { const v = $(`#v-${s}`); if (v) v.hidden = s !== step; });
   const f = furthest();
   $$("#loop li").forEach((li, i) => {
@@ -202,7 +251,9 @@ function render() {
   renderPanel();
   if (state.step === "room" && !state.councilId) state.step = state.assumptions.length ? "assumptions" : "idea";
   if (state.step === "board" && (!state.idea || !seats.length)) state.step = "idea";
+  if (state.step === "clarify" && !(state.idea && state.clarify?.questions?.length)) state.step = "idea";
   const step = state.step;
+  if (step === "clarify") renderClarify();
   if (step === "board") renderBoard();
   if (step === "assumptions") renderAssumptions();
   if (step === "roast") renderRoast();
@@ -252,14 +303,81 @@ async function onIdea(e) {
   }
   state.idea = idea;
   state.assumptions = []; state.current = null; state.rounds = {}; state.log = []; state.id = null; state.takes = []; state.councilId = null;
+  state.brief = "";
+  if (state.clarify?.idea !== idea) state.clarify = null; // same text, same questions: no second call
+  renderPanel(); // the previous idea's takes leave the side panel
   if (!seats.length) return legacyAssumptions(); // no roster on this machine: skip the room
+  openClarify();
+}
+
+// ------------------------------------------------------------- step 1⅓: up to three questions before the panel
+// The AI asks only about what the idea text leaves out (who exactly, what they do today, who pays, what
+// has been done). The founder's answers are appended to the idea as the brief the room reads; the AI never
+// rewrites the idea in the founder's name.
+async function openClarify() {
+  if (!state.clarify) {
+    try {
+      const r = await api("clarify", { idea: state.idea, lang: state.lang }, "clarify");
+      state.clarify = { idea: state.idea, questions: (r.questions || []).filter((q) => q?.q), answers: [] };
+    } catch (err) { toast(err.message, true); state.clarify = { idea: state.idea, questions: [], answers: [] }; }
+  }
+  if (!state.clarify.questions.length) { state.brief = ""; return openBoard(); } // the text already says enough
+  renderClarify(); go("clarify");
+}
+
+function renderClarify() {
+  const c = state.clarify; if (!c) return;
+  const qs = c.questions, n = qs.length;
+  $("#cTitle").textContent = n === 1 ? "Jedna stvar prije panela." : n === 2 ? "Dvije stvari prije panela." : "Tri stvari prije panela.";
+  $("#clarifyForm").innerHTML = qs.map((q, i) => {
+    const ans = c.answers[i] || {};
+    const opts = (q.options || []).slice(0, 4);
+    const other = ans.pick === "other" || !opts.length;
+    return `
+    <div class="q ${ans.a ? "done" : ""}" data-i="${i}">
+      <div class="qtop"><span class="qn">${i + 1} / ${n}</span>${FIELD_LABEL[q.field] ? `<span class="qfield">${esc(FIELD_LABEL[q.field])}</span>` : ""}</div>
+      <div class="qt">${esc(q.q)}</div>
+      ${opts.length ? `<div class="opts" role="group" aria-label="Odgovori">
+        ${opts.map((o, j) => `<button type="button" class="opt ${ans.pick === j ? "on" : ""}" data-i="${i}" data-opt="${j}">${esc(o)}</button>`).join("")}
+        <button type="button" class="opt other ${ans.pick === "other" ? "on" : ""}" data-i="${i}" data-opt="other">Drugo…</button>
+      </div>` : ""}
+      <textarea data-i="${i}" rows="2" placeholder="Svojim riječima: tko, što, koliko…" ${other ? "" : "hidden"}>${other ? esc(ans.a || "") : ""}</textarea>
+    </div>`;
+  }).join("");
+  const done = c.answers.filter((x) => x?.a).length;
+  $("#clarifyGo").textContent = done ? `Pošalji panelu (${done}/${n})` : "Pošalji panelu";
+}
+
+function pickClarify(i, opt) {
+  const c = state.clarify; if (!c) return;
+  const q = c.questions[i]; if (!q) return;
+  const ans = c.answers[i] || (c.answers[i] = { a: "" });
+  if (opt === "other") { ans.pick = "other"; ans.a = ""; renderClarify(); $(`#clarifyForm textarea[data-i="${i}"]`)?.focus(); return; }
+  ans.pick = Number(opt); ans.a = (q.options || [])[ans.pick] || "";
+  renderClarify(); save();
+}
+
+/** The idea as typed, then the founder's own answers. Nothing is paraphrased. */
+function buildBrief() {
+  const c = state.clarify; if (!c) return "";
+  const lines = c.questions.map((q, i) => ({ q: q.q, a: String(c.answers[i]?.a || "").trim() })).filter((x) => x.a);
+  if (!lines.length) return "";
+  const head = BRIEF_HEAD[state.lang] || (["sr", "bs"].includes(state.lang) ? BRIEF_HEAD.hr : BRIEF_HEAD.en);
+  return `${state.idea}\n\n${head}\n${lines.map((x) => `- ${x.q} ${x.a}`).join("\n")}`.slice(0, 8000);
+}
+
+function onClarifyGo(skip = false) {
+  const c = state.clarify;
+  if (c && !skip) $$("#clarifyForm textarea").forEach((t) => { const i = Number(t.dataset.i); const x = c.answers[i] || (c.answers[i] = { a: "" }); if (x.pick === "other" || x.pick === undefined) x.a = t.value.trim(); });
+  state.brief = skip ? "" : buildBrief();
+  save();
   openBoard();
 }
 
 // ------------------------------------------------------------- step 1½: who sits at the table
 async function openBoard() {
   try {
-    const r = await api("board", { idea: state.idea, lang: state.lang }, "board");
+    const r = await api("board", { idea: briefed(), lang: state.lang }, "board");
     state.recommended = (r.recommended || []).filter((x) => seats.some((s) => s.key === x.seat));
     state.board = state.recommended.length ? state.recommended.map((x) => x.seat) : board.slice();
   } catch (err) {
@@ -299,7 +417,7 @@ function toggleSeat(key, force) {
 async function startCouncil() {
   const chosen = state.board?.length ? state.board : board;
   try {
-    const r = await fetch("/api/roast/council", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ idea: state.idea, lang: state.lang, seats: chosen }) })
+    const r = await fetch("/api/roast/council", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ idea: briefed(), lang: state.lang, seats: chosen }) })
       .then(async (x) => { const j = await x.json().catch(() => ({})); if (!x.ok) throw new Error(j.error || `Greška ${x.status}`); return j; });
     state.councilId = r.id;
     save();
@@ -310,7 +428,7 @@ async function startCouncil() {
 // Without the panel (no roster, or the stream failed): the plain assumptions call.
 async function legacyAssumptions() {
   try {
-    const r = await api("assumptions", { idea: state.idea, lang: state.lang }, "assumptions");
+    const r = await api("assumptions", { idea: briefed(), lang: state.lang }, "assumptions");
     applyAssumptions(r);
     renderAssumptions(); renderPanel(); go("assumptions");
   } catch (err) { toast(err.message, true); }
@@ -427,7 +545,7 @@ async function startRound(id) {
   const r = round(id);
   if (!r.questions) {
     try {
-      const j = await api("questions", { idea: state.idea, assumption: a, lang: state.lang, council: { takes: state.takes }, board }, "questions");
+      const j = await api("questions", { idea: briefed(), assumption: a, lang: state.lang, council: { takes: state.takes }, board }, "questions");
       r.questions = j.questions;
       r.answers = j.questions.map((q) => ({ ...q, a: "" })); // the grader wants the question's rule, eval, roast and lesson back
     } catch (err) { return toast(err.message, true); }
@@ -482,7 +600,7 @@ async function onRoastGo() {
   $$("#roastForm textarea").forEach((t) => { const x = r.answers[Number(t.dataset.i)]; if (x && (x.pick === "other" || x.pick === undefined)) x.a = t.value.trim(); });
   if (!r.answers.some((x) => x.a)) return toast("Odgovori bar na jedno pitanje. „Ne znam” je valjan odgovor.", true);
   try {
-    const j = await api("test", { idea: state.idea, assumption: a, answers: r.answers, lang: state.lang, council: { takes: state.takes }, board }, "test");
+    const j = await api("test", { idea: briefed(), assumption: a, answers: r.answers, lang: state.lang, council: { takes: state.takes }, board }, "test");
     r.known = j.known; r.test = j.test; r.graded = j.graded || null; r.overall = j.overall || null; r.result = null;
     renderTest(); go("test");
   } catch (err) { toast(err.message, true); }
@@ -605,7 +723,7 @@ async function onEvidence() {
   const r = round(a.id);
   updateEvCount();
   try {
-    const j = await api("evaluate", { idea: state.idea, assumption: a, test: r.test, evidence: r.evidence, lang: state.lang }, "evaluate");
+    const j = await api("evaluate", { idea: briefed(), assumption: a, test: r.test, evidence: r.evidence, lang: state.lang }, "evaluate");
     r.result = { ...j, at: new Date().toISOString() };
     a.status = statusFrom(j);
     state.log.unshift({ at: r.result.at, aid: a.id, kind: r.test.kind, strength: j.strength, verdict: j.verdict, criterionMet: j.criterionMet, summary: j.summary, files: r.evidence.files.length, chars: r.evidence.text.length + r.evidence.files.reduce((n, f) => n + f.text.length, 0) });
@@ -767,7 +885,18 @@ function bind() {
     renderBoard(); save();
   }));
   $("#boardGo").addEventListener("click", startCouncil);
-  $("#boardBack").addEventListener("click", () => { renderIdea(); go("idea"); });
+  $("#boardBack").addEventListener("click", () => { if (state.clarify?.questions?.length) { renderClarify(); go("clarify"); } else { renderIdea(); go("idea"); } });
+  $("#clarifyBack").addEventListener("click", () => { renderIdea(); go("idea"); });
+  $("#clarifySkip").addEventListener("click", () => onClarifyGo(true));
+  $("#clarifyGo").addEventListener("click", () => onClarifyGo(false));
+  $("#clarifyForm").addEventListener("click", (e) => { const b = e.target.closest(".opt"); if (b) pickClarify(Number(b.dataset.i), b.dataset.opt); });
+  $("#clarifyForm").addEventListener("input", (e) => {
+    const ta = e.target.closest("textarea"); if (!ta) return;
+    const c = state.clarify; if (!c) return;
+    const i = Number(ta.dataset.i); const x = c.answers[i] || (c.answers[i] = { a: "" });
+    x.a = ta.value.trim(); if (x.pick === undefined) x.pick = "other";
+    const done = c.answers.filter((y) => y?.a).length; $("#clarifyGo").textContent = done ? `Pošalji panelu (${done}/${c.questions.length})` : "Pošalji panelu";
+  });
   $$(".speed button").forEach((b) => b.addEventListener("click", () => { $$(".speed button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); stage?.setSpeed(Number(b.dataset.speed)); }));
   $("#skipBtn").addEventListener("click", () => { stage?.skip(); if (state.assumptions.length) toAssumptions(); else stage?.chairSays("Čekam da panel završi", { dots: true, tag: "preskačem" }); });
   $("#savedBtn").addEventListener("click", openSaved);

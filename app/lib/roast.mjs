@@ -10,6 +10,8 @@
 //
 //   GET  /api/roast/config
 //     → { runner: "api"|"cli"|"demo", model, hasKey, langs: [{ code, label }], kb: { rules, questions } }
+//   POST /api/roast/clarify       { idea (20..8000 chars), lang }
+//     → { questions: [{ id: "c1".., q (≤140), field: "customer"|"today"|"pay"|"done"|"trigger"|"other", why (≤90), options: [] | [3..4 short answers] }] }  // 0..3, asked before the panel; the frontend appends the answers to the idea
 //   POST /api/roast/assumptions   { idea (20..8000 chars), lang }
 //     → { title (≤60), oneLiner, customer, stage: "idea"|"validating"|"selling", payer, assumptions: Assumption[] }
 //        Assumption = { id, text, type: "problem"|"customer"|"pay"|"channel"|"feasibility"|"other",
@@ -84,7 +86,9 @@ const PAYER = S.enum("b2b", "b2c", "third_party", "public", "hardware", "unknown
 const RUNG = S.enum("compliment", "story", "workaround", "money_spent", "commitment");
 const EVAL = S.obj({ good: S.arr(S.str), bad: S.arr(S.str) });
 
+const FIELD = S.enum("customer", "today", "pay", "done", "trigger", "other");
 const SCHEMA = {
+  clarify: S.obj({ questions: S.arr(S.obj({ q: S.str, field: FIELD, why: S.str, options: S.arr(S.str) })) }),
   assumptions: S.obj({
     title: S.str, oneLiner: S.str, customer: S.str, stage: STAGE, payer: PAYER,
     assumptions: S.arr(S.obj({ text: S.str, type: TYPES, impact: S.int, uncertainty: S.int, why: S.str, rules: S.arr(S.str), module: S.str })),
@@ -145,6 +149,39 @@ function needAssumption(a) {
 const RULE_FALLBACK = { problem: ["M1.R5", "M0.2"], customer: ["M2.R2", "M2.R1"], pay: ["M5.R1", "M9.R5"], channel: ["M2.R3", "M8.R4"], feasibility: ["M0.5", "M4.R8"], other: ["M1.R2"] };
 const normStage = (s) => (K.STAGES.includes(s) ? s : "idea");
 const normPayer = (p) => (["b2b", "b2c", "third_party", "public", "hardware", "unknown"].includes(p) ? p : "unknown");
+
+// ------------------------------------------------------------------ step 0: up to three questions before the panel
+// Turns a thin idea into a sharper brief for the board by asking only about what the text does not say.
+// The frontend appends the founder's own answers to the idea; nothing is rewritten in their name.
+export async function clarify({ idea, lang } = {}) {
+  idea = needIdea(idea);
+  const L = langOf(lang);
+  const out = runnerMode() === "demo" ? await demo.clarify({ idea, lang: L.code }) : await generate({
+    system: BASE(L), schema: SCHEMA.clarify, maxTokens: 1500, effort: "low", label: "clarify",
+    prompt: `${ideaBlock(idea)}
+${contextLine(idea)}
+
+Before the board reads this idea, ask the founder at most 3 short questions that would make the board's read sharper. Ask only about what the idea text does NOT already say. Candidate fields, in priority order:
+- customer: who exactly has the problem, defined by behaviour (M2.R2), not by demographics; or which part of a broad group feels it most.
+- today: what those people do about it today and what it costs them in euros or hours (M0.3, M1.R5).
+- pay: who pays (not who uses), and what they pay today for the workaround (M5.R1, M9.R5).
+- done: what the founder has already done: talked to anyone outside friends and family, built anything, anyone paid (M0.1).
+- trigger: the moment the problem shows up.
+
+Rules:
+- 0 to 3 questions. Return 0 when the text already covers customer, today, pay and done. Never two questions on the same field.
+- Each question speaks to the founder directly, in ${L.name}, at most 120 characters, about facts or past behaviour. Never "would you", never a pitch, never advice, no filler.
+- options: 3 or 4 answer choices in ${L.name}, each at most 70 characters, concrete things this founder could truthfully say, built from the idea's own words (its segment, its price, its place). The last option is always an honest "I don't know yet" in ${L.name}. Never mark which option is good.
+- why: at most 90 characters in ${L.name} on what the answer changes for the board.`,
+  });
+  const seen = new Set();
+  const questions = (out.questions || []).map((q) => {
+    const field = FIELD.enum.includes(q.field) ? q.field : "other";
+    const options = (q.options || []).map((o) => String(o || "").replace(/\s+/g, " ").trim().slice(0, 80)).filter(Boolean).slice(0, 4);
+    return { q: String(q.q || "").replace(/\s+/g, " ").trim().slice(0, 140), field, why: String(q.why || "").trim().slice(0, 90), options: options.length >= 2 ? options : [] };
+  }).filter((q) => q.q && !seen.has(q.field) && seen.add(q.field)).slice(0, 3).map((q, i) => ({ id: `c${i + 1}`, ...q }));
+  return { questions };
+}
 
 // ------------------------------------------------------------------ step 1
 export async function assumptions({ idea, lang } = {}) {

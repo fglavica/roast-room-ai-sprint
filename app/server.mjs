@@ -102,6 +102,7 @@ const server = http.createServer(async (req, res) => {
       res.on("close", () => clearInterval(ping));
       return council.subscribeIdeaCouncil(s, res);
     }
+    if (p === "/api/roast/clarify" && req.method === "POST") return send(res, 200, await roast.clarify(await readJson(req, ROAST_BODY)));
     if (p === "/api/roast/assumptions" && req.method === "POST") return send(res, 200, await roast.assumptions(await readJson(req, ROAST_BODY)));
     if (p === "/api/roast/questions" && req.method === "POST") return send(res, 200, await roast.questions(await readJson(req, ROAST_BODY)));
     if (p === "/api/roast/test" && req.method === "POST") return send(res, 200, await roast.test(await readJson(req, ROAST_BODY)));

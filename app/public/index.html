@@ -72,7 +72,7 @@
           <textarea id="ideaText" rows="7" minlength="20" required placeholder="Npr. Studenti u Zagrebu koji žive u podstanarstvu teško nalaze cimera kojem vjeruju. Danas pitaju po grupama na Facebooku. Ja bih napravio..."></textarea>
           <div class="samples" id="samples" aria-label="Primjeri ideja"></div>
           <div class="form-row">
-            <p class="hint">Biraš panel. Panel raspravlja. Dobiješ 5 do 7 pretpostavki.</p>
+            <p class="hint">Do 3 kratka pitanja. Biraš panel. Dobiješ 5 do 7 pretpostavki.</p>
             <button class="primary" type="submit" id="ideaGo">Pošalji ideju panelu</button>
           </div>
         </form>
@@ -81,6 +81,21 @@
           <button class="ghost small" type="button" id="rosterToggle" aria-expanded="false" aria-controls="rosterGrid">Svi savjetnici</button>
         </div>
         <div class="roster-grid" id="rosterGrid" hidden></div>
+      </article>
+
+      <!-- 1⅓ clarify: up to three questions before the panel -->
+      <article class="view" id="v-clarify" hidden>
+        <header class="vh">
+          <span class="eyebrow">Korak 1 od 6 · prije panela</span>
+          <h1 id="cTitle">Tri stvari prije panela.</h1>
+          <p>Panel dobiva tvoj opis i tvoje odgovore. Odgovori kratko ili preskoči.</p>
+        </header>
+        <form id="clarifyForm" class="qlist" aria-label="Pitanja prije panela"></form>
+        <div class="form-row">
+          <button class="ghost" type="button" id="clarifyBack">Natrag na ideju</button>
+          <button class="ghost" type="button" id="clarifySkip">Preskoči</button>
+          <button class="primary" type="button" id="clarifyGo">Pošalji panelu</button>
+        </div>
       </article>
 
       <!-- 1¼ the board: who sits at the table -->
@@ -246,9 +261,12 @@
 
       <!-- busy -->
       <div class="busy" id="busy" hidden>
-        <div class="flame" aria-hidden="true"><i></i><i></i><i></i></div>
-        <p id="busyText">AI radi…</p>
-        <small id="busySub"></small>
+        <div class="busy-in">
+          <div class="flame" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p id="busyText">AI radi…</p>
+          <small id="busySub"></small>
+          <div class="busy-recap" id="busyRecap" aria-live="off" hidden></div>
+        </div>
       </div>
     </section>
 

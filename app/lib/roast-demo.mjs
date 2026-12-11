@@ -69,6 +69,53 @@ export function extract(idea = "", lang = "hr") {
   return { segment: lc1(cut(segment, 70)), problem: cut(problem, 90), solution: cut(solutionS, 110), price, today: cut(today, 90), stage: K.detectStage(text), payer: K.detectPayer(text) };
 }
 
+// ------------------------------------------------------------------ step 0: up to three questions before the panel
+// Asks only about what the idea text does not say: who exactly, what they do today, who pays,
+// and what the founder has already done. Options are built from the extracted segment.
+const GENERIC_SEG = /^(ljudi|korisnici|svi|svatko|netko|people|users|everyone|anyone|an app|aplikacija|platforma|alat|servis|web|a platform|a tool|a service|app)\b/i;
+const FOUNDER_DID = /(razgovarao|razgovarala|razgovarali|pitao|pitala|pitali|testirao|testirala|testirali|probali|napravio|napravila|napravili|prodao|prodala|prodali) (sam|smo)|talked to|spoke to|we tested|i tested|i built|we built|we sold|i sold|platili su nam|platio nam|paid us/i;
+const up1 = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+export async function clarify({ idea, lang }) {
+  await delay();
+  const E = en(lang);
+  const x = extract(idea, lang);
+  const dk = E ? "I don't know yet" : "Ne znam još";
+  const seg = x.segment && !GENERIC_SEG.test(x.segment) ? x.segment : "";
+  const broad = seg && seg.split(" ").length <= 2;
+  const qs = [];
+  if (!seg) qs.push({
+    field: "customer",
+    q: E ? "Who exactly has this problem? Describe them by what they do, not who they are." : "Tko točno ima ovaj problem? Opiši ih po tome što rade, ne tko su.",
+    why: E ? "The board reads a customer defined by behaviour, not a demographic." : "Panel čita kupca po ponašanju, ne po demografiji.",
+    options: E ? ["Individuals, for themselves", "Small businesses or tradespeople", "Institutions: a faculty, a city, a school", dk] : ["Pojedinci, za sebe", "Male firme ili obrtnici", "Institucije: fakultet, grad, škola", dk],
+  });
+  else if (broad) qs.push({
+    field: "customer",
+    q: E ? `Which ${seg} exactly? Who feels it most?` : `Koji ${seg} točno? Tko to osjeti najjače?`,
+    why: E ? "A narrow first customer makes the riskiest assumption testable." : "Uski prvi kupac čini najrizičniju pretpostavku provjerljivom.",
+    options: E ? [`All ${seg}`, `${up1(seg)} in one city or one place`, `${up1(seg)} who already spend money or time on this`, dk] : [`Svi ${seg}`, `${up1(seg)} u jednom gradu ili na jednom mjestu`, `${up1(seg)} koji već danas troše novac ili vrijeme na ovo`, dk],
+  });
+  if (!x.today) qs.push({
+    field: "today",
+    q: E ? `What do ${cut(seg, 45) || "these people"} do about it today?` : `Što ${cut(seg, 45) || "ti ljudi"} danas rade kad se to dogodi?`,
+    why: E ? "The status quo is the real competitor." : "Status quo je pravi konkurent.",
+    options: E ? ["Nothing, they put up with it", "They improvise or do it by hand", "They pay someone or use another tool", dk] : ["Ništa, trpe to", "Improviziraju ili rade ručno", "Plaćaju nekome ili koriste drugi alat", dk],
+  });
+  if (!x.price && x.payer === "unknown") qs.push({
+    field: "pay",
+    q: E ? "Who pays? Not who uses it, who takes out the card." : "Tko plaća? Ne tko koristi, nego tko izvadi karticu.",
+    why: E ? "Who pays decides the test and the channel." : "Tko plaća odlučuje test i kanal.",
+    options: E ? ["The user, themselves", "A company or institution, for the user", "Someone else: an advertiser, a partner", dk] : ["Korisnik, sam", "Firma ili institucija umjesto korisnika", "Netko treći: oglašivač, partner", dk],
+  });
+  if (!FOUNDER_DID.test(idea)) qs.push({
+    field: "done",
+    q: E ? "What have you already done with this idea?" : "Što si s ovom idejom već napravio?",
+    why: E ? "Tells the board which rung of the evidence ladder you stand on." : "Panelu kaže na kojoj si prečki ljestvice dokaza.",
+    options: E ? ["Nothing beyond thinking about it", "Asked friends or family", "Talked to a few real potential customers", "Someone already paid or booked"] : ["Ništa osim razmišljanja", "Pitao prijatelje ili obitelj", "Razgovarao s nekoliko stvarnih potencijalnih kupaca", "Netko je već platio ili rezervirao"],
+  });
+  return { questions: qs.slice(0, 3).map((q, i) => ({ id: `c${i + 1}`, ...q })) };
+}
+
 // ------------------------------------------------------------------ step 1: assumptions from the M1.R1 categories
 const UNC = { idea: [5, 4, 4, 4, 5, 3, 3], validating: [3, 3, 3, 4, 4, 3, 3], selling: [2, 2, 3, 3, 2, 3, 2] };
 
